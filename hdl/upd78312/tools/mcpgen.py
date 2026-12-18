@@ -98,7 +98,7 @@ def xdc(out, top='core'):
          '# The joined core\'s one constraint (two-phase.md 1.2): every register phases.txt lists at H or S loads under one of',
          '# the two phase enables, and two enable edges are at least one crystal period (8 clocks) apart: from every such',
          '# register to every such register 8 (setup) / 7 (hold). Every other register is single-cycle (syn/single_cycle.txt).',
-         '# The proof that each of these cells loads under a phase enable is `make check-hdl-cpu-mcp`.',
+         '# The proof that each of these cells loads under a phase enable: mcpgen.py check, on the dump of syn/mcp_dump.tcl.',
          'proc mcp_en {} {',
          '  set s {}']
     for inst, sig in mc:

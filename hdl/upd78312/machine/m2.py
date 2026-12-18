@@ -1482,7 +1482,7 @@ def dump_run(spec, plant=None):
 
 
 RESET_DUMP = 12000                  # states of the @reset dump (the reset captures span 11 907 cycles)
-# the standard dump set for the VHDL testbench (`make cpu-dumps`): one capture per check-line family, each from the
+# the standard dump set for the VHDL testbench (`m2.py cpudumps DIR`): one capture per check-line family, each from the
 # monitor's call (the first line: the registers there; the memory image beside it), and the reset routine from /RESET.
 CPUDUMPS = (('stored', 'q1:0'), ('round', 'q22:11'), ('irq', 'q30:0'), ('q34', 'q34:0'), ('standby', 'q32:0'),
             ('nmi', 'q29:0'), ('inte2', 'q54:0'), ('q39', 'q39:0'), ('q40', 'q40:0'), ('q42', 'q55:3'),
@@ -1499,7 +1499,7 @@ def _cpudump(e):
 
 
 def cpu_dumps(d, jobs=2):
-    """`make cpu-dumps`: the standard set (CPUDUMPS) into directory d, then the read-back (cpu_dumps_check)"""
+    """`m2.py cpudumps DIR`: the standard set (CPUDUMPS) into directory d, then the read-back (cpu_dumps_check)"""
     import multiprocessing
     os.makedirs(d, exist_ok=True)
     with multiprocessing.Pool(jobs) as p:
@@ -2640,7 +2640,7 @@ def main(a):
         if len(a) > 2:
             open(a[2], 'wb').write(mem)
         return
-    if a and a[0] == 'cpudumps':                    # m2.py cpudumps DIR [check]: the standard dump set (make cpu-dumps)
+    if a and a[0] == 'cpudumps':                    # m2.py cpudumps DIR [check]: the standard dump set
         sys.exit(0 if (cpu_dumps_check(a[1]) if 'check' in a else cpu_dumps(a[1])) else 1)
     if a and a[0] == 'dumpcheck':                   # m2.py dumpcheck SET:i: read back exact, a planted bit found
         sys.exit(0 if dump_check(a[1]) else 1)
