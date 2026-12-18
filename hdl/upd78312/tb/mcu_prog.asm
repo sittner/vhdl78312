@@ -1,6 +1,6 @@
 ; Copyright (C) 2026 Sascha Ittner
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; The joined chip's own program (hdl/upd78312/README.md 2.12, `make check-hdl-cpu-mcu`): the serial interface and the
+; The joined chip's own program (hdl/upd78312/README.md 2.12, `make check-hdl-cpu-periph`): the serial interface and the
 ; ports set up and read back through their SFRs by the real core; the expectations are in tools/mcu_run.py, each with
 ; its page. Runs behind the internal ROM's reset path into 2000H (docs/upd78312/test-board.md) with the external image of tb_mcu
 ; (ROM 0000H - BFFFH, RAM C000H - DFFFH); 31 250 baud 8N1 at 6 MHz as on the test board (BRG = 30H).

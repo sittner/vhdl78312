@@ -1,7 +1,7 @@
 ; Copyright (C) 2026 Sascha Ittner
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; fw/periph/stopnmi.asm: STOP released by the NMI pin, the watchdog interval as the oscillation wait, the watchdog in STOP
-; (group 3 of the third part; bench file "Group 3").  NEEDS THE USER'S WORD PER RUN (STOP), and the GPIO17 stimulus on
+; (group 3 of the third part).  CONFIRM EVERY RUN (STOP).  Needs the GPIO17 stimulus on
 ; NMI (pin 17).  The board has a 12.0 MHz crystal on X1 / X2 (service notes p. 13: X1, C48 / C49 33 pF), not an external
 ; clock, so STOP is allowed electrically [M: PDF 95, 535].
 ; The routine installs an NMI handler (CF00H) and a watchdog handler (CF0CH) that log, writes MOV WDM,#WDMV (the

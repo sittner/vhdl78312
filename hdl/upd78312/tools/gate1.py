@@ -51,13 +51,13 @@ import capcmp  # noqa: E402
 import phasemon  # noqa: E402
 
 W = os.path.join(WORK, 'build', 'hdl', 'cpu3')
-# the project's vendored assembler (asm/asl-current: in a worktree `make wt-setup` builds it), for gates 2 - 5: the
+# the project's vendored assembler (asm/asl-current: `make -C asm/asl-current asl p2bin` builds it), for gates 2 - 5: the
 # stock /usr/local/bin/asl encodes ADD ... XOR / CMP saddr,saddr as the word forms 30H + n; the vendored
 # one encoded SUBW AX,sfrp as CMPW's 01 1FH until the vendored copy was fixed
 ASL = os.path.join(ROOT, 'asm', 'asl-current', 'asl')
 P2BIN = os.path.join(ROOT, 'asm', 'asl-current', 'p2bin')     # (its own, as asl: never one installed on the machine)
 if not os.path.exists(ASL) or not os.path.exists(P2BIN):
-    sys.exit(f'gate1: {ASL} or p2bin is not built (make -C asm/asl-current asl p2bin; in a worktree: make wt-setup)')
+    sys.exit(f'gate1: {ASL} or p2bin is not built (make -C asm/asl-current asl p2bin)')
 FAMILIES = {
     'monitor': (os.path.join(WORK, 'build', 'remon', 'remon.bin'),        # (make: a prerequisite of the gate targets)
                 [os.path.join(WORK, 'assets', 'cpubus_bench_2026-11-26b', d, f'{n}.npz')

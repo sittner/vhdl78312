@@ -1,4 +1,4 @@
-# cmp_bus.py --expect: the traces known to differ from the chip (docs/checks.md, check-cycle-bus)
+# cmp_bus.py --expect: the traces known to differ from the chip (tools/cmp_bus.py)
 # set test agreeing-cycles compared-cycles sites  ; the test
 s2 11 820 824 4  ; IRAM NOP x8
 s2 12 820 824 4  ; IRAM MOV A,X x8

@@ -20,7 +20,7 @@ harness.inc.
                                                   classes the manual cannot judge: bank switches, PSW slots, stack
                                                   forms; 14 batches, check-hdl-cpu-quick)
   triage.py gate    BATCHES RUN [REF] [--exceptions FILE] [--quick]   the run against the chip's results (REF,
-                                                  default build/itest/res_dev.json of the main checkout): exactly the
+                                                  default chip:res_dev.json): exactly the
                                                   batches' tests (3 710; --quick: exactly the quick form's subset, the
                                                   batches `sim --quick` runs) in the run and the reference, a missing or
                                                   an extra test fails; every block equal, CR00 / CR01 included, but the

@@ -38,7 +38,7 @@ entity upd78312_ic is
     nmi_es   : in  std_logic := '0';              -- INTM's ESNMI: 0 the falling edge, 1 the rising edge [M p.179]
     wdt      : in  std_logic := '0';              -- the watchdog's request pulse (upd78312_tbase)
     prc      : in  std_logic := '0';              -- WDM's PRC: 1 = the watchdog over NMI [M p.176]
-    flag_set : in  std_logic_vector(14 downto 0);   -- the sources' set pulses (peripherals: not in this session)
+    flag_set : in  std_logic_vector(14 downto 0);   -- the sources' set pulses (from the peripherals)
     uw       : in  uw_t;
     run      : in  std_logic;
     take     : in  std_logic;                     -- the sequencer takes the offered request at this S

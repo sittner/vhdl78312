@@ -362,10 +362,10 @@ rule did not have. `('slow', 8, 16)` in the model.
 
 **MM:** a new wait count applies to the cycles that start after the cycle writing MM has ended.
 
-**Not modelled, measured in the CPU bench requests:** code in internal RAM (fetch bursts; five captures
+**Not modelled, measured by the bench sets of step 7:** code in internal RAM (fetch bursts; five captures
 do not fix the structure), sequential fetches in the mask ROM, RET with a full queue, the POP scan details.
 
-## Step 7: the bench requests on the chip
+## Step 7: the bench sets on the chip
 `fw/itest/bench.py` / `bench.sh` (251 captures, sets q1 … q13 in `build/itest/bq/`, raw in
 the capture set `cpubus_bench_2026-11-16`), each test dry-run in the emulator first, every capture with the probe check of
 `model/tools/cpubus.py` (bytes read at consecutive addresses = the loaded image, bit by bit; no two channels alike;
@@ -406,7 +406,7 @@ starts" for writes; interrupt acknowledge "12 states after the request" (that wa
 
 **Not modelled, data captured:** code in internal RAM (bursts), execution time in the mask ROM.
 
-## Step 8: internal RAM, mask ROM, reset, priority scan (overnight session)
+## Step 8: internal RAM, mask ROM, reset, priority scan
 New bench sets (`fw/itest/bench.py`: q6b, q6c, q6d, q5b, q13b, q13c, q16; 404 captures, all with the probe check) and
 24 captures from the rising edge of /RESET (`cpubus.py reset`, wiring w16 = w15 + /RESET on D11). Raw data:
 the capture set `cpubus_bench_2026-11-17`.
@@ -445,7 +445,7 @@ register,#immediate 3 (ADDW AX,#word 4); register,register 3 (XCH r,r and ADDW /
 - RETI: the next instruction starts 4 states later than after RET (seen in internal RAM; behind an external target
   fetch it does not show).
 
-**Priority scan** (spec §8.2, §8.4; bench request 13). The "16-state scan" of step 7 is the manual's priority scan,
+**Priority scan** (spec §8.2, §8.4; sets q13b, q13c). The "16-state scan" of step 7 is the manual's priority scan,
 and it is not special to macro service. With the request flag written by software at each priority (a request at a
 known state) and instruction ends 3 states apart (shifts by 1 … 7): the scan passes level L 2 + 2L states after the
 write to the interrupt control register, and a request it has passed is served in place of the next instruction.
@@ -466,7 +466,7 @@ counted from their second byte (the earlier "4 + 3c from the opcode, count byte 
 and free their opcode's slot when the opcode is taken, not with the count byte (the shifts by 1 behind a transfer);
 UDC1 runs on the counter clock.
 
-**Reset** (bench request 8): the first fetch at 2000H comes 28 states after /RESET rises. The 3-state counter clock
+**Reset** (the 24 captures): the first fetch at 2000H comes 28 states after /RESET rises. The 3-state counter clock
 runs through reset, the divide-by-2 behind it and the fCLK/128 divider are cleared: 3 possible phases of the 6-state
 chain instead of 6. Refresh pulses are on after reset (RFM = 10H) and stretch bus cycles; not modelled.
 

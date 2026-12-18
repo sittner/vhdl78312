@@ -1,6 +1,6 @@
 /* Copyright (C) 2026 Sascha Ittner */
 /* SPDX-License-Identifier: GPL-3.0-or-later */
-// make check-emu-serial (part): the emulator's transmitter (model/emu/sertx.h) in every frame format of SCM against the
+// The emulator's transmitter (model/emu/sertx.h) in every frame format of SCM against the
 // manual's frame [M p.149, p.158 - 159, p.161 - 162]: the 16 asynchronous formats (CL 7 / 8 data bits LSB first, PEN with EP
 // even / odd, SL 1 / 2 stop bits) and the I/O interface mode (eight bits MSB first, /SCK low in a bit's first half, data
 // taken at its rise). Each format sends three bytes back to back (TxB written 2 states behind each STF); the pins are

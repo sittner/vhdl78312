@@ -174,7 +174,7 @@ def try_rfmcyc():
     print('  model: RFM is a byte of store; no refresh cycle exists in the emulator')
 
 
-# ---- the second round: sfrseq jobs (bench file P18 - P24) --------------------------------------
+# ---- the second round: sfrseq jobs (P18 - P24) --------------------------------------
 # Every address a sfrseq job may write, with a check of the value: anything else is refused before the job is built.
 # Not in the list on purpose: P0 (FF00), PM0 (FF20), MM (FF40), WDM (FF42), STBC (FF44), INTM, the ports P1 - P5.
 SEQ_OK = {
@@ -216,7 +216,7 @@ def seq(pre, sample, n, post):
 
 
 UDCC1, CR10L, CR10H, CR11L, CR11H, UDC1L, UDC1H = 0xff7a, 0xff0c, 0xff0d, 0xff0e, 0xff0f, 0xff1e, 0xff1f
-SEQS = {  # name: (pre, sample, n, post); the bench file's test for each
+SEQS = {  # name: (pre, sample, n, post); the key begins with the test's id
     'P18a udc1 up, internal clock (the sample period from the count)':
         ([(UDCC1, 0x00), (UDC1L, 0x00), (UDC1H, 0x00), (UDCC1, 0x80)], UDC1L, 48, [(UDCC1, 0x00)]),
     'P18b udc1 modulo up, CR11 = 5':
@@ -267,7 +267,7 @@ SEQS = {  # name: (pre, sample, n, post); the bench file's test for each
     'P24 I/O interface mode, transmit: BRG = 20H, SCC = 0, TXB = A5H, P2 sampled (bit 6 /SCK, bit 4 TxD)':
         ([(0xff50, 0x00), (0xff52, 0x00), (0xff53, 0x20), (0xff22, 0x8f), (0xffde, 0x40), (0xff50, 0x80), (0xff57, 0xa5)],
          0xff02, 240, [(0xff50, 0x00), (0xff22, 0xcf), (0xff52, 0x00), (0xff53, 0x30), (0xff50, 0x49), (0xffde, 0x40)]),
-    # ---- third part, group 1 (bench file "Third round"; predictions committed before any run) ----
+    # ---- third part, group 1 (predictions written before any run) ----
     'P18i1 udc1 modulo up, CR11 = 80H: a write of UDC1L = 80H (the terminal value) while counting':
         ([(UDCC1, 0x00), (0xff74, 0x00), (CR11L, 0x80), (CR11H, 0), (UDC1L, 0), (UDC1H, 0), (UDCC1, 0x81), (UDC1L, 0x80)],
          UDC1L, 48, [(UDCC1, 0x00)]),
@@ -354,11 +354,11 @@ SEQS = {  # name: (pre, sample, n, post); the bench file's test for each
         ([(0xff60, 0x00)], 0xff60, 16, []),
     'P25o3 FRCC = 80H written, FRCC sampled (does a write of 1 set OVF?)':
         ([(0xff60, 0x80)], 0xff60, 16, [(0xff60, 0x00)]),
-    # ---- fourth part, bench items (bench file "Fourth round", predictions committed before) --------
+    # ---- fourth part, bench items (predictions written before any run) --------
     **{f'B2e{v:02X} udc0 up, CR00 = {v:02X}H: CRIC00 (CRF00 against the count; P18e on channel 0)':
         ([(0xff72, 0x00), (0xff74, 0x00), (0xff08, v), (0xff09, 0), (0xffc0, 0x47), (0xff1c, 0), (0xff1d, 0), (0xff72, 0x80)],
          0xffc0, 16, [(0xff72, 0x00), (0xffc0, 0x47)]) for v in (0x82, 0x83)},
-    # ---- fifth part, bench item B5 (bench file "Fifth round", predictions committed before) -------
+    # ---- fifth part, bench item B5 (predictions written before any run) -------
     **{f'B5c01{v:02X} udc0 up, CR01 = {v:02X}H: CRIC01 (CRF01 against the count: channel 0, the other register)':
         ([(0xff72, 0x00), (0xff74, 0x00), (0xff0a, v), (0xff0b, 0), (0xffc2, 0x47), (0xff1c, 0), (0xff1d, 0), (0xff72, 0x80)],
          0xffc2, 16, [(0xff72, 0x00), (0xffc2, 0x47)]) for v in (0x82, 0x83)},

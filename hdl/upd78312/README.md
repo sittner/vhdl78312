@@ -315,9 +315,10 @@ the set on a netlist dump (`syn/mcp_dump.tcl`): no cell of the set can load whil
 sequential cell maps to a listed register or to `single_cycle.txt`, the constraint's set equals the H / S registers'
 cells.
 
-### 2.11 A fresh worktree
+### 2.11 The gates' inputs
 
-`make wt-setup`; what the gates read from the main checkout: workarounds 1 - 3.
+The stored captures are read at the places `model/tools/need.py`'s table `INPUTS` names (`docs/checks.md`, "Inputs
+outside the tree"); they are not in git. The chip's function-test data is in the tree (section 2.16).
 
 ### 2.12 The peripherals' benches
 
@@ -380,8 +381,8 @@ decoder calls a fetch is named per program (`NOT_END`).
 **Not in the gate set** (54 sfrseq records, each with its first difference: `capreplay.py run sfrseq --list`): in
 every one every cycle's kind, address and state is the record's; only sampled data differ, each for a value the replay
 cannot know: pin levels (34 records sampling P0, P2 or P3: P23's real-time port pins, P24's serial pins, P22's P3 with
-the PWM outputs, not built; the test board's pins against `tb_mcu`'s memory model, workaround 15), a register the bench's earlier
-session left (13: P0L / P0H, kept through /RESET, in P23d / P23q; CPT0 in P18h; FRCC's OVF in P25o1), the time base's
+the PWM outputs, not built; the test board's pins against `tb_mcu`'s memory model, workaround 15), a register an earlier
+run on the board left (13: P0L / P0H, kept through /RESET, in P23d / P23q; CPT0 in P18h; FRCC's OVF in P25o1), the time base's
 absolute count (5: CPT0 / CPT1 = FRC in P18g, P22ep; P19e1 - 3: the one-shot on fCLK / 128 = TBC6's fall), and the
 one-shot's fCLK / 12 divider, whose phase the core clears at /RESET [O] and the chip carries from call to call
 (P19f41, P19f44 one sample early where P19f40, f42, f43, f45 - f4A agree).
@@ -395,7 +396,7 @@ and NMI's priority: runs of seconds, and the nesting needs the sequencer).
 
 ### 2.16 The chip's stored function tests (`check-hdl-cpu-itest`, `fw/itest/README.md` "FPGA against the chip")
 
-The 3 710 tests packed (`build/itest/batches.json` of the main checkout, git-ignored chip data, named
+The 3 710 tests packed (`batches.json` in `fw/itest/results/chip_2026-11-14`, named
 `chip:batches.json` by the tools) ran on the test board's µPD78312 (`docs/upd78312/test-board.md`); its result blocks (`chip:res_dev.json`: the registers
 of bank 7, PSW, SP, 32 saddr bytes, 64 RAM bytes, CR00 / CR01) are the reference. `fw/itest/triage.py sim` runs every
 batch on `upd78312_chip` (`fw/itest/tb_itest.vhd`: the monitor's own init, then CALL C000H; ghdl-gcc), `triage.py
@@ -447,8 +448,8 @@ read data's multiplexer and the path P. With the second port used (section 1.7) 
 ### 3.2 The peripherals
 
 A unit alone: its SFR port's wrapper registers (standing for the core's S / H registers) are held inputs, its pins
-single-cycle. The rule: no latch, no negative setup or hold slack; no LUT limit (the brief's estimates are the
-core's).
+single-cycle. The rule: no latch, no negative setup or hold slack; no LUT limit (the estimates of section 3.1 are
+the core's).
 
 | Entity | LUT | FF | Block RAM | Worst setup / hold slack |
 |---|---|---|---|---|
@@ -794,8 +795,8 @@ source read, a destination written, XCH / ALU / INC / DEC / DBNZ / SET1 / CLR1 /
 when taken read and write, CMP reads only, the [saddrp] pointer is read). No other offset; no class has an exception.
 
 **Verdicts:** `equal`; `capture overrides` (the row differs from the manual, `gates/counts_evidence.txt` names chip
-evidence for exactly the row's count; the row must equal it); `accepted against the manual` (the row stands by the
-owner's decision, `gates/counts_accepted.txt` names the reason: a probable misprint of the manual or a figure no
+evidence for exactly the row's count; the row must equal it); `accepted against the manual` (the row stands by
+decision, `gates/counts_accepted.txt` names the reason: a probable misprint of the manual or a figure no
 capture can test; the row must equal it); `open` (on `gates/open_rows.txt`: fails gate 2). The table:
 `gates/counts.txt` (gate 2's last one; `tools/counts.py` recomputes it). Gate 2 prints the summary and every open
 entry; an open entry fails it. No entry is open. Gate 2 runs every form Table 10.1 lists for a class it runs, both ends of the data-dependent counts (shifts by 0, 1, 3,
@@ -891,11 +892,9 @@ service in the controller (the transfer rows exist in the micro-program, `row 0 
 
 ## 7. Workarounds in force
 
-The numbers of ended workarounds (2, 6, 13, 14, 18, 20) are not reused. Gate 1's three images are the checkout's
+The numbers of ended workarounds (1, 2, 6, 13, 14, 18, 20) are not reused. Gate 1's three images are the checkout's
 own: the monitor's and r2's by their make rules, r1's by `tools/r1image.py` (from r1's captures).
 
-1. A second git worktree reads the chip captures and the chip data through links into the main checkout (`make
-   wt-setup`).
 3. The tables are the machine's data: `make ucode` runs its generator (`build/hdl/ucode_rom.txt`), `tools/gen_core.py`
    makes the committed `rtl/upd78312_tab_pkg.vhd` from it (section "The tables are data from the machine" at the
    top); no build or gate imports the machine. `check-upd78312-pkg` builds the emulator's CPU and MAME's disassembler
@@ -927,7 +926,7 @@ own: the monitor's and r2's by their make rules, r1's by `tools/r1image.py` (fro
     internal TxD (Table 4-3), whose level in that read is mid-frame and follows from the generator's phase, not from a
     page; the unit bench checks that read path with a fixed TxD (section 10.4).
 17. The captures' replays (`capreplay.py`) write TM0 / TM1 = FFFFH in front of the record's program: TM is undefined
-    after /RESET [M p.134] and the monitor's session had left some value; with 0000H a start borrows at once (NOTE 2),
+    after /RESET [M p.134] and what ran under the monitor before had left some value; with 0000H a start borrows at once (NOTE 2),
     with any other value the start presets MD, so every nonzero value gives the same run.
 19. Gate 2's UNDEF window "a request around an undefined opcode" runs d = 0 ... 9 (was 0 ... 10): with the take on the
     scan's phase the request raised at d = 10 comes behind the next instruction in one phase.

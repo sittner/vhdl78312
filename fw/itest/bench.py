@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (C) 2026 Sascha Ittner
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""The CPU bench requests as bus-trace sets (one capture per test, marker write before the
+"""The CPU's bench sets as bus-trace tests (one capture per test, marker write before the
 part of interest; probe set w15).
 
   bench.py tests2.json outdir [set ...]     writes outdir/<set>_trace.json     (sets: see SETS)
@@ -40,7 +40,7 @@ def regs(up=None):
 
 
 def q1():
-    """requests 1-3: POP / POPU and PUSH / PUSHU list scans, PUSH / POP with part of their bytes in the queue"""
+    """POP / POPU and PUSH / PUSHU list scans, PUSH / POP with part of their bytes in the queue"""
     out = []
     for m in (0x01, 0x02, 0x04, 0x10, 0x80, 0x05, 0x81, 0x03):
         out.append(tr(f'POP {m:02X}', [db(0x34, m)], sp=0xd110, psw=0x7000))
@@ -214,7 +214,7 @@ def q6():
 
 
 def q6b():
-    """item 1 of the overnight session: code in internal RAM, the cases that separate the burst rules: every class with
+    """Code in internal RAM, the cases that separate the burst rules: every class with
     0 / 1 (2, 3) NOPs before it (the burst boundary inside the instruction at each place), data cycles to internal RAM,
     an SFR and external memory, conditional branches taken and not taken, calls inside internal RAM and into the
     internal ROM (the test ROM's RET at 0800H; the stored captures of these tests, 38 and 42, were taken with a RET of
@@ -258,7 +258,7 @@ def q6b():
 
 
 def q6c():
-    """item 1, second round: the classes q6b left open (page prefixes with 2, 3, 4 and 5 bytes, register,register forms,
+    """Code in internal RAM, second set: the classes q6b left open (page prefixes with 2, 3, 4 and 5 bytes, register,register forms,
     bit tests, DBNZ, shifts, strings, stack lists and PSW, word forms, data in internal RAM through a pointer and a
     16-bit address), a vectored interrupt and a macro-service transfer while code runs in internal RAM"""
     N = [0x00]
@@ -320,7 +320,7 @@ def q6c():
 
 
 def q13b():
-    """item 2 of the overnight session: macro-service acceptance. Requests raised by software at a known state (a write
+    """Macro-service acceptance. Requests raised by software at a known state (a write
     of the request flag) at every priority, by TM0 at priorities 0 / 3 / 5, two sources at once, a request raised during
     a transfer with the timer stopped right after it (is it lost?), vectored requests at priority 0 and 7 for
     comparison, macro service at wait states. Channel 7 (FEEC): MSP = D108, SFRP = FF40 (MM); channel 6 (FEE8) for the
@@ -393,7 +393,7 @@ def q13c():
 
 
 def q16():
-    """item 4 of the overnight session, single cases: the strings at m = 0 ... 3 (XCHM at m = 2 had its read before a
+    """Single cases: the strings at m = 0 ... 3 (XCHM at m = 2 had its read before a
     fetch), MOVW SP,#word after instructions that leave the queue fuller (after reset the chip wrote SP before the
     next fetch), MOVW sfrp / MOV !addr16 after a full queue."""
     out = []
@@ -514,7 +514,7 @@ def q10():
 
 
 def q17():
-    """the machine's open findings: 4-byte forms (!addr16, [HL+word], word[A]) back to back and with their bytes waiting
+    """4-byte forms (!addr16, [HL+word], word[A]) back to back and with their bytes waiting
     in the queue; ALU / CMP / XCH with a memory destination through [HL], [HL+byte], [HL+word] (external code and
     code in internal RAM)"""
     forms = {
@@ -599,7 +599,7 @@ def q18_forms():
 
 
 def q18():
-    """the machine's open findings, "Rows whose length the chip data do not pin": every row signature with a safe encoding, three
+    """Rows whose length the chip data did not pin: every row signature with a safe encoding, three
     times back to back from internal RAM (every word shows there: fetch on request), after 0 and 1 NOP. Then the
     stack in internal RAM (SP = FE70H): PUSH PSW / POP PSW, a list, CALL !addr16 / RET, so that a word between two
     pushes or pops shows; INCW SP / DECW SP."""
@@ -632,7 +632,7 @@ def poke(addr, *bs):
 
 
 def q19():
-    """Captured 2026-11-26 (a bench round): structure tests 1, 2, 7 and the address-space request (the bench request),
+    """Captured 2026-11-26: structure tests 1, 2, 7 and the address spaces,
     probe set w17, code in internal RAM: register-addressed loads and stores, three copies, 0 / 1 NOP in front.
     Test 1: four forms at D108H. Test 2: MOV A,[HL] at six addresses (how many lines of port 4 fall from FFH).
     Test 7: MOV [HL],A and ADD [HL],A. Address space: [HL] and [HL+byte] with the operand in internal RAM, at an SFR
@@ -660,7 +660,7 @@ def q19():
 
 
 def q20():
-    """Captured 2026-11-26 (a bench round): structure test 3 (probe set w17, code in internal RAM): an address from the
+    """Captured 2026-11-26: structure test 3 (probe set w17, code in internal RAM): an address from the
     instruction bytes (MOV A,!addr16, MOV !addr16,A, BR !addr16 to external code: a RET written to D1F0H) and from
     SP (PUSH PSW ; POP PSW with the stack at D12EH)."""
     out = []
@@ -679,7 +679,7 @@ def q20():
 
 
 def q21():
-    """Captured 2026-11-26 (a bench round): structure test 4 (external code, the queue full behind MULU): does a change of SP
+    """Captured 2026-11-26: structure test 4 (external code, the queue full behind MULU): does a change of SP
     right before a stack cycle cost states? POP PSW behind NOP, behind MOVW SP,#word and behind INCW SP; PUSH PSW
     behind NOP, behind DECW SP and behind MOVW SP,#word. Every sequence pops what it pushed and leaves SP as it was
     (D130H in the test body)."""
@@ -701,7 +701,7 @@ def q21():
 
 
 def q22():
-    """Captured 2026-11-26 (a bench round): structure tests 5, 6, 8 and the pulse in external code (probe set w17).
+    """Captured 2026-11-26: structure tests 5, 6, 8 and the pulse in external code (probe set w17).
     5: BR rp / CALL rp (05 4D / 05 5D with DE) from internal RAM (target inside the block, and a RET in external RAM)
        and from external code behind MULU. BR [rp] / CALL [rp] (05 6F / 05 7F with HL -> FE42H) taken along.
     6: MOV A,[SP+1] / MOV [SP+1],A (06 10 / 06 90) from internal RAM; SP is lowered by 2 first, so that the store
@@ -753,7 +753,7 @@ def q22():
 
 
 def q23():
-    """Captured 2026-11-26 (a bench round): the rows without chip data (the bench request, "Still without chip data"), from
+    """Captured 2026-11-26: the rows that had no chip data, from
     internal RAM where the form allows it, three copies, 0 / 1 NOP in front, probe set w17.
     SFRs chosen: reads from P0 (FF00H; reading a port changes nothing); writes and read-modify-writes to PWM0
     (FF14H / FF15H: the PWM register of a unit whose pin P3.4 is a port pin under the monitor,
@@ -842,7 +842,7 @@ def q23():
 
 
 def q24():
-    """Captured 2026-11-26 (a bench round): rows that `m2.py pin` reported as not pinned before the round and that q23 does not
+    """Captured 2026-11-26: rows that `m2.py pin` reported as not pinned before these captures and that q23 does not
     hold, from internal RAM, probe set w17: the forms with a full sfr address (MOV / MOVW with PWM0, FF14H; the bit
     operations of the 08 page on PWM0L.0 and of the 02 page on PSWL.0 = CY), NOT1 CY, SWRS (four times: RSS as
     before), SEL RB7,ALT (followed by SEL RB7), MOVW AX,SP ; MOVW SP,AX, PUSHU / POPU (UP = D140H), and the strings
@@ -890,7 +890,7 @@ def q24():
 
 
 def q25():
-    """Captured 2026-11-26 (a bench round): the 16 string encodings that had no chip data (`m2.py pin` after q24): the decrementing
+    """Captured 2026-11-26: the 16 string encodings that had no chip data (`m2.py pin` after q24): the decrementing
     forms of MOVM, XCHM, MOVBK, XCHBK and of the compare strings, and the compare strings on carry (CMPMC, CMPMNC,
     CMPBKC, CMPBKNC, both directions). Internal RAM, probe set w17, memory as in q11 / q24 (D400H.. and D500H.. =
     00 01 02 .., D480H.. = 00). The compare strings run to their count (C = 2): the first operand minus the second
@@ -919,7 +919,7 @@ def q25():
 
 
 def q26():
-    """Captured 2026-11-26 (a bench round): BZ and BN taken (q18 has them not taken only: its flags are 0), internal RAM, probe
+    """Captured 2026-11-26: BZ and BN taken (q18 has them not taken only: its flags are 0), internal RAM, probe
     set w17. Z from SUB A,#1 with A = 1, S from SUB A,#1 with A = 0."""
     out = []
     for name, fl, op in (('Z ; BZ $+2 x3 taken (81 00)', [0xb9, 0x01, 0xaa, 0x01], 0x81),
@@ -932,9 +932,9 @@ def q26():
 
 
 def q27():
-    """Interrupt set, captured 2026-11-26 (the machine's open findings, "Interrupts"; the bench request,
-    "Interrupt session"): what the stored captures do not pin in the rows of the entry, BRK, BRKCS / RETCS, and two
-    older requests (d7, f3). Probe set w17. Nothing here writes a port, WDM or STBC; TMIC0 / TM0 / CCW.TPF are put
+    """Interrupt set, captured 2026-11-26: what the captures stored before do not pin in the rows of the entry, BRK,
+    BRKCS / RETCS, and two single cases (d7, f3 below). Probe set w17. Nothing here writes a port, WDM or STBC;
+    TMIC0 / TM0 / CCW.TPF are put
     back by every test (as q13 / q13b / q23 do)."""
     out = []
     N = [0x00]
@@ -986,8 +986,7 @@ def q27():
 
 
 def q28():
-    """Acceptance set, captured 2026-11-26 (the machine's open findings, "Acceptance and macro service"; the bench request
-    "Acceptance session, set q28"): the request against the instruction boundaries in one-state
+    """Acceptance set, captured 2026-11-26: the request against the instruction boundaries in one-state
     steps. Probe set w17. Nothing here writes a port, WDM or STBC; every test leaves TM0 free running from FFFFH
     with TMIC0 masked, as the harness expects it.
     A (0 - 42): a request that is pending at every RETI (TM0 with MD0 = 3: a period of 24 states, shorter than the
@@ -1070,8 +1069,7 @@ def q30cand():
 
 
 def q30():
-    """Macro-service sets, step 1 (the bench request, "Macro-service
-    session, Step 1: set q30"): the three one-state questions. Probe set w17. Nothing here writes a port, WDM or
+    """Macro-service sets, step 1: the three one-state questions. Probe set w17. Nothing here writes a port, WDM or
     STBC; every test leaves TM0 free running from FFFFH with TMIC0 masked, UDC0 stopped with CRIC00 masked, MM = 07H.
     A: TM0 started with MD0 = 4, a pad, then TMIC0 read (-> D1F0H) and TM0's low byte read (-> D1F1H); IE = 0,
        TMIC0 masked: in which state does software see the request flag?
@@ -1145,8 +1143,8 @@ def q31cand():
 
 
 def q31():
-    """Macro-service session, second set (the bench request "Macro-service session: set q31"). Probe
-    set w17. Nothing here writes a port, WDM or STBC; MM is written with 07H only (its value); every test leaves TM0
+    """Macro-service sets, step 2. Probe set w17. Nothing here writes a port, WDM or STBC; MM is written with 07H only
+    (its value); every test leaves TM0
     free running from FFFFH with TMIC0 masked and UDC0 stopped with CRIC00 masked.
     A: the entry of CRF00 (UDC0 against CR00 on fCLK/3), the second hardware source: the tests of Q31_CAND in which
        the readings of its request time differ (q31_sel.json)
@@ -1235,9 +1233,9 @@ def q34cand():
 
 
 def q34():
-    """Standby-and-bench session, first set (the bench request "set q34"). Probe set w17. Nothing here
+    """The store to 0000H, the context-switch entry, the timer's count. Probe set w17. Nothing here
     writes a port, WDM or STBC; every test leaves TM0 free running from FFFFH with TMIC0 masked, MM = 07H.
-    G (request g1): a store to 0000H after MM was written with one of its "0" bits set (bit 3, 6, 7; the mode and
+    G: a store to 0000H after MM was written with one of its "0" bits set (bit 3, 6, 7; the mode and
        wait bits as they are), then MM = 07H again and the store once more. And every capture of the set has the
        harness's own store to 0000H, 256 states before the marker
     F: the context-switch entry (TMIC0 with CSE = 1) at level 0, 3, 7 by software: R5:R4 of every bank is the
@@ -1286,8 +1284,8 @@ def q34():
 
 
 def q35():
-    """Standby set, HALT (the bench request "set q35"). `MOV
-    STBC,#01H` as in q32. Probe set w17. NODRY=1 (the emulator's HALT is not what is tested). Every test leaves TM0
+    """Standby set, HALT. `MOV STBC,#01H` as in q32. Probe set w17. NODRY=1 (the emulator's HALT is not what is tested).
+    Every test leaves TM0
     free running from FFFFH with TMIC0 masked, UDC0 stopped with CRIC00 masked, ADIC masked, MM = 07H.
     A (0 - 5): HALT with IE = 0, TM0 open at level 0 / 3, MD0 = 20, 21, 22 (the underflow 6 states later each): does
        the release go through the scan (q32 2 had level 7 only)
@@ -1335,7 +1333,7 @@ def q35():
 
 
 def q37():
-    """Standby session, what q35 left (the bench request "set q37"). HALT tests of the kinds of q35 B
+    """Standby set, what q35 left. HALT tests of the kinds of q35 B
     and C. Probe set w17, NODRY=1; every test leaves the timers, counters and control registers as q35 does.
     S (0 - 95): HALT in the handler of a level-3 entry with EI; a request the level in service holds (CRF00 at level
        3, 5, 7; or none: CRIC00 masked) becomes pending first; the way out is TM0 at level 0, 1, 2 with MD0 = 57 ...
@@ -1384,7 +1382,7 @@ def q37():
 
 
 def q38():
-    """Standby session, the scan counter's last count (the bench request "set q38"): q37 S with the
+    """Standby set, the scan counter's last count: q37 S with the
     handler's level 1, 2, 5, 6, 7 in place of 3 (ADF written by software at that level), no second request; the
     way out is TM0 at a higher level with MD0 = 57 ... 64. Probe set w17, NODRY=1."""
     out = []
@@ -1407,7 +1405,7 @@ def q38():
 
 
 def q39():
-    """Standby-and-bench session, what q34 left of the context switch (the bench request "set q39").
+    """What q34 left of the context switch.
     Probe set w17. Nothing here writes a port, WDM or STBC; every test leaves TM0 free running from FFFFH with TMIC0
     masked, MM = 07H.
     R (0 - 39): a return against the scan counter (32 - 39: RETCS at the levels 0, 2, 4, 6, two pads). An entry of TMF0 written by software at level 1, 3, 5, 7; the
@@ -1447,7 +1445,7 @@ def q39():
     return out
 
 
-# ---- the returns against the scan counter (goal 1 of the rest bench round, set q40) ----------
+# ---- the returns against the scan counter (set q40) ----------
 # The measuring tool is HALT behind the return: the main code runs into `MOV STBC,#01H` and TM0 (started in the handler,
 # opened at level P by the handler's last write to a control register, which clears the scan counter) releases it
 # where the scan passes P: the release shows the counter's phase behind the return to the state, with no
@@ -1493,7 +1491,7 @@ def q40cand():
 
 
 def q40():
-    """Goal 1 of the rest bench round (set q40): the tests of Q40_CAND
+    """The returns against the scan counter: the tests of Q40_CAND
     that `acc.py select q40cand` kept. Probe set w17, NODRY=1 (the emulator's HALT is not what is tested). STBC is
     written with 01H only (HALT). Every test leaves TM0 free running from FFFFH with
     TMIC0 and ADIC masked."""
@@ -1503,7 +1501,7 @@ def q40():
 
 
 def q42():
-    """g3 (the bench request, "set q42"): a read of the PSW through the 01 prefix with the code in internal RAM. One
+    """A read of the PSW through the 01 prefix with the code in internal RAM. One
     instruction per test (XOR / ADD / XCH A,PSWL: 01 9D / 98 / 21 FE; ADDW AX,PSW: 01 1D FE) with its last byte at an
     even (k = 0) and at an odd address (k = 1) and three different one-byte instructions behind it (NOP, INC C,
     SET1 CY), then RET. A = 41H in front of XCH (it is written to PSWL). The result is A / AX in the result block"""
@@ -1519,7 +1517,7 @@ def q42():
 
 
 def q43():
-    """g4 (the bench request, "set q43"): the divider behind fCLK/128. TM0 started on fCLK/128 from FFFFH; its low
+    """The divider behind fCLK/128. TM0 started on fCLK/128 from FFFFH; its low
     byte read (-> D1F0H) behind k NOPs (four states each) and a pad, and again 32 NOPs later (-> D1F1H).
     A (0 - 71): k = 0 ... 35, pad none / ROR A,2 (10 states): the read every two states over 144 states
     R (72 - 86): k = 0, 8, 16, 24, 32 three more times: the same test at another time since reset
@@ -1545,8 +1543,8 @@ def q43():
 
 
 def q44():
-    """g1 (the bench request, "set q44"): the store to 0000H as an external write cycle. To be run right behind a COLD
-    start (the user's power cycle; the monitor comes up from the EPROM emulator by itself, nothing is reloaded),
+    """The store to 0000H as an external write cycle. To be run right behind a COLD
+    start (a power cycle by hand; the monitor comes up from the EPROM emulator by itself, nothing is reloaded),
     and again behind a reload (q44w = the same tests). Every test has the harness's own store to 0000H; the tests
     add a store of their own, a data read of 0010H (the internal ROM's vector-table byte, the low byte of TMF1's
     slot 2018H (fw/irom-test/irom.asm), or the EPROM's: -> D1F0H), and `CALLT [40H]` from external code with TPF = 1
@@ -1570,8 +1568,7 @@ def q44w():
 
 
 def q45():
-    """Goal 3 of the rest bench round (the bench request, "set
-    q45"): HALT with the request already at the sequencer when the STBC write ends. `MOV TMIC0,#...` sets TMF0 by
+    """HALT with the request already at the sequencer when the STBC write ends. `MOV TMIC0,#...` sets TMF0 by
     software at level L (the counter shows 0 two states behind the write, the request is at the sequencer 4 + 2 L
     states behind it), `MOV STBC,#01H` follows at once (its row takes about twenty states: four bytes to fetch).
     V (0 - 7): IE = 1, a vectored request at level 0 ... 7         D (8 - 15): the same with IE = 0
@@ -1603,7 +1600,7 @@ def q45():
 
 
 def q46():
-    """Goal 3: HALT with the code in internal RAM (the bench request "set q46"). The block at FE00H:
+    """HALT with the code in internal RAM. The block at FE00H:
     k NOPs, `MOV STBC,#01H` (09 44 FE 01: the third byte is the complement of the fourth), four NOPs, RET; TM0
     (MD0 = 40 / 43, started in external code before the call) at level 0 or 7 releases it; IE = 1 (the handler is
     external code) and IE = 0. Probe set w17, NODRY=1"""
@@ -1626,7 +1623,7 @@ def q46():
 
 
 def q47():
-    """Goal 3: HALT released by NMI (the bench request "set q47"). q33's test with `MOV STBC,#01H`: the
+    """HALT released by NMI. q33's test with `MOV STBC,#01H`: the
     edge on the NMI pin comes from the bench host (cpubus.py nmi; NOT a set for bench.sh). IE = 0 and IE = 1, and with
     MM = 17H (m = 1). The NMI handler (RAM jump table entry 0) writes the marker"""
     out = []
@@ -1655,13 +1652,13 @@ def q47b():
 
 
 def q48():
-    """Goal 3: one STOP for the oscillator's start (q33's test once more; cpubus.py nmi with a window of 20 ms and the
+    """One STOP for the oscillator's start (q33's test once more; cpubus.py nmi with a window of 20 ms and the
     analog ALE alone; NOT a set for bench.sh)"""
     return q33()
 
 
 def q36():
-    """Standby set, STOP (the bench request "set q36"): q33's test
+    """Standby set, STOP: q33's test
     with MM = 07H, 17H, 37H (m = 0, 1, 3), one capture each through `cpubus.py nmi --scale 7e-4 --pos -5.6e-3`: the
     pin's edge and the first cycle in one window. NOT a set for bench.sh"""
     out = []
@@ -1675,9 +1672,9 @@ def q36():
     return out
 
 
-# ---- the last bench round (the bench request "Last-bench session") --------
+# ---- HALT with wait states, the PSW read through the 01 prefix (q49, q51 - q53) --------
 def q49():
-    """Point 1: HALT released by a vectored request with wait states (q35 / q37 S / q38 are all at m = 0). `MOV MM,#m7`
+    """HALT released by a vectored request with wait states (q35 / q37 S / q38 are all at m = 0). `MOV MM,#m7`
     (m = 0 ... 3; at m = 0 the write is there too: the same code), TM0 with MD0 = 24 ... 31 (the flag 6 states later
     each: every even state of the scan counter's 16) open at level 0, `MOV STBC,#01H`.
     V (0 - 31): IE = 1, the entry (the handler stores 5DH at D1F2H)     D (32 - 47): IE = 0, MD0 = 24, 25, 26, 27
@@ -1700,7 +1697,7 @@ def q49():
 
 
 def q51():
-    """Point 3: the PSW's word read through the 01 prefix from internal RAM has 00H as its high byte (q42 18 - 23):
+    """The PSW's word read through the 01 prefix from internal RAM has 00H as its high byte (q42 18 - 23):
     which latch is the 00H. The block at FE00H holds no 00H byte around the instruction and the instruction is not
     at FE00H / FE01H: lead bytes (INC C = C2, INC B = C3: executed), the instruction, two bytes behind it, RET.
     W (0 - 11): ADDW AX,PSW (01 1D FE) with 2, 3, 4, 5 lead bytes (the prefix at FE02H ... FE05H) and three pairs of
@@ -1736,7 +1733,7 @@ def q51():
 
 
 def q52():
-    """Point 3, behind q51 (the bench request "set q52"): in q42 and q51 the block was called at FE00H,
+    """Behind q51: in q42 and q51 the block was called at FE00H,
     and in the 96 stored tests the instruction is the first of its snippet: "00H" / "the prefix's low address byte"
     are also the low byte of the last branch target every time. Here the target and the prefix's address differ
     and neither is xx00H.
@@ -1760,7 +1757,7 @@ def q52():
 
 
 def q53():
-    """Point 3, behind q52 (the bench request "set q53"). q52: from internal RAM the word read's high
+    """Behind q52. q52: from internal RAM the word read's high
     byte was 02H, 03H, 02H, 03H for a block called at FE02H, FE03H, FE06H, FE07H (00H at FE00H); from external code
     14H in all eight tests, the low byte of the snippet's own address (where the harness's RETI went), whatever lay
     between. Which bits of the target, and which branches count:
@@ -1790,9 +1787,9 @@ def q53():
     return out
 
 
-# ---- the noise remover on INTE2 (point 1 of the bench request) --------
+# ---- the noise remover on INTE2 --------
 def q54():
-    """Point 1: the noise remover on INTE2 (CPU pin 20). The bench host's GPIO17 -> BC548 holds the pin LOW from before
+    """The noise remover on INTE2 (CPU pin 20). The bench host's GPIO17 -> BC548 holds the pin LOW from before
     the load; `cpubus.py nmi --turns` releases it for a short time (a HIGH pulse: the pull-up's RC rise behind the
     transistor's storage time, the transistor's fast fall) and, GAP us later, for a long time (the pulse that ends the
     test when the short one made no request). INTM = 40H: ES2 = 1, the rising edge. NOT a set for bench.sh.
@@ -1818,7 +1815,7 @@ def q54():
 
 
 def q55():
-    """Point 2: the three rules of the unanswered read of FFFEH / FFFFH (m3.psw_read), on what q51 - q53 left. The
+    """The three rules of the unanswered read of FFFEH / FFFFH (m3.psw_read), on what q51 - q53 left. The
     word form ADDW AX,PSW (01 1D FE) everywhere; the observable is AX (acc.py resreg).
     S (0 - 5): the stack byte moved with the code in internal RAM: 1 ... 20 NOPs in front of the call (the pushed
        return address's low byte 2CH ... 3FH; it was 2BH in every test so far), called at FE0FH / FE1FH
@@ -1863,7 +1860,7 @@ def q55():
 
 
 def q32():
-    """HALT (the bench request "Macro-service session: sets q32 / q33").
+    """HALT.
     `MOV STBC,#01H` (HLT; CK1-0 = 00 as the monitor has them: fCLK = 6 MHz) with TM0 (MD0 = 20: an underflow 126
     states behind its start) as the way out. Probe set w17. NODRY=1: the emulator's HALT is not what is tested.
     0: IE = 1, TMIC0 open at level 7: the entry releases it       1: the same at level 0
@@ -1904,7 +1901,7 @@ def q33():
 
 
 def q29():
-    """NMI (the bench request, "Acceptance session, NMI"): the code waits in a loop with IE = 0 until the
+    """NMI: the code waits in a loop with IE = 0 until the
     NMI handler (RAM jump table entry 0) has written the marker and cleared a flag; the falling edge on the NMI pin
     comes from the bench host's GPIO (cpubus.py nmi). NOT a set for bench.sh: the emulator's dry run has no NMI and
     would wait for ever. The loop's instruction decides how long the entry can be held off: NOP (3 states), MULU
@@ -1942,7 +1939,7 @@ def q18t():
 
 
 def q56():
-    """Follow-up of the INTE2 session (point 1): the PSW latch (M.dl, m3.DL_SRC) on
+    """Behind q55: the PSW latch (M.dl, m3.DL_SRC) on
     loads and stores through [rp], where the rule "every cycle addressed through AD" was a prediction. The read is
     ADDW AX,PSW (01 1D FE) right behind the instruction tested; the observable is AX (acc.py resreg). Every value is
     set by the test so that no two candidates are equal: the memory byte 95H, A = 6AH (X = 00H), the operand at
@@ -1999,7 +1996,7 @@ def q57_one(name, setup, op, s=0xff, nops=0, store=True):
 
 
 def q57():
-    """The pointer / reset session's request (the bench request, "set q57"): what the PSW read's high byte (M.dl) is
+    """What the PSW read's high byte (M.dl) is
     behind a load, one input moved at a time. The read is ADDW AX,PSW (01 1D FE) as in q56; X = 00H, so AX's high
     byte minus A behind the instruction is the latch (acc.py resreg). Every test sets the latch first with a store
     through [rp] (MOV [DE],A, DE = D1C8H, the byte s = FFH unless the test moves it), then A = 6AH, then the
@@ -2041,7 +2038,7 @@ def q57():
 
 
 def q58():
-    """The w17 slot's request (the bench request, "set q58"): the PSW latch as a function of one input at a time,
+    """The PSW latch as a function of one input at a time,
     on q57's frame (q57_one: X = 00H; behind the marker MOV A,#s ; MOV [DE],A (D1C8H) ; MOV A,#6AH ; the
     instruction ; ADDW AX,PSW). The latch is AX's high byte minus A behind the instruction.
     E  (0 - 11):  s moved alone in front of the external load MOV A,[HL] (D1C6H = 95H): 01H, 02H, 04H ... 80H, FEH,
@@ -2050,7 +2047,7 @@ def q58():
     W  (16 - 20): MOV !D1C6H,A with A = 00H, FFH, 55H, AAH, 02H over s = FFH
     V  (21, 22):  MOV !D1C6H,A with A = FFH under s = 00H, 55H
     M  (23):      the marker alone: SEL RB7 (its end) directly in front of the internal load MOV A,[HL] (FE46H)
-    Added for the pairs of readings the request alone does not separate (the machine's open findings, "q58"):
+    Added for the pairs of readings the tests above alone do not separate:
     X1 (24):      the marker ; MOV A,#6AH ; the internal load (the SEL directly in front of the load, or not)
     X2 (25):      the marker ; MOV A,#6AH ; the external load (q56 test 0 with one instruction between)
     X3 (26):      s = FFH ; MOV A,#6AH ; SEL RB7 ; the external load (a SEL directly in front, with s known)

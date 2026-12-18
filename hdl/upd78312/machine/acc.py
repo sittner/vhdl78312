@@ -129,7 +129,7 @@ SETVARS['q45'] = SETVARS['q46'] = (('base', {}), ('HV=0', {'HV': 0}), ('ENT=any'
 # (q42's table as written: build/itest/bq/q42_predicted.md; its columns PSWRD=word / last / next / psw were readings
 # the set refuted and are gone from m3.psw_read)
 SETVARS['q42'] = (('base', {}),)
-# The last bench round. q49: HM = the reading "a release that resets the HLT F/F waits m states";
+# q49: HM = the reading "a release that resets the HLT F/F waits m states";
 # q51: the readings of the PSW's word read and of a byte read of FFFFH (m3.PSW_HI, PSWH_I, PSWH_X)
 SETVARS['q49'] = (('base', {}), ('HV=0', {'HV': 0}), ('HV=2', {'HV': 2}))      # (as written: + HM=1, refuted and gone)
 SETVARS['q51'] = (('base', {}), ('PSW_HI=pre', {'PSW_HI': 'pre'}), ('PSW_HI=next', {'PSW_HI': 'next'}), ('PSW_HI=nexthi', {'PSW_HI': 'nexthi'}),
@@ -140,13 +140,13 @@ SETVARS['q52'] = (('base', {}), ('PSW_HI=tgt', {'PSW_HI': 'tgt'}), ('PSW_HI=pre'
                   ('PSW_XHI=00', {'PSW_XHI': '00'}))
 SETVARS['q53'] = (('base', {}), ('PSW_HI=tgt3', {'PSW_HI': 'tgt3'}), ('PSW_HI=tgt', {'PSW_HI': 'tgt'}),
                   ('PSW_XHI=tgt', {'PSW_XHI': 'tgt'}))
-# q55 (INTE2 session): the three PSW rules on what q51 - q53 left (the stack byte moved, targets beyond
+# q55: the three PSW rules on what q51 - q53 left (the stack byte moved, targets beyond
 # FE18H, an entry, PUSHU / POPU, a word read of external RAM, a string)
 SETVARS['q55'] = (('base', {}), ('PSW_HI=dl', {'PSW_HI': 'dl'}), ('PSW_HI=tgt', {'PSW_HI': 'tgt'}), ('PSW_XHI=pre', {'PSW_XHI': 'pre'}))
-# q56 (the session behind the INTE2 session): the AD rule on loads and stores through [rp] (m3.DL_SRC)
+# q56: the AD rule on loads and stores through [rp] (m3.DL_SRC)
 SETVARS['q56'] = (('base', {}), ('DL_SRC=pins', {'DL_SRC': 'pins'}), ('DL_SRC=writes', {'DL_SRC': 'writes'}),
                   ('DL_SRC=reads', {'DL_SRC': 'reads'}), ('PSW_XHI=pre', {'PSW_XHI': 'pre'}), ('PSW_HI=dl', {'PSW_HI': 'dl'}))
-# q57 (the bench slot on w17): the latch behind a load, one input at a time
+# q57 (probe set w17): the latch behind a load, one input at a time
 SETVARS['q57'] = (('base', {}), ('DL_SRC=writes', {'DL_SRC': 'writes'}), ('DL_SRC=pins', {'DL_SRC': 'pins'}),
                   ('PSW_XHI=pre', {'PSW_XHI': 'pre'}))
 # q58 (behind q57): the latch as a function of one input at a time, and the stop rule's set

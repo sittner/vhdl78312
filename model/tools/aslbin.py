@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """The vendored, patched ASL (asm/asl-current) for the Python tools: its paths, and a stop with the build instruction
 when it is not built in this checkout. No fallback to a system ASL: stock ASL lacks the project's fixes (W12:
-MOVW sfr,#imm16; the address overflow errors check-fw names) and fails on some sources only, in the middle of a run."""
+MOVW sfr,#imm16; the address overflow errors) and fails on some sources only, in the middle of a run."""
 import os
 import sys
 

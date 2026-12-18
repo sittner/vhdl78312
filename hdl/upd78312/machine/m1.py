@@ -325,7 +325,7 @@ rows('-$4 B B B B W', 1, (4, 'MOV sfr,IMM'))        # MOV STBC,#byte (09 44; q23
 # falls: pins.py). Which of the five are B is from the ALE width, not from the cycles ('-$4 - - - B W' gives the same)
 
 
-# Entries and context switches (interrupt session). New words:
+# Entries and context switches. New words:
 #   V   the vector word is read from the mask ROM: an address cycle (ALE, no /RD) at the vector's address, 2 states
 #       as the data reads from the mask ROM that the harness makes; the first push comes 3 states behind its ALE,
 #       so one word follows (no capture can tell a 3-state cycle from this: nothing else can have the bus there)
@@ -349,7 +349,7 @@ rows('-$2 -$3 - J - - - A', None, (3, 'RETCS addr16'))          # 6 / 0 in the m
 # RETI has them; one of the four has the bus for a state (the fetch behind the target's first fetch comes a state
 # late, 10 of 10 captures; which of the four the captures do not say: put last)
 
-# Macro service (macro-service session): one row per mode, no opcode (key
+# Macro service: one row per mode, no opcode (key
 # (0, ...)); the row runs in place of the next instruction, the queue and PC stay. The head is the entry's: a first
 # word, then one state with the bus held and no ALE (A: the controller names the channel and the mode). R / W: the SFR's cycle (one, a byte or a word) and the memory's (one per byte).
 # 'out' = SFR -> memory, 'in' = memory -> SFR. Measured: 8 out inc (external and internal memory), 16 out inc,

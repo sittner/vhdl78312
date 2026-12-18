@@ -6,10 +6,9 @@ Companion of `docs/upd78312/cpu.md`. Section 1 is the inventory of the older CPU
 (they are not part of this repository), section 2 what was not carried over, section 3 the fifteen open questions
 and their decisions (3.0: the state of the list), section 4 what could not be checked.
 
-How the files were read: `two-phase.md` and `core.md` chapters 0 to 7 (with 8.6, 8.14, 8.16, 8.18.1) in full;
-every other file completely by a reading agent each, which returned a digest (facts with their tags, open items,
-superseded statements). The digests were used to classify the files and to settle contradictions; `cpu.md` is
-written from `two-phase.md`, `core.md` and the manual.
+`cpu.md` is written from `two-phase.md`, `core.md` (chapters 0 to 7, with 8.6, 8.14, 8.16, 8.18.1) and the manual.
+The other files were read completely and used through summaries of them (facts with their tags, open items, superseded statements), to
+classify the files and to settle contradictions.
 
 ---
 
@@ -23,8 +22,8 @@ there. "Source transcript" means: a copy of vendor pages; the vendor document is
 | File | Lines | What it is | Status |
 |---|---|---|---|
 | `core.md` chapters 0 - 7 | 1 938 | the consolidated description of blocks, micro-program, SFR map, evidence index, written as a description of the Python models | superseded by `cpu.md`, except 3.3 (the generated row table, the same rows as `make ucode`) and 4.1 (the generated SFR timing table), which `cpu.md` names and does not copy |
-| `core.md` chapter 8 | 1 330 | the Python model's bus unit, controller, sequencer and datapath as register classes; session logs | model, not chip; history. Its findings about the chip (8.6, 8.14, 8.16: the internal-ROM fetch) are carried into `cpu.md` 3.1.5 and question 1 |
-| `two-phase.md` | 731 | the core as a two-phase machine: pin timing in half-states (1.1), the register table, the plan for the VHDL core | current for the core's design (its sections 2 - 10 are the blueprint of the VHDL session); its chip facts (1.1, F1) are carried into `cpu.md` 2 and 5 |
+| `core.md` chapter 8 | 1 330 | the Python model's bus unit, controller, sequencer and datapath as register classes; work logs | model, not chip; history. Its findings about the chip (8.6, 8.14, 8.16: the internal-ROM fetch) are carried into `cpu.md` 3.1.5 and question 1 |
+| `two-phase.md` | 731 | the core as a two-phase machine: pin timing in half-states (1.1), the register table, the plan for the VHDL core | current for the core's design (its sections 2 - 10 are the blueprint of the VHDL core); its chip facts (1.1, F1) are carried into `cpu.md` 2 and 5 |
 | `peripherals.md` | 1 978 | the peripherals on paper: manual quotes, candidates, six bench parts as a log, the final interface (section 4), the closed list (14.8) | current for the facts (3.0, 4, 14.8); the rest history. Superseded by `cpu.md` chapter 6 |
 | `machine.md` | 4 053 | chronological log of how the rows, the limits, the controller, standby, reset and the PSW latch were found | history; its head is stale. Its "Not explained / not decided" list is carried into section 3 here |
 | `bench-requests.md` | 2 144 | the bench questions about the CPU with predictions and results | history; the only complete list of what was never measured (carried into section 3 and `cpu.md` chapter 8) |
@@ -57,7 +56,7 @@ records.
 |---|---|---|---|---|
 | the rows as a readable table, with the notation needed to read them and the field values with their counts | 3.3, with 3.1 and 3.2 (3.2's meanings are hand-written and checked against the rows) | 3.2.2, 4.1, 4.3 | the same rows as `make ucode` | `docs/upd78312/ucode-rows.md` |
 | the SFR timing per byte: owner, cycle length, the state a write acts in and a read samples in, reset value | 4.1 | 6.1 | the machine's SFR table | `docs/upd78312/sfr-timing.md` |
-| the check lines: what each line of `make check-machine` and `make check-periph-parts` compares, with its count | 6.1 | every `[C: check-machine x]` and `[C: check-periph-parts x]` tag | the checks' own list | `docs/upd78312/check-lines.md` |
+| the check lines: what each line of `check-machine` and `make check-periph-parts` compares, with its count | 6.1 | every `[C: check-machine x]` and `[C: check-periph-parts x]` tag | the checks' own list | `docs/upd78312/check-lines.md` |
 
 The appendix proper (`build/hdl/ucode_rom.txt`, `ucode_words.txt`, `ucode_decode.txt`, by `make ucode`) is build
 output and does not depend on `core.md`.
@@ -76,14 +75,14 @@ chip, **D** measurement detail or history.
 | | 2.15: CRC's bits "CM00 0, CM01 1, CM10 4, CM11 5" | W: the manual has CM00 0, CM01 3, CM10 4, CM11 7 (Figure 4-14) |
 | | the counts of the check lines that pin a failing count (`q59`, `q59b`, `inte2`, `latch`, `func`, `sets`) as evidence | not evidence for the number they pin; the gap behind each is a question or a line of `cpu.md` chapter 8 |
 | | the timer and count unit of the CPU model (`UF = -5`, `TM_START`, `CUF`), 5.2 P1 - P5 | P: two models of one counter; the part's rule is the chip's |
-| `core.md` 8 | the register classes, the dump formats, the session gates and workarounds | P, D |
+| `core.md` 8 | the register classes, the dump formats, the gates and workarounds | P, D |
 | | 8.6 / 8.14: "B and RD" as the internal-ROM model | S: B is refuted by the reset captures (8.16) |
 | `two-phase.md` | sections 2 - 10 as they describe `hdl-cpu-3` (signal names, removed registers, cost estimate, plan) | the core's design, not the chip; kept in that file |
 | | 7.2 "the pin is sampled at M" for NMI | an inference from one fitted number; part of question 2 |
 | `peripherals.md` | sections 1, 9 - 14.7 (the bench parts as a log), section 5 (the emulator's gaps), section 7 (workarounds), the model columns | D, P |
 | | "a write of TM0 while counting does not reach the counter"; "one six-state period is spent before the A/D starts"; "STF at the start of the frame"; "L_STF 7 ... 10 / the chain's phase"; "the divider runs on at n >= 1"; one-shot "O-2"; TMC0 "33H" | W / S, each corrected later in the same file |
 | `machine.md` | the tool sections, check tables, workaround tables, "Next" | P, D |
-| | `MOV !addr16,A` with a doubled state; "an extra ALE pulse is a micro-order"; hypotheses H1 - H5; the 8-bit ALU / 8-bit bus; the PSW-latch rules of the earlier sessions; the rule ARB / HOLD; "a return clears the scan counter through ISPR"; NMI "about 10 states" and "+ m"; "standby: the fetch ends first"; context switching "13 states" | W / S |
+| | `MOV !addr16,A` with a doubled state; "an extra ALE pulse is a micro-order"; hypotheses H1 - H5; the 8-bit ALU / 8-bit bus; the earlier PSW-latch rules; the rule ARB / HOLD; "a return clears the scan counter through ISPR"; NMI "about 10 states" and "+ m"; "standby: the fetch ends first"; context switching "13 states" | W / S |
 | `bench-requests.md` | predictions, parameter tables, bench housekeeping | D, P |
 | | "POPU has three extra states"; "a slow window behind DI / EI"; "vectored interrupts: no scan delay"; the structure reading "an address travels ahead of its cycle" | W / S |
 | `bench-requests-peripherals.md` | all (predictions, procedure, results restated in `peripherals.md`) | D |
@@ -144,7 +143,7 @@ pursued. The text below is the record.
   code (the q41 line, the reset captures) agree with the list. The last two sets (q59, q59b: routines of the mask
   ROM's user program) do not: a store to external RAM is 11 states on the chip and 12 by the rules, a table read from
   external memory 10 against 12, `mov A,!addr16` 10 against 11; a whole call through the mask ROM 316 against 322 or 312
-  depending on the variant. Two sessions tried single rules: a rule that fits the
+  depending on the variant. Single rules were tried in two attempts: a rule that fits the
   stores breaks the pushes of a CALL and the reset captures; "a doubled first state keeps the fetch in flight"
   fits q59b and fails all reset captures. The two groups of evidence contradict each other within every rule
   tried.
@@ -212,7 +211,7 @@ pursued. The text below is the record.
   measured 6.45 states and the half-integer in it are what a sample at M gives; under M-to-M that is a sample at
   the state boundary. None of (1), (3), (4) is proof, and neither is (2): see "What the search shows".
 - **The search of point (2).** One pass with a read-only script over the pod records
-  (`build/itest/bq/<set>/test_<n>.npz` of the main checkout; the cycle reader is that of
+  (`build/itest/bq/<set>/test_<n>.npz`; the cycle reader is that of
   `hdl/upd78312/tools/capread.py`, extended by the time from the last change of AD0 - 7 to ALE's fall;
   the tests' programs are in `<set>_trace.json`; the Python machine was not used). Of the 17 words, seven stand
   directly behind a word with a file access (the rows of ucode-rows.md 3): MOVBK's write (`L>RS · RB>AD,TA stp.w
@@ -303,7 +302,7 @@ pursued. The text below is the record.
   manual's own drawing, needs no circuit that nothing else asks for, and makes four separate oddities (the early
   address, the sample at M, the data path, the write data) one ordinary two-phase design. What stays open is
   only whether the chip is built against the limits ((1) to (3) above), which no stored capture can show. It
-  must be decided before the VHDL session assigns phases to the bus unit.
+  must be decided before the VHDL core's bus unit gets its phases.
 
 ### 3. Which string instructions are left for a pending request, and where?
 
@@ -556,7 +555,7 @@ of the numbers (`generic-audit.md` row 23). `cpu.md` states it. The text below i
 
 ### 15. The rows no capture pins
 
-**Decided: (b): the paper table, as the first step of the VHDL session** (`generic-audit.md` row 24).
+**Decided: (b): the paper table, as the first step of the VHDL work** (`generic-audit.md` row 24).
 `cpu.md` states it. The text below is the record.
 
 **Carried out** (the core's gate 2 compares every class and form it runs with Table 10.1,
@@ -576,7 +575,7 @@ manual's figure a probable misprint); the six PSW forms without the 01 prefix an
 - **Options.** (a) Accept the rows as they are. (b) Check each against the manual's count and its measured
   neighbour on paper and list the ones where the two disagree.
 - **What each changes.** One or two states of those instructions; for the empty list, some forty.
-- **Recommendation.** (b), as a table in the VHDL session's first step: it costs an hour and tells the tests
+- **Recommendation.** (b), as a table in the first step of the VHDL work: it costs an hour and tells the tests
   which rows are not backed.
 
 ### Where the items of `two-phase.md` 11 and 12 and of the withdrawn core document, 5 went
@@ -613,13 +612,14 @@ manual's figure a probable misprint); the six PSW forms without the 01 prefix an
    those pages as images; those pages were not opened.
 2. The manual's Figure 3-5, Table 3-2 and the legend of Table 10.1 are cited in `cpu.md` without a page: the old
    files disagree on the page numbers and the pages were not opened.
-3. No check line was run: `[C: check-machine x]` relies on the withdrawn core document, 6.3. `make ucode`'s three commands were run
-   in this worktree; the counts in `cpu.md` chapter 4 are from those files.
+3. No check line was run: `[C: check-machine x]` relies on the withdrawn core document, 6.3. `make ucode`'s three commands were run;
+   the counts in `cpu.md` chapter 4 are from those files.
 4. The subset counts behind `[C: function tests]` (3 692 of 3 692; 82 word forms; 570 tests of the displacement
    modes; 32 division-by-0 tests) are from the withdrawn machine log, not recounted. That the 3 708 blocks of the line are
    these 3 692 and the 16 tests of the encodings 09 80 to 09 83 (15 equal, test 1821 not) is the withdrawn machine log's
-   table for the session that added them ("3692 / 3692" to "3707 / 3708: + 16 tests"); the line was not run.
-5. The older files were read by reading agents, not by this session.
+   table for their addition ("3692 / 3692" to "3707 / 3708: + 16 tests"); the line was not run.
+5. The older files other than `two-phase.md` and `core.md` (the chapters named at the top) were used through summaries
+   only.
 6. `cpu.md` 3.1.5 restates the internal-ROM fetch rules as the withdrawn core document gives them; not compared with captures.
 7. Question 2, the search: (a) only strings with source and destination in external RAM were taken (in
    internal RAM a read and a write cycle look alike at the pins); (b) for CMPM and for macro service the word
@@ -630,7 +630,7 @@ manual's figure a probable misprint); the six PSW forms without the 01 prefix an
    code in internal RAM; three of them are anchored on the fetch rules of `cpu.md` 3.1.5 and not on the pins
    alone; no program has the case for RETI or POP PSW, and none with the code in external memory; which
    instruction stands in front of a RET was taken from the test's code bytes, not from a disassembly; (f) the
-   search scripts are not in the repository (this session changes two files only); the method is in the
+   search scripts are not in the repository; the method is in the
    question.
 8. Question 13: the conditions of the two PWM0 read-back sets are as the old documents describe them in a line
    each; the captures were not opened.

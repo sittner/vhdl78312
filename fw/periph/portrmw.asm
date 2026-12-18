@@ -1,7 +1,7 @@
 ; Copyright (C) 2026 Sascha Ittner
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; fw/periph/portrmw.asm: port latches and mode registers (tests F3 - F5 of the peripheral bench
-; rounds; bench file P21).  Under the monitor PM1 = 60H (P1.5 / P1.6 inputs with 15 k pull-ups only,
+; rounds, P21).  Under the monitor PM1 = 60H (P1.5 / P1.6 inputs with 15 k pull-ups only,
 ; the other P1 bits outputs into a connector, a decoder's inputs or nothing: docs/upd78312/test-board.md), PM2 = CFH, PMC2 = FFH, PM3 = 40H, PMC3 = 0FH.
 ;
 ; Parameter +0: the bit operation on P1 between the two reads: 0 none, 1 SET1 P1.0 (an output bit), 2 CLR1 P1.5

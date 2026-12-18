@@ -43,7 +43,7 @@ def fetched_image(paths, base, out):
     for a, v in seen.items():
         img[a] = v
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    if os.path.islink(out):                         # (a worktree's link into the main checkout: never written through)
+    if os.path.islink(out):                         # (a link to a file elsewhere: never written through)
         os.unlink(out)
     open(out, 'wb').write(img)
     return out

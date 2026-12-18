@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (C) 2026 Sascha Ittner
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""make check-emu-serial: the emulator's serial transmitter (model/emu/sertx.h in the system emulator, cycle mode) against the chip
+"""The emulator's serial transmitter (model/emu/sertx.h in the system emulator, cycle mode) against the chip
 records of the transmitter with a pinned generator: fw/periph/txstf.asm with a BRG write in the code (BRGW) as the sixth
 peripheral part's records r6/b7a, b7b, b9 have it (the capture set 2026-11-28/periph, r6, 16 records each; the CPU machine's
 line W1 in hdl/upd78312/periph/check.py, wired_lines, replays the same records through the machine).
