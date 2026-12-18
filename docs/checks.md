@@ -48,6 +48,18 @@ The full gate set `check-hdl-cpu-gates`, the single gates `check-hdl-cpu-gate1` 
 `check-hdl-cpu-phases`, `check-machine-structure`, `check-cpubus`). The plants (once, when a check or its checker is
 written): `check-emu-extint-plants`.
 
+## Continuous integration
+
+`.github/workflows/checks.yml` runs the checks that need nothing from outside the tree, in a Debian 13 container (its
+GHDL is 5.0.1, the version the gates were run with; the workflow's first step lists the packages):
+
+| When | What |
+|---|---|
+| every pull request, every push to `main` | `check-headers`, `check-asl`, `check-upd78312-pkg`, `check-machine-structure`, `check-cpubus`, `check-hdl-cpu-writers`, `check-emu-extint` (its part with captures says SKIP), gates 2, 4 and 5 |
+| every push to `main`, or started by hand | also gate 3 and `check-hdl-cpu-remon` |
+
+Not run there: the checks that need the stored bench captures, and the full function tests (level 1).
+
 ## Rules
 
 1. **A new check names a real fault** it would have caught, or a concrete risk, in one sentence.

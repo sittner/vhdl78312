@@ -1,0 +1,76 @@
+# Copyright (C) 2026 Sascha Ittner
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The checks that need nothing from outside the tree (docs/checks.md "Continuous integration"). Debian 13 has the GHDL
+# the gates were run with (5.0.1). The checks that read the stored bench captures are not called here: they could
+# only say SKIP.
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  checks:
+    name: static checks, gates 2, 4 and 5
+    runs-on: ubuntu-24.04
+    container: debian:trixie
+    timeout-minutes: 30
+    steps:
+      - &packages
+        name: Install the tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git make gcc g++ libc6-dev python3 python3-numpy ghdl-mcode
+          ghdl --version
+      - &checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: true
+          persist-credentials: false
+      - &assembler
+        name: Build the assembler
+        run: |
+          git config --global --add safe.directory "$PWD"
+          cp asm/asl-current/Makefile.def.tmpl asm/asl-current/Makefile.def
+          make -j"$(nproc)" -C asm/asl-current asl p2bin
+      - run: make check-headers
+      - run: make check-asl
+      - run: make check-upd78312-pkg
+      - run: make check-machine-structure
+      - run: make check-cpubus
+      - run: make check-hdl-cpu-writers
+      - name: make check-emu-extint (the rules; the part with captures says SKIP)
+        run: make check-emu-extint
+      - run: make check-hdl-cpu-gate2
+      - run: make check-hdl-cpu-gate4
+      - run: make check-hdl-cpu-gate5
+
+  # the longer simulations: after a merge, or started by hand
+  long:
+    name: ${{ matrix.target }}
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    container: debian:trixie
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [check-hdl-cpu-gate3, check-hdl-cpu-remon]
+    steps:
+      - *packages
+      - *checkout
+      - *assembler
+      - run: make ${{ matrix.target }}
