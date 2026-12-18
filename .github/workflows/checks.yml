@@ -52,6 +52,7 @@ jobs:
       - run: make check-hdl-cpu-writers
       - run: make check-hdl-cpu-lint
       - run: make check-emu-extint
+      - run: make check-emu-lateread
       - run: make check-hdl-cpu-gate1
       - run: make check-hdl-cpu-gate2
       - run: make check-hdl-cpu-gate4

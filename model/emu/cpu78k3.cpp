@@ -357,7 +357,8 @@ void Cpu::step() {
 	bit_addr_ = -1;
 	ic_written_ = false;
 	// cycle mode: the state before the instruction, for a second run with the values of late-bound reads
-	struct { uint16_t pc, sp, psw; int str_n; uint8_t iram[0x100], sfr[0x100]; } before;
+	// (filled and read only when late; the arrays are not cleared, this runs for every instruction)
+	struct { uint16_t pc = 0, sp = 0, psw = 0; int str_n = 0; uint8_t iram[0x100], sfr[0x100]; } before;
 	bool late = cycle_mode && late_read;
 	if (late) {
 		before.pc = pc; before.sp = sp; before.psw = psw; before.str_n = str_.n;
