@@ -3,7 +3,6 @@
 # writes it and make check-headers checks it. The files below take no header: data whose bytes a check reads, compares
 # or hashes; records written by tools; the third-party files kept with their own notices. When several annotations
 # match a file, the last one holds. Each block's "# reason:" line is the class headers.py reports.
-# headers.py toml SIDE prints the blocks that place a file of one public repository (cpu or clone).
 version = 1
 
 # reason: data

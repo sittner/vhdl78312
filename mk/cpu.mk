@@ -23,8 +23,7 @@ $(shell mkdir -p build/tmp)
 # where the bitstream builds and board runs write their large outputs (the bitstreams, Vivado's reports and logs,
 # the captures) and where Vivado keeps its temporary files: under build/ by default. A machine with a disk for
 # large data sets its own places in the untracked file local.mk beside this one (OUT_ROOT = /path/to/disk, VIVADO_TMP =
-# /path/to/disk/tmp); it is read when it exists (LOCAL_MK=/dev/null reads none: check-live-paths, check-need-lines judge
-# the public tree)
+# /path/to/disk/tmp); it is read when it exists (LOCAL_MK=/dev/null reads none)
 LOCAL_MK ?= local.mk
 -include $(LOCAL_MK)
 OUT_ROOT   ?= $(CURDIR)/build/out
@@ -70,66 +69,20 @@ CHIP_ITEST = $(or $(WT_MAIN),$(CURDIR))/build/itest
 # ---- the level-2 merge set (docs/checks.md "Level 2", one line per row): make check-level2 runs every line (or
 # LINES="boot vol" those), one target after the other, and prints PASS / NOT RUN / FAIL with the time of each
 # (model/tools/level2.py; logs in build/level2/). The conditional targets of a row are its lines too.
-L2_LINES    = live split headers public-machine asm cpu
-L2_live     = check-live-paths check-need-lines check-public-imports
-L2_split    = check-split-map
+L2_LINES    = headers asm cpu
 L2_headers  = check-headers
-L2_public-machine = check-public-machine
 L2_asm      = check-asl
 L2_cpu      = check-upd78312-pkg check-hdl-cpu-quick
 check-level2:
 	@python3 model/tools/level2.py $(foreach l,$(or $(LINES),$(L2_LINES)),$(l)=$(subst $(eval) ,$(comma),$(strip $(L2_$(l)))))
 .PHONY: check-level2
-# the live set's check (docs/checks.md level 2; model/tools/livepaths.py): every path a live target (make -n -B over
-# every target) or a script it reaches names exists, and docs/checks.md names no target that does not; nothing
-# private, seconds. `livepaths.py dead DIR` lists what nothing live reads
-check-live-paths:
-	python3 model/tools/livepaths.py check
-.PHONY: check-live-paths
-# the need lines of the public targets (docs/checks.md "Inputs outside the public tree"; livepaths.py needs): for every
-# target docs/checks.md names, each path outside the public tree that its tree's recipes, its prerequisites, the
-# programs its recipes run or the C / C++ sources of the programs it builds name is in a need line of that tree, and
-# need/<target> is the first prerequisite of every target that has one; nothing private, seconds. The planted fault:
-# make check-need-lines NEED_PLANT=NEED_check-fw= (a need line taken away) must fail
-check-need-lines:
-	python3 model/tools/livepaths.py needs $(NEED_PLANT)
-.PHONY: check-need-lines
-# the imports of the public trees (livepaths.py imports; docs/checks.md level 2): no public program (map side cpu, clone,
-# both) imports or runs a private one, no program of the CPU repository one of the side clone; in a tree without the
-# private files also no import that resolves to nothing there. Seconds, nothing private. The self-test plants an
-# import of a private module, of a module of the side clone from a CPU file and a run of a private script
-check-public-imports:
-	python3 model/tools/livepaths.py imports --selftest
-	python3 model/tools/livepaths.py imports
-.PHONY: check-public-imports
-
-# the split map as data (the rules model/tools/splitmap.py reads): every tracked path is placed
-# on one side (cpu, clone, both, fork, private) by exactly one rule (or one override), no rule is stale; seconds,
-# nothing private
-check-split-map:
-	python3 model/tools/splitmap.py selftest
-	python3 model/tools/splitmap.py check
-.PHONY: check-split-map
-# the licence headers (model/tools/headers.py; REUSE.toml, pub/*/NOTICE.md): every public source file of ours carries
-# its copyright and SPDX-License-Identifier lines (the generated sources from their generators), every other public file
-# is listed in REUSE.toml, no listed path is stale; seconds, nothing private. headers.py apply writes the headers
+# the licence headers (model/tools/headers.py; REUSE.toml, NOTICE.md): every source file of ours carries its copyright
+# and SPDX-License-Identifier lines (the generated sources from their generators), every other file is listed in
+# REUSE.toml, no listed path is stale; seconds. headers.py apply writes the headers
 check-headers:
 	python3 model/tools/headers.py selftest
 	python3 model/tools/headers.py check
 .PHONY: check-headers
-# the public set's text (model/tools/pubscan.py): the operator's machines and person, private places, project
-# shorthand, factory data by file name, in the CPU side's files a product named (class product); a hit not in
-# docs/public-text-rest.txt fails; seconds, nothing private
-check-public-text:
-	python3 model/tools/pubscan.py selftest
-	python3 model/tools/pubscan.py check
-.PHONY: check-public-text
-# one class alone, so that a class brought to its rest can be a level-2 line before the others are done (the class
-# machine since the publication edit's first piece: L2_public-machine); the same scan and rest list as above
-check-public-machine:
-	python3 model/tools/pubscan.py selftest
-	python3 model/tools/pubscan.py check --class machine
-.PHONY: check-public-machine
 
 # 78K/3 code: ASL (cpu 78310), then cross-checked against MAME's disassembler
 # the vendored, patched ASL (asm/asl-current, build it with its own Makefile: make -C asm/asl-current asl p2bin) if it is built,
