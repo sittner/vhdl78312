@@ -1716,6 +1716,7 @@ SFR_RESET = {0xff20: 0xff, 0xff21: 0xff, 0xff22: 0xff, 0xff23: 0xff, 0xff25: 0xf
              0xff82: 0x00, **{a: 0x47 for a in (0xffc0, 0xffc2, 0xffc4, 0xffc6, 0xffc8, 0xffca, 0xffcc, 0xffce, 0xffd0,
                                                 0xffd2, 0xffda, 0xffdc, 0xffde, 0xffe0, 0xffe2)}}
 
+RESET_IMG = os.path.join(WORK, 'build', 'remon', 'remon.bin')         # the EPROM image reset() starts with: the monitor
 
 def reset(phase=2, fill=0, tmax=60000, img=None, rx=None, stop_pc=None):
     """the machine from the release of /RESET: the mask ROM and the EPROM image (the monitor), every other byte not
