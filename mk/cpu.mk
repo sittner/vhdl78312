@@ -175,7 +175,7 @@ build/hdl/ucode_decode.txt build/hdl/ucode_words.txt build/hdl/ucode_rom.txt: $(
 ucode: build/hdl/ucode_decode.txt build/hdl/ucode_words.txt build/hdl/ucode_rom.txt
 
 .PHONY: check-machine-structure
-check-machine-structure:
+check-machine-structure: build/hdl/decode_ref.txt
 	python3 $(CPU)/hdl/upd78312/machine/structure.py selftest
 	python3 $(CPU)/hdl/upd78312/machine/structure.py check
 
