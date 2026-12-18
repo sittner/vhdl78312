@@ -106,7 +106,7 @@ of the core (core, serial, ports; no timer unit; the build is not part of this r
 ```sh
 python3 fw/itest/itest.py run build/itest/batches.json --serial /dev/ttyUSB0 -o res_fpga.json     # the board, 31 250 baud
 python3 fw/itest/triage.py compare build/itest/batches.json res_fpga.json build/itest/res_dev.json --res sim=res_sim.json
-GHDL=ghdl-gcc python3 fw/itest/triage.py sim build/itest/batches.json -o res_sim.json   # the chip as built, 20 - 33 min
+GHDL=ghdl-gcc python3 fw/itest/triage.py sim build/itest/batches.json -o res_sim.json   # the chip as built, about 30 min
 python3 fw/itest/triage.py gate chip:batches.json res_sim.json      # against the chip with exceptions.txt (the gate)
 python3 fw/itest/triage.py emu build/itest/batches.json --cr-ff -o res_emu_ff.json       # the emulator, CR00 / CR01 = FFH
 python3 fw/itest/triage.py show build/itest/batches.json 2934 --res chip=build/itest/res_dev.json --res fpga=res_fpga.json

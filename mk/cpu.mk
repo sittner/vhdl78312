@@ -305,7 +305,7 @@ check-hdl-cpu-quick: need/check-hdl-cpu-quick $(C3_PKG) $(TROM) $(C3_LAYOUT) bui
 # the chip's stored function tests as a gate (fw/itest/README.md "FPGA against the chip", hdl/upd78312/README.md 2.16):
 # the 3 710 tests of the packed batches on the chip as built (fw/itest/tb_itest.vhd, ghdl-gcc) against the
 # chip's results, CR00 / CR01 included, equal but the exception list fw/itest/exceptions.txt (each with its reason);
-# the gate's self-test first. About 20 minutes. chip:NAME = the chip's function-test data in
+# the gate's self-test first. About 30 minutes (28 on an i5-8500). chip:NAME = the chip's function-test data in
 # fw/itest/results/chip_2026-11-14 (in the tree; triage.py chip_path)
 check-hdl-cpu-itest: $(C3_PKG) $(TROM) build/remon/remon.bin build/hdl/dec78k3dump
 	python3 $(CPU)/fw/itest/triage.py gate-selftest chip:batches.json chip:res_dev.json
@@ -332,6 +332,11 @@ check-hdl-cpu-writers:
 .PHONY: check-hdl-cpu-gate1 check-hdl-cpu-gate2 check-hdl-cpu-gate3 check-hdl-cpu-gate4 check-hdl-cpu-gate5 check-hdl-cpu-gates \
   check-hdl-cpu-quick
 .PHONY: check-hdl-cpu-writers
+# the lint of the RTL (tools/lint.sh; hdl/upd78312/README.md 2.17): GHDL's analysis and its synthesis of the whole chip,
+# Verilator on the netlist, every warning an error; seconds
+check-hdl-cpu-lint:
+	$(CPU)/hdl/upd78312/tools/lint.sh
+.PHONY: check-hdl-cpu-lint
 # ---- the peripherals: the serial interface, the ports, the joined chip upd78312_mcu (hdl/upd78312/README.md 2.12 - 2.14) --
 # check-hdl-cpu-periph (in the quick tier and the full set): the units' benches (tb_serial, tb_ports, the manual-only
 #   functions off and on), the joined chip running tb/mcu_prog.asm, the stored captures r7/b12 / b12b replayed on the

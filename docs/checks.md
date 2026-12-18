@@ -9,7 +9,7 @@ show. The instruction gates and the chip's function tests are the judge; everyth
 
 | Check | What it judges | Cost |
 |---|---|---|
-| `make check-hdl-cpu-itest` | the 3 710 stored function tests of the packed batches on the core as built (`fw/itest/tb_itest.vhd`, `ghdl-gcc`) against the chip's results, equal but the exception list `fw/itest/exceptions.txt` (each with its reason) | ~35 - 55 min |
+| `make check-hdl-cpu-itest` | the 3 710 stored function tests of the packed batches on the core as built (`fw/itest/tb_itest.vhd`, `ghdl-gcc`) against the chip's results, equal but the exception list `fw/itest/exceptions.txt` (each with its reason) | ~30 min (28 on an i5-8500) |
 
 ## Level 2: the merge set
 
@@ -44,7 +44,7 @@ run the chip that was measured (`docs/upd78312/test-board.md`) with the test ROM
 ## Level 3: diagnostics (on demand)
 
 The full gate set `check-hdl-cpu-gates`, the single gates `check-hdl-cpu-gate1` ... `-gate5`, `check-hdl-cpu-periph`,
-`check-hdl-cpu-remon`, `check-periph-parts`, `check-emu-extint`, the structure checks (`check-hdl-cpu-writers`,
+`check-hdl-cpu-remon`, `check-periph-parts`, `check-emu-extint`, the structure checks (`check-hdl-cpu-writers`, `check-hdl-cpu-lint`,
 `check-hdl-cpu-phases`, `check-machine-structure`, `check-cpubus`). The plants (once, when a check or its checker is
 written): `check-emu-extint-plants`.
 
@@ -55,7 +55,7 @@ GHDL is 5.0.1, the version the gates were run with; the workflow's first step li
 
 | When | What |
 |---|---|
-| every pull request, every push to `main` | `check-headers`, `check-asl`, `check-upd78312-pkg`, `check-machine-structure`, `check-cpubus`, `check-hdl-cpu-writers`, `check-emu-extint` (its part with captures says SKIP), gates 2, 4 and 5 |
+| every pull request, every push to `main` | `check-headers`, `check-asl`, `check-upd78312-pkg`, `check-machine-structure`, `check-cpubus`, `check-hdl-cpu-writers`, `check-hdl-cpu-lint`, `check-emu-extint` (its part with captures says SKIP), gates 2, 4 and 5 |
 | every push to `main`, or started by hand | also gate 3 and `check-hdl-cpu-remon` |
 
 Not run there: the checks that need the stored bench captures, and the full function tests (level 1).
