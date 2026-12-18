@@ -361,11 +361,17 @@ check-hdl-cpu-remon: $(C3_PKG) $(TROM) build/remon/remon.bin
 .PHONY: check-hdl-cpu-periph check-hdl-cpu-remon
 # ---- the two-phase rebuild (docs/upd78312/two-phase.md) ---------------------------------------------------------------
 # check-hdl-cpu-phases: the static check (every register listed in hdl/upd78312/phases.txt) and the phase monitor's
-#   table from the last gate runs (gate 2's program and the monitor family of gate 1; both gates fail on a violation)
-check-hdl-cpu-phases:
+#   table from the last gate runs (gate 2's program and the monitor family of gate 1; both gates fail on a violation).
+#   Gate 2 runs first when it has left no log; gate 1 needs the stored bench captures, so without its log that part
+#   says SKIP and the rest still counts
+$(C3_W)/gate2.log.phases:
+	$(MAKE) check-hdl-cpu-gate2
+check-hdl-cpu-phases: $(C3_W)/gate2.log.phases
 	python3 $(CPU)/hdl/upd78312/tools/phasemon.py gen $(C3_W)
 	python3 $(CPU)/hdl/upd78312/tools/phasemon.py report $(C3_W)/gate2.log.phases
-	python3 $(CPU)/hdl/upd78312/tools/phasemon.py report $(C3_W)/monitor.log.phases --quiet
+	@if [ -e $(C3_W)/monitor.log.phases ]; then \
+	  python3 $(CPU)/hdl/upd78312/tools/phasemon.py report $(C3_W)/monitor.log.phases --quiet; \
+	else echo "SKIP $@, gate 1's part: no $(C3_W)/monitor.log.phases (make check-hdl-cpu-gate1 writes it; it needs the stored bench captures)"; fi
 .PHONY: check-hdl-cpu-phases
 
 # ---- uPD78312: the decoder dump and the instruction tests (hdl/upd78312/README.md) ----------------------------------------------------------------------
