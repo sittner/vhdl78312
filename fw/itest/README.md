@@ -214,8 +214,8 @@ Results: `results/campaign_2026-11-14/`.
 - A software-set request flag does not interrupt.
 - Interrupt entry sequence and timing are measured.
 
-## Bench requests
-`bench.py tests2.json outdir [set ...]` generates the bus-trace sets of the CPU bench requests (q1 / q1b:
+## Bench sets
+`bench.py tests2.json outdir [set ...]` generates the CPU's bus-trace sets (q1 / q1b:
 PUSH / POP lists and queued one-byte instructions, qx: instructions whose bytes wait in the queue, q4: RET with a full
 queue, q13: interrupt and macro-service acknowledge, q6: code in internal RAM, q11: compare strings, q12: branches after
 internal cycles, q7b: DI runs, q9: timer / counter units, q10: wait states). The sets that call routines of the test

@@ -29,9 +29,9 @@ LOCAL_MK ?= local.mk
 OUT_ROOT   ?= $(CURDIR)/build/out
 VIVADO_TMP ?= $(CURDIR)/build/tmp
 export VIVADO_TMP
-# the output folder exists, or is made when it is the default under build/ (a folder set in local.mk that is missing,
-# such as a link a worktree lacks, stops the build: in a worktree make wt-setup)
-OUT_READY = test -d $(OUT_ROOT) || { test "$(OUT_ROOT)" = "$(CURDIR)/build/out" && mkdir -p $(OUT_ROOT); } || { echo "$@: the output folder $(OUT_ROOT) is missing (local.mk; in a worktree: make wt-setup)"; exit 1; }
+# the output folder exists, or is made when it is the default under build/ (a folder set in local.mk that is missing
+# stops the build)
+OUT_READY = test -d $(OUT_ROOT) || { test "$(OUT_ROOT)" = "$(CURDIR)/build/out" && mkdir -p $(OUT_ROOT); } || { echo "$@: the output folder $(OUT_ROOT) is missing (local.mk)"; exit 1; }
 
 CXXFLAGS ?= -O2 -std=c++17 -Wall -Wno-unused
 
@@ -55,7 +55,7 @@ clean:
 .PHONY: clean
 
 # ---- inputs outside the public tree (docs/checks.md "Inputs outside the public tree"; model/tools/need.py). A check that
-# needs one (your own ROM dumps, stored captures, the chip data in the main checkout's build/itest, a
+# needs one (your own ROM dumps, stored captures, the chip data in build/itest, a
 # submodule) names it in NEED_<target> and takes need/<target> as its FIRST prerequisite: when one is missing the check
 # ends before anything is built from it, with one line "SKIP <target>: needs <what> (<where it comes from>)" and exit
 # status 77 (make reports "Error 77"; the level-2 aggregate check-level2 counts it as "not run", never as a pass).
@@ -132,7 +132,7 @@ check-asl: $(CPU)/asm/test78k3/regs.asm $(CPU)/model/tools/aslcheck.py build/das
 	python3 $(CPU)/model/tools/aslcheck.py --selftest
 .PHONY: check-asl
 
-# reverse-engineering monitor EPROM (fw/remon/README.md); check-remon runs every command in the emulator
+# reverse-engineering monitor EPROM (fw/remon/README.md); fw/remon/test_emu.py runs every command in the system emulator
 build/remon/remon.bin: $(CPU)/fw/remon/remon.asm $(CPU)/model/tools/aslcheck.py build/dasm78k3
 	@mkdir -p build/remon
 	$(ASL) -q -L -i $(ASLINC) -olist build/remon/remon.lst -o build/remon/remon.p $<
@@ -260,7 +260,7 @@ check-hdl-cpu-gate5: $(C3_PKG) $(TROM)
 	$(CPU)/hdl/upd78312/tools/build_core.sh
 	python3 $(CPU)/hdl/upd78312/tools/gate5.py --xp $(XP)
 # the full set: gates 2, 4, 5, 1, 3 at XP (about 3
-# minutes at XP = 1); gate 2 fails the target on any failing check (no row is open since the close session, hdl/upd78312/README.md 2.4)
+# minutes at XP = 1); gate 2 fails the target on any failing check (no row is open, hdl/upd78312/README.md 2.4)
 NEED_check-hdl-cpu-gates = assets/cpubus_bench_2026-11-26b assets/cpubus_bench_2026-11-17 assets/captures/2026-11-28/periph
 check-hdl-cpu-gates: need/check-hdl-cpu-gates $(C3_PKG) $(TROM) $(C3_LAYOUT) build/remon/remon.bin build/remon/rstphase.bin build/itest/rstphase_r1.bin $(PERIPH_W)/mcu_prog.bin $(PERIPH_W)/mcu_timers.bin
 	python3 $(CPU)/hdl/upd78312/tools/writers.py
@@ -312,7 +312,7 @@ check-hdl-cpu-itest: $(C3_PKG) $(TROM) build/remon/remon.bin build/hdl/dec78k3du
 hdl-cpu-coverage-table: $(C3_PKG) $(C3_LAYOUT)
 	python3 $(CPU)/hdl/upd78312/tools/coverage.py table
 .PHONY: hdl-cpu-coverage-table
-# rows session (hdl/upd78312/README.md 2.4, 4.7): gate 2's state counts against Table 10.1 (written by its last run to build/hdl/cpu3/counts.txt)
+# (hdl/upd78312/README.md 2.4, 4.7) gate 2's state counts against Table 10.1 (written by its last run to build/hdl/cpu3/counts.txt)
 # as the checked-in table hdl/upd78312/gates/counts.txt
 hdl-cpu-counts-table:
 	cp $(C3_W)/counts.txt $(CPU)/hdl/upd78312/gates/counts.txt

@@ -60,7 +60,7 @@ public:
 		case 0x57:
 			txb = v; txb_f = true;
 #ifdef SER_PLANT_AT_ONCE
-			// planted fault (make check-emu-serial; never a product option): the emulator's earlier rule, TxB into
+			// planted fault (model/tools/emuserial.py; never a product option): the emulator's earlier rule, TxB into
 			// the shift register at once when it is idle, STF at that instant, no wait for the generator's middle output
 			if (en() && tpos == 0 && !tld) { tsr = txb; txb_f = false; tld = true; moves++; if (sent) sent(txb); if (stf) stf(w); }
 #endif

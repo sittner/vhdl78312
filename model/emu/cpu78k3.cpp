@@ -310,7 +310,7 @@ void Cpu::step() {
 		int64_t at = 0;
 		bool ms = false;
 #ifdef EMU_PLANT_STRING_TO_COMPLETION
-		// the planted fault of check-emu-strexit (a test build only): the string runs to its end (the emulator's earlier rule)
+		// a planted fault (a test build only): the string runs to its end (the emulator's earlier rule)
 		if (false) {
 #else
 		if (pick_irq(cycle_mode ? (int64_t)bq.t : 0, at, ms) != -1) {

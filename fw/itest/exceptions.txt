@@ -1,13 +1,13 @@
-# The chip's stored function tests (the packed batches of the chip run of 2026-11-14, build/itest/batches.json of the
-# main checkout, against the chip's results build/itest/res_dev.json): the tests whose result block differs in the core, each with the
+# The chip's stored function tests (the packed batches of the chip run of 2026-11-14, batches.json in
+# fw/itest/results/chip_2026-11-14, against the chip's results res_dev.json there): the tests whose result block differs in the core, each with the
 # core's exact result there and its reason. Read by fw/itest/triage.py gate (check-hdl-cpu-itest, the quick form in
 # check-hdl-cpu-quick, and an FPGA build's board gate). The list is exact: a listed test that ran and equals
 # the chip fails the gate as well as an unlisted difference does, and so does a listed test whose difference is not
 # exactly the pinned bytes (one more byte, another value).
 # DIFFS: a comma list of FIELDbyte:CORE/CHIP (hex), e.g. regs1:48/35 = byte 1 of the field regs (fw/itest/itest.py
 # FIELDS: regs 16, psw 2, sp 2, saddr 32, ram 64, sfr 4 bytes) is 48H in the core and 35H on the chip, every other byte
-# of the 120-byte result block equal. Pinned from the FPGA board's run of 2026-12-05 (build/itest/res_board.json of the main
-# checkout), which equals the simulation of the core as built on all 3 710 blocks.
+# of the 120-byte result block equal. Pinned from the FPGA board's run of 2026-12-05 (its result file is not part of
+# this repository), which equals the simulation of the core as built on all 3 710 blocks.
 # INDEX CLASS DIFFS REASON
 44 psw01 regs1:48/35 019DFE (XOR A,PSWL through the 01 prefix): the chip reads the next opcode byte (3AH), the core the PSW (cpu.md 3.4.5, 7; open-questions.md 6)
 1821 undef09 ram4:0b/ff 099226D1: 09 82 / 86 / 92 / 96 run the chip's row DECC (C - 1, the read at the next instruction's address, its write to FFBBH): C is the chip's, but the chip also leaves FFH at D104H, which nothing explains (no rule, no record: docs/upd78312/generic-audit.md row 2, open-questions.md 9)

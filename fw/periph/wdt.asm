@@ -1,7 +1,7 @@
 ; Copyright (C) 2026 Sascha Ittner
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; fw/periph/wdt.asm: the watchdog (test F1 of the peripheral bench rounds;
-; bench file P20).  Vector 000AH -> mask ROM 200FH -> the monitor's `BR !CF0CH` (RAM jump table entry 4, RETI after
+; fw/periph/wdt.asm: the watchdog (test F1 of the peripheral bench rounds,
+; P20).  Vector 000AH -> mask ROM 200FH -> the monitor's `BR !CF0CH` (RAM jump table entry 4, RETI after
 ; reset): the routine puts `BR !wdhdl` there and RETI back at the end.
 ; Assembly symbol WDMV: the WDM value (RUN = 1 and WDI; MOV WDM,#byte is the only way to write WDM).
 ; Parameters: +0 TMC0 (80H: fCLK/6, C0H: fCLK/128) for the time stamps; +1 / +2 D (low, high): turns of a 7-state..

@@ -1,7 +1,7 @@
 ; Copyright (C) 2026 Sascha Ittner
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; fw/periph/wdnmi.asm: WDM.PRC, the priority between the watchdog's and the NMI pin's nonmaskable requests (group 3 of
-; the third part; bench file "Group 3").  Needs the GPIO17 stimulus on NMI (pin 17): the CPU session's NMI pinning.
+; the third part).  Needs the GPIO17 stimulus on NMI (pin 17): the pinning of the CPU's NMI captures.
 ; Vectors through the monitor's RAM table: NMI 0002H -> CF00H, watchdog 000AH -> CF0CH (RETI after reset).
 ; The routine: TM0 free at fCLK/128 for stamps; MOV WDM,#WDMV (RUN, TBC6: overflow after 5.46 ms).  The watchdog
 ; handler's first entry writes WDM again at once (a clear inside the first 16 counts: a second watchdog request at

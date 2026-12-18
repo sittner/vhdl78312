@@ -666,7 +666,7 @@ restructured or kept:
 
 ### 9.1 Today (hdl-cpu-3)
 
-Entities alone (the brief; README synthesis table): datapath 762, sequencer with former 443, bus unit 446,
+Entities alone: datapath 762, sequencer with former 443, bus unit 446,
 interrupt controller 173, system control 129. The joined core [H: `syn/core/util_hier.rpt`, 13:11]: **1 990 LUT, 920
 FF, 4 RAMB36 + 3 RAMB18, WNS +0.52 ns**, by hierarchy: `seq` 1 002 (of them the former 132), `biu` 446, `dp` 242 (48
 LUT RAM), `ic` 172, `sys` 128. (In the joined core most of the datapath's selection logic is counted under `seq`;
@@ -748,7 +748,7 @@ Steps 1 – 3 each leave a core that still uses several edges; the monitor of st
 
 ### 10.3 Limits the make targets enforce
 
-- `check-hdl-cpu-syn ENTITY=core` (the five entities measured inside the joined core; an entity alone is not
+- `check-hdl-cpu-syn ENTITY=core` (a synthesis target, not part of this repository; the five entities measured inside the joined core; an entity alone is not
   synthesised) fails above the budget (LUT, FF, block RAM) or below the slack; it reads the numbers from the reports
   and writes them into the verdict line of its stamp `gates/syn_core.pass`.
 - No path into the core from another block is covered by the 8-period constraint unless that block holds the

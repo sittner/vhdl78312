@@ -12,7 +12,7 @@ data byte of reads and writes.
 
   cmp_bus.py SET [SET ...] [-v] [--first I] [--count N] [--phase P] [--jobs J]
   cmp_bus.py SET ... --expect FILE               pass when exactly the traces of FILE differ, each with its numbers
-                                                 (make check-cycle-bus: cmp_bus_known.txt; a new, a changed or a
+                                                 (the list: cmp_bus_known.txt; a new, a changed or a
                                                  now-agreeing trace fails); --write-expect FILE writes the list
   cmp_bus.py --show SET N LO HI [--phase P]     side by side: emulator instructions, emulator cycles, chip lines
       SET = s2 s3 s4 s5 camp irq phase (build/itest/<dir>/..._trace_b.json and its trace/ directory)
@@ -49,10 +49,10 @@ SETS = {
     'irq': ('build/itest/camp/c_irqtr', 'build/itest/camp/irqtrace'),
     'phase': ('build/itest/phase/p_trace', 'build/itest/phase/trace'),
 }
-# bench requests (fw/itest/bench.py): build/itest/bq/<set>_trace*.json, captures in <set>/; a set name not above is
+# bench sets (fw/itest/bench.py): build/itest/bq/<set>_trace*.json, captures in <set>/; a set name not above is
 # taken as one of these (a superproject's own bench sets too)
 for _s in ('q1', 'q1b', 'qx', 'q4', 'q7b', 'q13', 'q6', 'q11', 'q12', 'q7', 'q8', 'q9', 'q10',
-           'q6b', 'q6c', 'q13b', 'q13c', 'q13d', 'q5c', 'q14', 'q14b', 'q15', 'q16'):   # this line: the overnight sets (captures of 2026-11-17)
+           'q6b', 'q6c', 'q13b', 'q13c', 'q13d', 'q5c', 'q14', 'q14b', 'q15', 'q16'):   # this line: the captures of 2026-11-17
     SETS[_s] = (f'build/itest/bq/{_s}_trace', f'build/itest/bq/{_s}')
 
 

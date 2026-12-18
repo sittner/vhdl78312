@@ -77,7 +77,7 @@ def sfrseq_records(sub=None):
 # the sfrseq records the gate replays (README 2.15): every one whose cycles and data the joined chip reproduces. The
 # other 54 reproduce every cycle's kind, address and state too but sample something the replay cannot know: pin levels
 # (P0 / P2 / P3 on the test board, tb_mcu's pin model differs: workaround 15; P22's PWM outputs, not built), a
-# register the bench's earlier session left (P0L / P0H in P23d / P23q, CPT0 in P18h, FRCC's OVF in P25o1), the time
+# register an earlier run on the board left (P0L / P0H in P23d / P23q, CPT0 in P18h, FRCC's OVF in P25o1), the time
 # base's absolute count (P18g, P22ep, P19e1 - 3), the one-shot's fCLK / 12 phase (P19f41, P19f44)
 SFRSEQ_GATE = """
     r2/P18a r2/P18b r2/P18c r2/P18d r2/P18d_cr20 r2/P18e r2/P18e_cr20 r2/P18e_cr81 r2/P18e_cr82 r2/P18e_cr83
@@ -120,7 +120,7 @@ def asl(src, out, defs):
 
 def image(prog, defs, pro, tag, par=()):
     """the program at C000H (its parameter bytes from C0F0H on), the boot stub at 2000H (behind the mask ROM's reset
-    code, BR !2000H). TM0 / TM1 are undefined after /RESET [M p.134] and the monitor's session had left them at some
+    code, BR !2000H). TM0 / TM1 are undefined after /RESET [M p.134] and what ran under the monitor before had left them at some
     value: the stub writes FFFFH, a value other than 0000H (a start with TM = 0000H borrows at once, NOTE 2 [M p.134];
     with any other value the start presets MD, so every nonzero value gives the same run). Returns the hex file and the
     set of addresses the program and its parameters define (the listing's bytes)"""

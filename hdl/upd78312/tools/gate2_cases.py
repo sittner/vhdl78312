@@ -589,7 +589,7 @@ class Cases:
                     self.spsw(f'{op} {form}', p)
                     L('        movw    ax,0ffa8h')
                     self.spair(f'{op} {form}', 'ax', r)
-        # the example of the brief: ADDW saddrp,saddrp with a carry out of bit 15 and the half carry, in internal
+        # an example: ADDW saddrp,saddrp with a carry out of bit 15 and the half carry, in internal
         # RAM; its state count judged: 6 [M Table 10.1: ADDW saddrp,saddrp 6] (the row's words, tools/coverage.py)
         x, y = 0xf6c8, 0x1a3b
         r, p = alu16('addw', x, y, 0x00)
@@ -793,7 +793,7 @@ class Cases:
                            ('bn', s), ('bp', not s), ('bgt', not ((v ^ s) | z)), ('bge', not (v ^ s)),
                            ('blt', v ^ s), ('ble', (v ^ s) | z), ('bh', not (z | cy)), ('bnh', z | cy)):
                 self.bcc(ins, c, pin, f'{ins} PSW {pin:02x}')
-        # the example of the brief: a conditional branch not taken: the PC behind it (the next instruction runs),
+        # an example: a conditional branch not taken: the PC behind it (the next instruction runs),
         # the state count 3 [DS p.41, M Table 10.1: BC $addr16 7 (3)]; taken 7
         L = self.L
         for ins, form in (('br', 'rp'), ('br', '[rp]'), ('call', 'rp'), ('call', '[rp]')):

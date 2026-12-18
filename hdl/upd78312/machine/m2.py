@@ -817,7 +817,7 @@ CU_START = 1                        # the same for UDC0 on its 3-state clock: a 
 TMC_LONG = 6                        # states the count as read runs ahead of the edge the request counts from (measured: q34 T)
 TM_START = 2                        # a read that ends k timer clocks behind the edge the TS write ended on returns MDn - max(0,
 #                                     k - TM_START) (measured: 1681 timer forms; why 2: not known)
-# The mask-ROM fetch (the register session's model, no switches): the bus unit's registers
+# The mask-ROM fetch (a model in registers, no switches): the bus unit's registers
 # RAV ("the ROM's address register holds SPC": the last fetch was not given up and no branch came since; a fetch
 # needs an address state of its own when RAV = 0, one state per byte when RAV = 1; they replace the constants ROM_FIRST = 2,
 # ROM_PAUSE = 1) and RFL (states left to the data state of the fetch in flight). A data cycle of the execution unit
@@ -1636,7 +1636,7 @@ def batch(img, phase=0, tmax=3000000, sp=0xdf80, psw=0, pre=None, fill=0, romwr=
     if FROM_RESET:                                  # the monitor run from /RESET to its call (monitor_state())
         S = monitor_state(fill, stable_key())
         M.mem[:], M.psw, M.sp, M.mw = S.mem, S.psw, S.sp, S.mw
-        if romwr:                                   # (ROMWR_SP: that session's monitor had two bytes more stacked)
+        if romwr:                                   # (ROMWR_SP: the monitor of that bench run had two bytes more stacked)
             M.sp = ROMWR_SP
         M.dl, M.jtgt = S.dl, S.jtgt
     M.romwr = romwr
@@ -1904,7 +1904,7 @@ SALT = {}                           # what else a tool changes between two calls
 
 def stable_key():
     """what _key() covers, as text that is the same in every process (_key() hashes strings, and Python salts str
-    hashes per process: as the key of monitor_state's disk cache it never hit across the processes of checks.py)"""
+    hashes per process: as the key of monitor_state's disk cache it never hit across the processes of one check)"""
     return repr((sorted((k, tuple(v[0])) for k, v in ROWS.items()), ENT, ENT_LAT,
                  [(k, repr(getattr(IntCtl, k))) for k in sorted(dir(IntCtl)) if k.isupper()], sorted(SALT.items())))
 
@@ -2120,7 +2120,7 @@ CAPSETS = None                      # (the sets of the checks: STORED and ROUND 
 
 
 def index_sets():
-    """the sets of the pin tool's index: every set of the checks (checks.py's capture lines) that has captures, each
+    """the sets of the pin tool's index: every set of check-machine's capture lines that has captures, each
     capture once (not the repeats of q18). A row pinned by a later set alone (RETCS: q27 11 / 13) counts as
     pinned"""
     out = []
@@ -2428,17 +2428,17 @@ STAT = [0]
 # underflows (batch(pre=...)), as it tries the six phases of the timer clock
 PRETM = {('q6c', 71): 5, ('q6c', 72): 5, ('q6c', 73): 5, ('q6c', 74): 8, ('q6c', 75): 8, ('q6c', 76): 8, ('q6c', 77): 5,
          ('q6c', 78): 5, ('q6c', 79): 8}
-# ONE bench session (the first six captures of q18r, q19 - q22, q23 up to the capture before `CALLT [40H]`
+# ONE bench run, without a reset in it (the first six captures of q18r, q19 - q22, q23 up to the capture before `CALLT [40H]`
 # from internal RAM stopped the monitor): the harness's store of 0000H to the address 0000H (a test without a fix-up)
-# is an external write cycle there, four states with /WR; in every other session (2 000 captures before and after)
+# is an external write cycle there, four states with /WR; in every other bench run (2 000 captures before and after)
 # the same store is an internal cycle of two states. The machine has no part for this: a state of the chip that a
-# reset ended and that nothing in these captures sets. Marked per capture, as PRETM is; bench request g1
+# reset ended and that nothing in these captures sets. Marked per capture, as PRETM is; sets q34 G and q44 test it
 ROMWR = (('q18r', range(0, 6)), ('q19', range(999)), ('q20', range(999)), ('q21', range(999)), ('q22', range(999)),
          ('q23', range(0, 186)))
-# ... and in the same session the monitor called its batches with SP DFFDH, two bytes more on its own stack than the
+# ... and in the same bench run the monitor called its batches with SP DFFDH, two bytes more on its own stack than the
 # run from reset gives (DFFFH): the harness's restore and its last POP / RET at DFF9H ... DFFCH in all 274 captures
 # (seen 2026-11-28 when the comparison went past the last POP PSW: until then those cycles were not compared). Read
-# from the captures, like ROMWR; something earlier in that session (no reset since) left a return address behind
+# from the captures, like ROMWR; something earlier in that run (no reset since) left a return address behind
 ROMWR_SP = 0xdffd
 # Sets taken through `cpubus.py nmi` (an edge on the NMI pin from the bench host; several captures per test, in
 # folders of their own): (folders, the edge as an input of the run). 'stop': the edge comes while the oscillator
@@ -2606,7 +2606,7 @@ def _nmi_turns(img, sp, psw, k):
     return out
 
 
-# The sets of `make check-machine` (checks.py). Every capture is run once, from the monitor's call, whether its
+# The sets of the check lines of check-machine (docs/upd78312/check-lines.md). Every capture is run once, from the monitor's call, whether its
 # test's code is external or copied to internal RAM. Their captures are inputs, as every set's (class chip)
 STORED = 'q1 q1b qx q4 q7b q9 q10 q11 q12 q16 q17 s2 s3 s4 s5 phase q6 q6b q6c q18'
 ROUND = 'q19 q20 q21 q22 q23 q24 q25 q26 q18r q18s q18t'
@@ -2615,7 +2615,7 @@ ROUND = 'q19 q20 q21 q22 q23 q24 q25 q26 q18r q18s q18t'
 # sets that were predicted before they were taken)
 IRQSETS = 'q4 q10 q12 q13 q13b q13c s2 s3 s4 s5 q23 q27 q28 q6c'
 IRQALL = 'q30 q31'
-# the sets of the other capture lines of checks.py (q34, standby, nmi, q39 ... q44, the last bench round)
+# the sets of the other capture lines of check-machine (q34, standby, nmi, q39 ... q44, q49, q51 - q53)
 LATER = 'q34 q32 q33 q35 q36 q37 q38 q45 q46 q29 q47 q47b q39 q40 q42 q43 q44 q44w q49 q51 q52 q53'
 # every stored capture with a vectored request (entries by a timer or by software, a string left for a request, the
 # 01 prefix), for `m2.py bus @int`

@@ -714,7 +714,7 @@ def main(a):
             clst.append((base, tail, R['cls'][c][0], fkind[base], int(c == prefix_cls), nd.get(c, 1)))
         else:
             clst.append((0, 6, 1, 0, 0, 1))
-    # every byte of an instruction is taken from the queue by its row (rows session): the decode removes the opcode's
+    # every byte of an instruction is taken from the queue by its row: the decode removes the opcode's
     # first byte, a word's k (or the first-word kind) the rest, while the class table's byte count only counts them
     # into PC; a row that takes fewer bytes than its class has would leave bytes in the queue behind a PC past them
     for c in range(512):

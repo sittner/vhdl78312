@@ -1,6 +1,6 @@
 ; Copyright (C) 2026 Sascha Ittner
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; fw/periph/rxe.asm: the receiver with RXE = 0 in the middle of a frame (third part, group 1; bench file "Third round").
+; fw/periph/rxe.asm: the receiver with RXE = 0 in the middle of a frame (third part, group 1).
 ; The host sends a two-byte MIDI message (C0H, then the byte under test 353 us later: the interface's spacing);
 ; the routine waits for the first byte's SRF, then counts D1 turns of a 9-state loop... (the states from the record),
 ; writes SCM = 09H (RXE = 0, the rest as 49H), counts D2 turns, writes SCM = 49H (RXE = 1) again, and polls SEIC.7 /

@@ -60,7 +60,7 @@ Added for the shifts, ROR4 / ROL4, the word forms and the 01 prefix:
   d4m / d4a  ROR4 / ROL4's two passes: the memory's new byte, A's new value (A: a pass function by the opcode)
   The 01 prefix is a row of three words without a job; the rows behind it are the rows without it (Insn.pre).
   MULU / MULUW / DIVUW / DIVUX: under C5 with add and shift as two passes they are shorter than the limits allow
-  (MULU 17 against 18; the others by far). On the user's decision they run on MD (UNDECIDED): the cheapest
+  (MULU 17 against 18; the others by far). By decision they run on MD (UNDECIDED): the cheapest
   machine that meets the counts, a 16-bit shift register Q and one restoring / shift-add step per state ('ms',
   'ds'), TB cleared at the start (clr). psw_read(): the PSW through the 01 prefix (the stored PSW tests).
   m3.py rows: a turn of a loop is also placed as two turns (what the second costs: TURN_BUDGET), and a loop row
@@ -157,7 +157,7 @@ def w(x=None, alu=None, bus=None, k=0, keep=False, bit=False, gap=False, ad=Fals
     ack  'ms' (macro service): the transfer's state with the bus held: the controller names the channel and the mode
     bit  'msend' (macro service): the request flag of the transfer's source <- 0, or its ISM <- 0 when the count
          reached 0 (ZL); the scan counter is cleared with it
-    ack  (interrupt session) the sequencer has the bus for this state and no ALE comes: an access to the interrupt
+    ack  the sequencer has the bus for this state and no ALE comes: an access to the interrupt
          controller over the peripheral bus (m1's A). 'int': the acknowledge (the vector number comes back, the
          request flag is cleared, the ISPR bit set); 'ret': a return's reset of the ISPR bit and of EOS
     stop from this word on the bus unit starts no fetch, until the branch word (m1's 'word!')
@@ -703,7 +703,7 @@ row([w(k=3), w(bus=('Ra', 1)), w(x=('D', 'DO'), bus='Rd'), w(bus=('Ra', 0)), w(b
      w(x=('D', 'DO'), bus=('Wa', 1))], None, (3, 'XCH saddr,saddr'), (3, 'XCHW saddr,saddr'))
 
 # ---- MULU, MULUW, DIVUW, DIVUX with the multiply / divide step unit MD (UNDECIDED) ---------
-# MD (the user's decision: the cheapest part that meets the chip's counts; basis R from the four rows, A
+# MD (by decision: the cheapest part that meets the chip's counts; basis R from the four rows, A
 # for its form; the documented ALU cannot do it: two passes a step at least): a 16-bit shift register Q on the bus,
 # and one step per state: multiply = TB + (Q0 ? TA : 0) shifted right with its carry, the bit out into Q's top;
 # divide (restoring, as the stored division-by-0 tests and the 78K/0 manual require) = (TB << 1 | Q15) - TA kept
@@ -1426,7 +1426,7 @@ PSW_XHI = 'dl'      # external code, a word read of FFFEH: its high byte. 'dl' =
 #                     01 prefix (the 96 stored tests: the instruction is the first of its snippet there, where the
 #                     harness's RETI went: the same byte); 'tgt' = the low byte of the last branch target ('atgt',
 #                     the last target not made by a displacement, needed a list of mnemonics in the bus unit: gone)
-# DL_SRC (q56, the follow-up of the INTE2 session): which cycles load M.dl. 'ad' = every cycle addressed through the
+# DL_SRC (q56, behind q55): which cycles load M.dl. 'ad' = every cycle addressed through the
 # address latch AD (q55: a part, 110 / 110; a read: the row's first such byte, a write: its byte); the neighbours the
 # set q56 decides: 'pins' = only such a cycle at an external address (the latch on the pins' side: every AD cycle of
 # q55 was external); 'writes' = only the writes; 'reads' = a row's first AD read wins over its writes (XCH A,[HL])
@@ -2864,7 +2864,7 @@ def places(words, inloop=False, behind_loop=False):
 
 
 def gaps():
-    """the table of goal 3: every word without a job (gap) of every field row, by what is in front of it and what
+    """the table of the gaps: every word without a job (gap) of every field row, by what is in front of it and what
     follows it"""
     seen = {}
     for key, (words, tail) in FIELDS.items():

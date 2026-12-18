@@ -11,7 +11,7 @@ probe set w18t by default; PCAP_WIRING picks w19rx or w20r (all three below, on 
         parameters, the scope's x origin).
   pcap.py show DIR/FILE.npz [FROM TO]   the bus table (times in states from the marker's ALE) and the edges of
         RxD (D11), TxD (CH4: the first sample that leaves the rail) and INTE2 (CH2) on the same axis
-  pcap.py selftest                       the edge finder on a made-up record (make check-periph)
+  pcap.py selftest                       the edge finder on a made-up record
 
 TxD's edges on this board take 0.7 / 1 us between the rails (a load of the board, measured 2026-11-28 with the
 probe's compensation checked): an edge is the first analog sample more than 0.8 V from the rail it leaves, after at least
@@ -188,7 +188,7 @@ def uart(ed, bit=192.0):
 
 
 def leads(a):
-    """the leads check of the brief: RxD (D11) and TxD (CH4) decode as 31 250 baud frames, INTE2 (CH2) high"""
+    """the leads check: RxD (D11) and TxD (CH4) decode as 31 250 baud frames, INTE2 (CH2) high"""
     z = np.load(a.file)
     ed, cyc = edges_states(z)
     for s in ('RxD', 'TxD'):

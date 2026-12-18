@@ -2,12 +2,12 @@
 # Copyright (C) 2026 Sascha Ittner
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Group 3 of the third part (the NMI round): one program per call with one NMI pulse from the bench host (GPIO17 ->
-BC548 -> NMI, pin 17: the CPU session's NMI pinning, CH2 on pin 17), captured.  NOT FOR THE PINNING w19 / w18t (the
+BC548 -> NMI, pin 17: the pinning of the CPU's NMI captures, CH2 on pin 17), captured.  NOT FOR THE PINNING w19 / w18t (the
 stimulus is on pin 20 there): the run refuses unless NMIRUN_PIN17=1 says the stimulus and CH2 are on pin 17.
 
   nmirun.py wdnmi WDMV N        WDM.PRC against NMI (wdnmi.asm; WDMV 80H / 90H); scope on the marker, 10 ms window
-  nmirun.py stopnmi WDMV N      STOP released by NMI (stopnmi.asm; WDMV 80H / 00H / 02H): STOP NEEDS THE USER'S WORD
-                                PER RUN; scope on CH2's falling edge, 50 ms window (2 ms in front of the edge)
+  nmirun.py stopnmi WDMV N      STOP released by NMI (stopnmi.asm; WDMV 80H / 00H / 02H): STOP: CONFIRM EVERY
+                                RUN; scope on CH2's falling edge, 50 ms window (2 ms in front of the edge)
   nmirun.py check               the leads check (W17): monitor idle, scope on CH2's falling edge, one pulse: CH2 must
                                 show the edge and the bus the NMI entry (a fetch from the RAM slot CF00H: A13 A12 A9 A8
                                 = 0011, low byte 00) within a few hundred states behind it

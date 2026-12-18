@@ -465,7 +465,7 @@ def check_count():
             res[mode] = [u['phase'] for u in replay(rec.path(b), count_parts, U)[0] if u['phase'] in pin]
         want = keep[ch]
         other = 'next' if want == 'match' else 'match'
-        decides = '83' in b                 # CR = 82H is the control: both readings fit it (bench file, B2)
+        decides = '83' in b                 # CR = 82H is the control: both readings fit it (B2)
         this = bool(res[want]) and (not res[other] or not decides)
         ok &= this
         txt.append(f'{b.split("/")[1]}/{b[-1]} (channel {ch}, phase {pin}): {want} fits, {other} '

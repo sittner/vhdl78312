@@ -14,7 +14,7 @@ The one-shot's fCLK/12 is one more divider by two behind the 6-state edges, its 
 (P19 e / f measured the 12 states, r3/P19e2, r3/P19fm).
 
 The time base counter (PDF 173 - 174): 20 bits of fCLK, cleared by RESET only, never stopped. Its value in state t is
-(t0 + t) mod 2^20, t0 the record's unknown (from reset: the CPU session's goal 5). A tap TBCk falls when bits 0 ... k
+(t0 + t) mod 2^20, t0 the record's unknown. A tap TBCk falls when bits 0 ... k
 roll over to 0: (t0 + t) mod 2^(k + 1) = 0. The timers' fCLK/128 is TBC6's falling edge (P12: the same place against
 TBF across resets; results/ P12, P12_reset1 / 2).
 """

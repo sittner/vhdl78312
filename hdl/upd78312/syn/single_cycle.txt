@@ -1,5 +1,5 @@
-# Sequential cells of the joined core's synthesis that are single-cycle on purpose (tools/mcpgen.py check; the
-# owner's amendment 3): a regular expression on the cell's name, then one word of reason.
+# Sequential cells of the joined core's synthesis that are single-cycle on purpose (tools/mcpgen.py check):
+# a regular expression on the cell's name, then one word of reason.
 ^dut/sys/h_ce_reg\S*$ enable
 ^dut/sys/s_ce_reg\S*$ enable
 ^dut/sys/xc_reg\S*$ crystal

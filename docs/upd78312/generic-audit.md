@@ -17,7 +17,7 @@ and was not reopened here.
 **Classes:**
 - **A**: the manual and the records settle it and the core already does it: only the text is restated.
 - **B**: they settle it and the core does something else or nothing: to build. *Small* = a unit-bench case and under
-  ~50 lines of RTL; *large* = its own session.
+  ~50 lines of RTL; *large* = more than that.
 - **C**: neither settles it: an open question, with the measurement that would settle it (the bench is closed: none is
   available now) and what the core does meanwhile, a choice, the simplest circuit consistent with the records.
 
@@ -34,7 +34,7 @@ and `fw/periph` for decisions stated without a page of the manual or a record; t
 | 3 | the same places | **09 83, 87, 93, 97** (the chip's row `NOP4`) run without its write: the one override of `core_rows.txt` C1 left (a value, not an address, is unknown: nothing can be written) | as row 1 | q22 12, 27: a cycle at FF00H + the fourth byte, no data on the pins (an SFR), the next fetch 3 states behind (a write); 8 function tests equal (their fourth byte D1H: TMMS1, not in the result block) | **C** (the byte written is not known) | 0 |
 | 4 | `rtl/upd78312_sys.vhd` RFM; `cpu.md` 8 item 24 | RFM's **bits 5, 3, 2** read back as written | Figure 8-8 [M p.238]: drawn 0 | no record writes them as 1 (every RFM write in the records is 00H or 10H) | **B, small** | 0 |
 | 5 | the same | RFM's **bit 6** read back as written | Figure 8-8 [M p.238]: drawn 0 | every read by an instruction 00H (q24 54, 55); macro-service word transfers into external memory 00H eight times (q31 40, 42; q35 13); into internal RAM 00H, 40H, 40H (q31 41) and 40H (q31 43) (2.2) | **B, small** for an instruction's read (0); **C** for the macro-service value (macro service is not built) | 0 |
-| 6 | `cpu.md` 8 item 16 (refresh); README 6 | RFLV is written at once | RFLV's set "in synchronization with time base counter tap output" (Figure 8-7 NOTE [M p.236]); "When the standby mode is set, the RFLV bit is reset to 0 by hardware" [M p.237] | none (no record sets RFLV: q24 writes 00H, rfmcyc 10H) | **B** (the set waits for a tap, the standby clear) / **C** (which tap, which edge: Figure 8-7 draws "TBC Tap Output", rising); not built in this session: with /RFSH (review F12) and standby | 0 |
+| 6 | `cpu.md` 8 item 16 (refresh); README 6 | RFLV is written at once | RFLV's set "in synchronization with time base counter tap output" (Figure 8-7 NOTE [M p.236]); "When the standby mode is set, the RFLV bit is reset to 0 by hardware" [M p.237] | none (no record sets RFLV: q24 writes 00H, rfmcyc 10H) | **B** (the set waits for a tap, the standby clear) / **C** (which tap, which edge: Figure 8-7 draws "TBC Tap Output", rising); not built: it belongs with /RFSH and standby | 0 |
 | 7 | `cpu.md` 3.4.5, 7; `open-questions.md` 6 | a read of FFFEH / FFFFH through the 01 prefix returns the PSW | the PSW "is read/written in 8-bit units" [M p.64] by its own encodings (MOV PSWL / PSWH [DS]); FFFEH / FFFFH are not in the data sheet's SFR list, so the 01-prefixed sfr forms on them are not instructions the manual defines | function test 44 and `fw/itest/README.md` 1 - 5: a byte read gives the next instruction byte; the high byte a latch whose rule is not found (71 of 194 bytes unexplained, `open-questions.md` 6) | **C** (the high byte); the low byte is a record (**B, large**: a path from the queue head into the read) | 1: 44 |
 | 8 | `open-questions.md` 4; `cpu.md` 7 | POP PSW that sets IE clears the scan's phase as EI | "the IE flag is set to (1), the scan counter is cleared" [M p.186], no instruction named | q59: with no level in service exactly as EI; with level 7 in service the entry 4 states later, no rule found | **C**; meanwhile the manual's sentence (it fits the record without a level in service) | 0 |
 | 9 | `open-questions.md` 5 | the acceptance rules of `cpu.md` 3.6 as stated also in three unexplained single captures | no timing for these cases | q30 152; the macro-service request raised 8 states after its own transfer's SFR read; two sources raised at once (1 of 4 captures in the fixed order) | **C** | 0 |
@@ -79,7 +79,7 @@ plain µPD78312 the manual defines nothing for 09 80 - 97.
 **The records, byte for byte** (the function tests 1800 - 1831 of the chip's function-test records, `batches.json`
 against `res_dev.json`; every test is the four bytes, then the harness's marker; the block's other bytes equal the
 start state except the harness's own stack bytes D12CH - D12FH and FE4FH = 55H; registers of bank 7, PSWL's RSS
-selects A = R1 / R5 and C = R2 / R6; read with a script of the fixing session, `undef09.py`, not kept in the tree):
+selects A = R1 / R5 and C = R2 / R6; read with a script, `undef09.py`, not kept in the tree):
 
 | Test | Bytes | b1 & 3 | (addr) before | A / C before | The chip's change |
 |---|---|---|---|---|---|
@@ -154,7 +154,7 @@ monitor and the harness only write it 00H):
 RFM was 00H in every one (the monitor writes it at boot; q24 writes back what it read). **No record anchors the time
 base** in these runs (RFM = 00H, so no refresh cycle; TM0 on fCLK / 6; no TBF, no capture of FRC), and the machine's
 batch runs have no time base either (`m2.py`: `rf = None`, "refresh: None = not in the run"). So each record's phase
-of TBC is unknown, and each record was tested alone with every phase (a script of the fixing session, `rfm_cand.py`, not kept in the tree;
+of TBC is unknown, and each record was tested alone with every phase (a script, `rfm_cand.py`, not kept in the tree;
 read instants rounded, then with one state of slack either way):
 
 | Candidate (the simplest circuits: a live flag of the refresh logic) | Exact instants | ± 1 state |

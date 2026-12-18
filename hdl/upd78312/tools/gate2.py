@@ -9,11 +9,11 @@ are computed here from the manual's definitions (no model). Prints per group: ch
 
 The cases (README 2.3): the program goes on with tools/gate2_cases.py (every class not on gates/gate2_exclude.txt,
 at fXX / 2 from its MOV STBC,#00H; results by their full store address in the bus log; the test bench's SFR scratch
-device, SDEV); the run ends at a write to FD91H. Then: the state counts of the brief's examples (the rows' words,
+device, SDEV); the run ends at a write to FD91H. Then: the state counts of the examples (the rows' words,
 tb_core.vhd's coverage), the open rows (gates/open_rows.txt: checks tagged with a row fault), the coverage
 (tools/coverage.py check: classes / rows / ROM B words / micro-addresses / branch sides / the manual's instructions;
 fails when a class not excluded was not run). Verdict line: "gate2: PASS" (exit 0), "gate2: FAIL (open rows: n)" when
-every failing check is a listed row fault, else "gate2: FAIL (...)" (both exit 1; since the close session, README 2.4,
+every failing check is a listed row fault, else "gate2: FAIL (...)" (both exit 1; README 2.4:
 no row is open and the option that let open rows pass a make target is gone). The assembler's encodings of the forms its two bugs
 touched are checked against the data sheet first.
 
@@ -293,7 +293,7 @@ def main(a):
     r = subprocess.run([gate1.ASL, '-q', '-L', '-i', ASLINC, '-olist', lst, '-o',
                         os.path.join(W, 'gate2.p'), asm], capture_output=True, text=True)
     if r.returncode or re.search(r'berlappende Belegung|overlapping', r.stdout + r.stderr, re.I):
-        # (an overlap is a warning to the assembler: the program ran into a fixed table; rows session)
+        # (an overlap is a warning to the assembler: the program ran into a fixed table)
         sys.exit('gate2: asl: ' + r.stdout[-3000:] + r.stderr[-2000:])
     binf = os.path.join(W, 'gate2.bin')
     subprocess.run([gate1.P2BIN, '-q', os.path.join(W, 'gate2.p'), binf, '-r', '$0-$ffff', '-l', '0'], check=True)

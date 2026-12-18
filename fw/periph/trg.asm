@@ -1,7 +1,7 @@
 ; Copyright (C) 2026 Sascha Ittner
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; fw/periph/trg.asm: the A/D converter's external trigger and timer 0's start on INTE2 (test P14 of
-; the peripheral bench requests).  Pin 20 (INTE2) carries the bench host's GPIO17 stimulus (BC548,
+; the peripheral bench rounds).  Pin 20 (INTE2) carries the bench host's GPIO17 stimulus (BC548,
 ; pulled low while the GPIO is high; 15 k pull-up on the board) and scope CH2.  INTM stays as the monitor has it
 ; (00H: INTE2 on the falling edge).
 ; Parameters: +0 ADM (D3H: CS, TRG, FR = 1, AN1, select), +1 TMC0 (02H: TRG = 1, TS0 = 0, fCLK/6, interval).

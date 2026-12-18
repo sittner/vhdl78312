@@ -5,8 +5,8 @@
 
 One program from /RESET (/EA high: the mask ROM's reset routine, then the external image from 2000H), in sections; in
 each the test bench's wait device (tb_core.vhd, generic WDEV) drives bus_wait in every external cycle by one pattern
-(r, L): high in the clocks A + r ... A + r + L - 1, A the clock in which bus_as rises. The sections run every
-(CK1, m) the brief names: fXX / 8 (p = 4) at m = 0 and 3, fXX / 2 (p = 1) at m = 0 ... 3, each with the patterns
+(r, L): high in the clocks A + r ... A + r + L - 1, A the clock in which bus_as rises. The sections run these
+(CK1, m): fXX / 8 (p = 4) at m = 0 and 3, fXX / 2 (p = 1) at m = 0 ... 3, each with the patterns
   k0     high from A + 1, dropped at the last allowed clock for D_0 (low in clock D_0): no wait
   k1     ... dropped at the last allowed clock for D_1: one wait;   k2, k5 likewise
   late1  as k0 but dropped one clock late (high in clock D_0): one wait

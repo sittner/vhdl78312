@@ -1,13 +1,13 @@
 <!-- Copyright (C) 2026 Sascha Ittner -->
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-# µPD78312: the check lines of `make check-machine` and `make check-periph-parts`
+# µPD78312: the check lines of `check-machine` and `make check-periph-parts`
 A record: made from the checks' own lists by a generator that is no longer in the tree; it is kept by hand.
 
 What each line is: the lines the tags `[C: check-machine x]` and `[C: check-periph-parts x]` of `docs/upd78312/cpu.md` name, made from the checks' own lists.
 
-## 1. `make check-machine`
+## 1. `check-machine`
 
-`hdl/upd78312/machine/checks.py`: each line compares stored captures of the chip's pins (or the function tests' result blocks) with the CPU machine; the numbers are those the line prints when it passes (equal / total where a line counts captures, forms or blocks). A line marked "pins a failing count: not evidence for the rule" passes by printing a count below its total: it holds the gap steady, and the captures it counts are not evidence for the rule `cpu.md` states (the gap is a decided question or a line of `cpu.md` chapter 8).
+The make target `check-machine` and the program that runs its lines (`checks.py`) are not part of this repository; the programs of the column Command are in `hdl/upd78312/machine`, where the line does not say otherwise. Each line compares stored captures of the chip's pins (or the function tests' result blocks) with the CPU machine; the numbers are those the line prints when it passes (equal / total where a line counts captures, forms or blocks). A line marked "pins a failing count: not evidence for the rule" passes by printing a count below its total: it holds the gap steady, and the captures it counts are not evidence for the rule `cpu.md` states (the gap is a decided question or a line of `cpu.md` chapter 8).
 
 | Line | Command | Numbers the line prints when it passes |
 |---|---|---|
