@@ -305,7 +305,7 @@ check-hdl-cpu-quick: need/check-hdl-cpu-quick $(C3_PKG) $(TROM) $(C3_LAYOUT) bui
 # the chip's stored function tests as a gate (fw/itest/README.md "FPGA against the chip", hdl/upd78312/README.md 2.16):
 # the 3 710 tests of the packed batches on the chip as built (fw/itest/tb_itest.vhd, ghdl-gcc) against the
 # chip's results, CR00 / CR01 included, equal but the exception list fw/itest/exceptions.txt (each with its reason);
-# the gate's self-test first. About 20 minutes. chip:NAME = the chip's function-test data in
+# the gate's self-test first. About 30 minutes (28 on an i5-8500). chip:NAME = the chip's function-test data in
 # fw/itest/results/chip_2026-11-14 (in the tree; triage.py chip_path)
 check-hdl-cpu-itest: $(C3_PKG) $(TROM) build/remon/remon.bin build/hdl/dec78k3dump
 	python3 $(CPU)/fw/itest/triage.py gate-selftest chip:batches.json chip:res_dev.json

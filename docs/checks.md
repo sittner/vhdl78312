@@ -9,7 +9,7 @@ show. The instruction gates and the chip's function tests are the judge; everyth
 
 | Check | What it judges | Cost |
 |---|---|---|
-| `make check-hdl-cpu-itest` | the 3 710 stored function tests of the packed batches on the core as built (`fw/itest/tb_itest.vhd`, `ghdl-gcc`) against the chip's results, equal but the exception list `fw/itest/exceptions.txt` (each with its reason) | ~35 - 55 min |
+| `make check-hdl-cpu-itest` | the 3 710 stored function tests of the packed batches on the core as built (`fw/itest/tb_itest.vhd`, `ghdl-gcc`) against the chip's results, equal but the exception list `fw/itest/exceptions.txt` (each with its reason) | ~30 min (28 on an i5-8500) |
 
 ## Level 2: the merge set
 
