@@ -49,7 +49,7 @@ checks that compare with the chip's bus read the stored bench captures, which ar
     make -C asm/asl-current asl p2bin     # the patched assembler, once (about a minute)
     make check-asl                        # its 78K/3 encodings against MAME's disassembler
     make check-upd78312-pkg               # the core's tables = the generator's output from the micro-program
-    make check-emu-extint                 # the emulator CPU's external interrupt inputs
+    make check-hdl-cpu-gate2              # the VHDL core runs the manual's instructions (GHDL, under a minute)
     make check-level2                     # every level-2 line; a line whose input is missing says NOT RUN
 
 ## Licence

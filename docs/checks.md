@@ -34,7 +34,7 @@ function-test data has `NEED_<target>` in the Makefile and
 the prerequisite `need/<target>` first; when an input is missing it ends before any build with one line and exit
 status 77 (`model/tools/need.py`), for example:
 
-    SKIP check-hdl-cpu-quick: needs the stored bench captures assets/cpubus_bench_2026-11-26b, ... (assets/, not in git); ...
+    SKIP check-hdl-cpu-quick: needs the stored bench captures of a real uPD78312's pins assets/cpubus_bench_2026-11-26b, ... (not in git; README.md "What to bring" names how they are taken)
 
 Where the inputs are expected: the table `INPUTS` in `model/tools/need.py`. Every input of this repository's checks
 is of the class `chip` (need.py's classes: `own`, made here from the sources; `chip`, a measurement of a real
