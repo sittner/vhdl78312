@@ -35,7 +35,8 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 
 # where each kind of input comes from: the first prefix (relative to the tree) that matches; specific before general
 WHERE = [
-    ('assets', 'the stored bench captures', 'assets/, not in git; a worktree: make wt-setup links it'),
+    ('assets', 'the stored bench captures of a real uPD78312\'s pins',
+     'not in git; README.md "What to bring" names how they are taken; a worktree: make wt-setup links it'),
     ('captures', 'the stored captures', 'captures/, not in git'),
     ('build/itest', 'the chip\'s function-test data', 'build/itest, git-ignored: the results of the runs on the chip (fw/itest/README.md)'),
 ]
