@@ -33,7 +33,7 @@ this repository does not hold (`model/tools/cpuroot.py`); no check of this repos
 ## What to bring
 
 GNU make, Python 3 (3.11 or later) with numpy, a C++17 compiler (g++), GHDL with its mcode and GCC back ends (`ghdl`,
-`ghdl-gcc`; the CPU's gates were run with GHDL 5.0.1).
+`ghdl-gcc`; the CPU's gates were run with GHDL 5.0.1), and Verilator for the lint alone (`check-hdl-cpu-lint`).
 
 The chip's function-test data is in the tree (`fw/itest/results/chip_2026-11-14/`: the packed instruction tests as
 they ran on a real µPD78312 through the monitor, and the chip's results), so the function-test gate runs as it is. The

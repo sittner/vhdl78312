@@ -33,7 +33,7 @@ jobs:
         name: Install the tools
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends ca-certificates git make gcc g++ libc6-dev python3 python3-numpy ghdl-mcode
+          apt-get install -y --no-install-recommends ca-certificates git make gcc g++ libc6-dev python3 python3-numpy ghdl-mcode verilator
           ghdl --version
       - &checkout
         uses: actions/checkout@v7
@@ -52,6 +52,7 @@ jobs:
       - run: make check-machine-structure
       - run: make check-cpubus
       - run: make check-hdl-cpu-writers
+      - run: make check-hdl-cpu-lint
       - name: make check-emu-extint (the rules; the part with captures says SKIP)
         run: make check-emu-extint
       - run: make check-hdl-cpu-gate2

@@ -22,6 +22,17 @@ end entity;
 
 architecture rtl of upd78312_form is
 
+  -- a field of the control word, as a number and as a vector (the word is an argument: GHDL 5.0.1's synthesis stops
+  -- with an internal error on a nested function that reads it from the enclosing one)
+  function fld(w : std_logic_vector; h, l : natural) return natural is
+  begin
+    return to_integer(unsigned(w(h downto l)));
+  end function;
+  function ufld(w : std_logic_vector; h, l : natural) return unsigned is
+  begin
+    return unsigned(w(h downto l));
+  end function;
+
   -- The operand former, written by hand. The instruction set forms every operand in a handful of ways; the class
   -- ROM (FRM) holds, per operand, the number of its rule (the lists: tools/gen_core.py RULES, which stops on a
   -- class that needs another rule), and here is one small multiplexer per operand. Constants of the class
@@ -31,14 +42,6 @@ architecture rtl of upd78312_form is
     variable o : opr_t := OPR_NONE;
     variable rot0, rot1 : unsigned(2 downto 0);
     variable sa1, sa2, sap, ff1 : unsigned(15 downto 0);
-    function fld(h, l : natural) return natural is
-    begin
-      return to_integer(unsigned(f(h downto l)));
-    end function;
-    function ufld(h, l : natural) return unsigned is
-    begin
-      return unsigned(f(h downto l));
-    end function;
   begin
     rot0 := b0(0) & b0(2) & b0(1);          -- a pair number in its rotated encoding
     rot1 := b1(0) & b1(2) & b1(1);
@@ -47,7 +50,7 @@ architecture rtl of upd78312_form is
     sap := saddr(b1, pre);
     ff1 := x"FF" & b1;                      -- an SFR address from byte 1
     -- the immediate (ring source I)
-    case fld(FRM_IMM_H, FRM_IMM_L) is
+    case fld(f, FRM_IMM_H, FRM_IMM_L) is
       when 1 => o.imm := x"00" & b1;
       when 2 => o.imm := x"00" & b2;
       when 3 => o.imm := x"00" & b3;
@@ -60,7 +63,7 @@ architecture rtl of upd78312_form is
       when others => o.imm := x"0000";
     end case;
     -- the branch target or displacement (ring source TG)
-    case fld(FRM_TG_H, FRM_TG_L) is
+    case fld(f, FRM_TG_H, FRM_TG_L) is
       when 0 => o.tg := sx(b1);
       when 1 => o.tg := sx(b2);
       when 2 => o.tg := sx(b3);
@@ -68,7 +71,7 @@ architecture rtl of upd78312_form is
       when others => o.tg := "00001" & b0(2 downto 0) & b1;       -- CALLF: 0800H + 100H n + byte 1
     end case;
     -- the addresses of the instruction's memory operands (the bus unit's OP0, OP1, BIT, P)
-    case fld(FRM_MA0_H, FRM_MA0_L) is
+    case fld(f, FRM_MA0_H, FRM_MA0_L) is
       when 0 => o.ma0 := sa1;
       when 1 => o.ma0 := sa2;
       when 2 => o.ma0 := sap;
@@ -82,15 +85,15 @@ architecture rtl of upd78312_form is
     -- reach the register only when the third byte is the complement of the fourth ([DS encodings p.7-59]: the third
     -- byte drawn as "Data" with a bar; cpu.md 7: otherwise the write does not happen). One 8-bit comparison of two
     -- bytes the instruction latch holds through the row; the bus unit keeps the result with the cycle's kind (k_ok)
-    if fld(FRM_MA0_H, FRM_MA0_L) = 7 and b2 = not b3 then o.o_spw := "1"; end if;
-    case fld(FRM_MA1_H, FRM_MA1_L) is
+    if fld(f, FRM_MA0_H, FRM_MA0_L) = 7 and b2 = not b3 then o.o_spw := "1"; end if;
+    case fld(f, FRM_MA1_H, FRM_MA1_L) is
       when 0 => o.ma1 := sa1;
       when 1 => o.ma1 := sap;
       when 2 => o.ma1 := ff1;
       when 3 => o.ma1 := x"FFFC";
       when others => o.ma1 := b3 & b2;
     end case;
-    case fld(FRM_MAB_H, FRM_MAB_L) is
+    case fld(f, FRM_MAB_H, FRM_MAB_L) is
       when 0 => o.mab := sa2;
       when 1 => o.mab := sa1;
       when 2 => o.mab := x"FF" & b2;
@@ -103,7 +106,7 @@ architecture rtl of upd78312_form is
       o.mpp := sa1;
     end if;
     -- register descriptors (valid | pair | rss | sp | number)
-    case fld(FRM_R0_H, FRM_R0_L) is
+    case fld(f, FRM_R0_H, FRM_R0_L) is
       when 1 => o.r0 := x"A1";
       when 2 => o.r0 := x"E0";
       when 3 => o.r0 := "11000" & rot1;
@@ -116,7 +119,7 @@ architecture rtl of upd78312_form is
       when 10 => o.r0 := "11000" & rot0;
       when others => o.r0 := x"00";
     end case;
-    case fld(FRM_R1_H, FRM_R1_L) is
+    case fld(f, FRM_R1_H, FRM_R1_L) is
       when 1 => o.r1 := x"A1";
       when 2 => o.r1 := x"E0";
       when 3 => o.r1 := "11000" & rot1;
@@ -124,7 +127,7 @@ architecture rtl of upd78312_form is
       when 5 => o.r1 := "10000" & b0(2 downto 0);
       when others => o.r1 := x"00";
     end case;
-    case fld(FRM_RB_H, FRM_RB_L) is
+    case fld(f, FRM_RB_H, FRM_RB_L) is
       when 1 => o.rb := x"C6";
       when 2 => o.rb := x"C4";
       when 3 => o.rb := "1100011" & b1(4);
@@ -143,7 +146,7 @@ architecture rtl of upd78312_form is
       when 8 => o.rb := "11000" & rot1;
       when others => o.rb := x"00";
     end case;
-    case fld(FRM_RX_H, FRM_RX_L) is
+    case fld(f, FRM_RX_H, FRM_RX_L) is
       when 1 => o.rx := "101000" & b1(5) & '1';
       when 2 => o.rx := "1100011" & b1(4);             -- DE / HL as a pair ([VP+DE], [VP+HL])
       when others => o.rx := x"00";
@@ -151,13 +154,13 @@ architecture rtl of upd78312_form is
     if f(FRM_RS_L) = '1' then o.rs := x"C7"; end if;
     if f(FRM_RT_L) = '1' then o.rt := "1010000" & b1(3); end if;
     -- small fields from opcode bits
-    case fld(FRM_BITN_H, FRM_BITN_L) is
+    case fld(f, FRM_BITN_H, FRM_BITN_L) is
       when 1 => o.bitn := b1(2 downto 0);
       when 2 => o.bitn := b0(2 downto 0);
       when others => o.bitn := "000";
     end case;
     o.binv(0) := f(FRM_BINV_L) and b1(4);
-    case fld(FRM_O_FN_H, FRM_O_FN_L) is
+    case fld(f, FRM_O_FN_H, FRM_O_FN_L) is
       when 1 => o.o_fn := "010";
       when 2 => if b1(2 downto 0) = "111" then o.o_fn := "000"; else o.o_fn := b1(2 downto 0); end if;
       when 3 => if b0(2 downto 0) = "111" then o.o_fn := "000"; else o.o_fn := b0(2 downto 0); end if;
@@ -170,30 +173,30 @@ architecture rtl of upd78312_form is
     if f(FRM_O_SHIN_L) = '1' then
       o.o_shin := (not (b1(7) or b1(6))) & ((not b1(7)) and b1(6));
     end if;
-    case fld(FRM_O_SHF_H, FRM_O_SHF_L) is
+    case fld(f, FRM_O_SHF_H, FRM_O_SHF_L) is
       when 1 => o.o_shf := "1";
       when 2 => o.o_shf(0) := b1(7);
       when others => o.o_shf := "0";
     end case;
     -- constants of the class: ROM bits
-    o.mode := ufld(FRM_MODE_H, FRM_MODE_L);
-    o.o_cc := ufld(FRM_O_CC_H, FRM_O_CC_L);
-    o.o_ec := ufld(FRM_O_EC_H, FRM_O_EC_L);
-    o.o_bf := ufld(FRM_O_BF_H, FRM_O_BF_L);
-    o.o_pb := ufld(FRM_O_PB_H, FRM_O_PB_L);
-    o.o_stp := ufld(FRM_O_STP_H, FRM_O_STP_L);
-    o.bsr8 := ufld(FRM_BSR8_H, FRM_BSR8_L);
-    o.o_ror := ufld(FRM_O_ROR_H, FRM_O_ROR_L);
-    o.o_wide := ufld(FRM_O_WIDE_H, FRM_O_WIDE_L);
-    o.o_ts := ufld(FRM_O_TS_H, FRM_O_TS_L);
-    o.o_brk := ufld(FRM_O_BRK_H, FRM_O_BRK_L);
-    o.o_bsel := ufld(FRM_O_BSEL_H, FRM_O_BSEL_L);
-    o.o_cs := ufld(FRM_O_CS_H, FRM_O_CS_L);
-    o.o_ms16 := ufld(FRM_O_MS16_H, FRM_O_MS16_L);
-    o.o_icnt := ufld(FRM_O_ICNT_H, FRM_O_ICNT_L);
-    o.o_rss := ufld(FRM_O_RSS_H, FRM_O_RSS_L);
-    o.o_usr := ufld(FRM_O_USR_H, FRM_O_USR_L);
-    o.o_bpsw := ufld(FRM_O_BPSW_H, FRM_O_BPSW_L);
+    o.mode := ufld(f, FRM_MODE_H, FRM_MODE_L);
+    o.o_cc := ufld(f, FRM_O_CC_H, FRM_O_CC_L);
+    o.o_ec := ufld(f, FRM_O_EC_H, FRM_O_EC_L);
+    o.o_bf := ufld(f, FRM_O_BF_H, FRM_O_BF_L);
+    o.o_pb := ufld(f, FRM_O_PB_H, FRM_O_PB_L);
+    o.o_stp := ufld(f, FRM_O_STP_H, FRM_O_STP_L);
+    o.bsr8 := ufld(f, FRM_BSR8_H, FRM_BSR8_L);
+    o.o_ror := ufld(f, FRM_O_ROR_H, FRM_O_ROR_L);
+    o.o_wide := ufld(f, FRM_O_WIDE_H, FRM_O_WIDE_L);
+    o.o_ts := ufld(f, FRM_O_TS_H, FRM_O_TS_L);
+    o.o_brk := ufld(f, FRM_O_BRK_H, FRM_O_BRK_L);
+    o.o_bsel := ufld(f, FRM_O_BSEL_H, FRM_O_BSEL_L);
+    o.o_cs := ufld(f, FRM_O_CS_H, FRM_O_CS_L);
+    o.o_ms16 := ufld(f, FRM_O_MS16_H, FRM_O_MS16_L);
+    o.o_icnt := ufld(f, FRM_O_ICNT_H, FRM_O_ICNT_L);
+    o.o_rss := ufld(f, FRM_O_RSS_H, FRM_O_RSS_L);
+    o.o_usr := ufld(f, FRM_O_USR_H, FRM_O_USR_L);
+    o.o_bpsw := ufld(f, FRM_O_BPSW_H, FRM_O_BPSW_L);
     return o;
   end function;
 begin

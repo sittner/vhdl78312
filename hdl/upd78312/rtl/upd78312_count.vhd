@@ -124,7 +124,6 @@ begin
     variable cio, ctl : natural range 0 to 5;
     variable es : std_logic;
     variable frc : u16;
-    variable n0, n1 : natural range 0 to 1;
     variable b : unsigned(7 downto 0);
     variable clo : std_logic_vector(1 downto 0);
 

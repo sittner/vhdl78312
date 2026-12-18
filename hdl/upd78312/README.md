@@ -420,6 +420,22 @@ as the chip does (section 4.6).
 BRKCS, SEL or SWRS (`triage.py sim --quick`): the bank switches, the PSW as a list slot, the stack forms, which the
 manual cannot judge.
 
+### 2.17 The lint (`check-hdl-cpu-lint`, `tools/lint.sh`)
+
+GHDL analyses the RTL and synthesises the whole chip (`upd78312_chip`, with `MANUAL_ONLY` false and true); Verilator
+then checks the Verilog netlist GHDL wrote, for combinational loops, which GHDL 5.0.1 does not report. Every warning
+counts as an error, but the few `tools/lint.sh` names with its reasons. It takes seconds and needs nothing from outside
+the tree.
+
+| Found by (one planted fault each) | Fault |
+|---|---|
+| GHDL's analysis | an incomplete sensitivity list, a subprogram's unused variable |
+| GHDL's synthesis | a latch, an undriven signal or bit, two drivers, unequal widths |
+| Verilator | a combinational loop: in one signal, over two signals, over two units |
+
+Not found: a delay (`after`) in the RTL, which synthesis ignores, and a signal nothing reads. The test benches are not
+linted.
+
 ## 3. Limits and the synthesis numbers
 
 A design that uses the core synthesises it in its own build; a block synthesised alone explains a failure there.

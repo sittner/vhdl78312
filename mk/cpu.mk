@@ -332,6 +332,11 @@ check-hdl-cpu-writers:
 .PHONY: check-hdl-cpu-gate1 check-hdl-cpu-gate2 check-hdl-cpu-gate3 check-hdl-cpu-gate4 check-hdl-cpu-gate5 check-hdl-cpu-gates \
   check-hdl-cpu-quick
 .PHONY: check-hdl-cpu-writers
+# the lint of the RTL (tools/lint.sh; hdl/upd78312/README.md 2.17): GHDL's analysis and its synthesis of the whole chip,
+# Verilator on the netlist, every warning an error; seconds
+check-hdl-cpu-lint:
+	$(CPU)/hdl/upd78312/tools/lint.sh
+.PHONY: check-hdl-cpu-lint
 # ---- the peripherals: the serial interface, the ports, the joined chip upd78312_mcu (hdl/upd78312/README.md 2.12 - 2.14) --
 # check-hdl-cpu-periph (in the quick tier and the full set): the units' benches (tb_serial, tb_ports, the manual-only
 #   functions off and on), the joined chip running tb/mcu_prog.asm, the stored captures r7/b12 / b12b replayed on the
