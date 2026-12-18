@@ -1,0 +1,29 @@
+# The core's deliberate differences from the chip's rows (README 4.6; read by tools/core_rows.py for tools/gen_core.py and
+# tools/coverage.py). The micro-program (build/hdl/ucode_rom.txt) describes the chip; every entry here is a place
+# where the core does something else on purpose, with its item in docs/upd78312/cpu.md chapter 7 (or the README's
+# difference that proposes one). Nothing else between the rows and the core's tables changes a row.
+# ID | kind | key / opcode | row key / words | reason
+#
+# C1: 09 83 and its other encodings (09 87, 09 93, 09 97: the decode gives them the same class) are a no-operation of
+# four bytes (cpu.md 7; docs/upd78312/generic-audit.md row 3: the chip writes a byte no record shows to FF00H + the
+# fourth byte, an SFR; the core's choice [O]: "the NOP4 row"). The chip's row (09 83 NOP4) stays in the
+# micro-program as read from the captures (q22 12, 27; check-machine func). The core's row is the chip's NOP4 row
+# with its SFR write (`U>DO`, `Wa(SFR4)`) left out: eight words, the four bytes waited for in the first and taken in
+# the last, no bus cycle [O: the length is the chip's 09 83 row's]. This is the one override of C1 left: a value, not
+# an address, is unknown, so nothing can be written. 09 80, 81, 84, 85, 90, 91, 94, 95 run the chip's classes of
+# MOV A,!addr16 / MOV !addr16,A and 09 82, 86, 92, 96 the chip's row DECC (no entry here: the function tests
+# 1800 - 1829 and q22 11, 26 settle them, generic-audit.md rows 1, 2; DECC's write address a decision [O]).
+C1 | row | (4, 'NOP4 core') | [{'k': 4, 'keep': True}, {}, {}, {}, {}, {}, {}, {'k': 4}] | cpu.md 7, the encodings 09 83, 87, 93, 97: a no-operation of four bytes (open-questions.md 9)
+C1 | class | (4, 'NOP4 ') | (4, 'NOP4 core') | cpu.md 7, 09 83: a no-operation of four bytes (the chip writes an SFR)
+#
+# C2: an opcode the decode has no instruction for (the classes `ILLEGAL`: 5FH, and the 2 509 two-byte opcodes behind
+# a page byte such as 02 E0H) is a no-operation of its length (the core's choice [O],
+# cpu.md 7). Three words, nothing but the bytes, as NOP [M p.467: "expends three
+# states"]: the one-byte class runs NOP's row; the two-byte class a row of its own whose first word takes the second
+# byte (`$2`: the decode removes only the opcode's first byte from the queue, a row takes the rest with its words;
+# NOP's row would count both bytes into PC and leave the second one in the queue: the generator checks this now)
+# [O: no capture or function test has an undefined opcode: the machine stops on an opcode without a row, and
+# check-machine passes; the length is the simplest one, NOP's].
+C2 | row | (2, 'NOP2 core') | [{'k': 2}, {}, {}] | cpu.md 7: an undefined opcode is a no-operation of its length (open-questions.md 9)
+C2 | class | (1, 'ILLEGAL ') | (1, 'NOP ') | cpu.md 7: an undefined opcode is a no-operation of its length (open-questions.md 9)
+C2 | class | (2, 'ILLEGAL ') | (2, 'NOP2 core') | cpu.md 7: an undefined opcode is a no-operation of its length (open-questions.md 9)

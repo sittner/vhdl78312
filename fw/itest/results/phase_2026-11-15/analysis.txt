@@ -1,0 +1,32 @@
+MOV r,CR01 (read) +0 NOP           timer  12.00 bus  12.00  0.0F+0 4.0I0A 8.0F+1
+MOV r,CR01 (read) +1 NOP           timer  15.00 bus  15.00  0.0F+0 4.0F+1 8.0F+2 12.0I0A
+MOV r,CR01 (read) +2 NOP           timer  21.00 bus  21.00  0.0F+0 4.1F+1 8.0F+2 12.0I0A 15.7IFF 17.0F+3
+MOV r,CR01 (read) +3 NOP           timer  24.00 bus  24.00  0.0F+0 4.0F+1 8.0F+2 12.0I0A 14.6IFF 16.0F+3 20.0F+4
+MOV CR00,#byte (write) +0 NOP      timer  18.00 bus  18.00  0.0F+0 5.0I08 10.1F+1 14.0F+2
+MOV CR00,#byte (write) +1 NOP      timer  21.00 bus  21.00  0.0F+0 4.1F+1 8.0F+2 12.0F+3 17.0I08 19.7IFF
+MOV CR00,#byte (write) +2 NOP      timer  24.00 bus  24.00  0.0F+0 4.0F+1 8.0F+2 12.0F+3 17.0I08 20.0F+4
+MOV CR00,#byte (write) +3 NOP      timer  30.00 bus  30.00  0.0F+0 4.0F+1 7.9F+2 12.0F+3 16.9I08 20.6IFF 22.0F+4 25.9F+5
+MOVW CR00,#word (write) +0 NOP     timer  21.00 bus  21.00  0.0F+0 4.0F+1 7.9F+2 12.0F+3 16.9I08 19.6IFF
+MOVW CR00,#word (write) +1 NOP     timer  24.00 bus  24.00  0.0F+0 4.0F+1 7.9F+2 12.0F+3 16.9I08 19.9F+4
+MOVW CR00,#word (write) +2 NOP     timer  30.00 bus  30.00  0.0F+0 4.1F+1 8.0F+2 12.0F+3 17.0I08 20.6IFF 22.1F+4 26.0F+5
+MOVW CR00,#word (write) +3 NOP     timer  33.00 bus  33.00  0.0F+0 4.0F+1 8.0F+2 12.0F+3 17.0I08 19.7IFF 21.0F+4 25.0F+5 29.0F+6
+SET1 CR00.0 (RMW) +0 NOP           timer  21.00 bus  21.00  0.0F+0 4.0I08 8.0I08 11.6IFF 13.0F+1 17.0F+2
+SET1 CR00.0 (RMW) +1 NOP           timer  24.00 bus  24.00  0.0F+0 4.0F+1 7.9F+2 12.0F+3 16.0I08 19.0I08 22.7IFF
+SET1 CR00.0 (RMW) +2 NOP           timer  30.00 bus  30.00  0.0F+0 4.1F+1 8.0F+2 12.0F+3 16.1I08 21.0I08 24.7IFF 26.0F+4
+SET1 CR00.0 (RMW) +3 NOP           timer  33.00 bus  33.00  0.0F+0 4.0F+1 7.9F+2 12.0F+3 16.0I08 19.9I08 23.6IFF 25.0F+4 28.9F+5
+DEC CR01L (RMW) +0 NOP             timer  18.00 bus  18.00  0.0F+0 4.1I0A 9.0I0A 14.0F+1
+DEC CR01L (RMW) +1 NOP             timer  21.00 bus  21.00  0.0F+0 4.1F+1 8.0F+2 12.0I0A 16.1I0A 19.7IFF
+DEC CR01L (RMW) +2 NOP             timer  24.00 bus  24.00  0.0F+0 4.1F+1 8.0F+2 12.0I0A 15.0I0A 18.7IFF 20.0F+3
+DEC CR01L (RMW) +3 NOP             timer  30.00 bus  30.00  0.0F+0 4.0F+1 7.9F+2 12.0I0A 16.9I0A 20.6IFF 22.0F+3 25.9F+4
+ADD CR00,#byte (RMW) +0 NOP        timer  27.00 bus  27.00  0.0F+0 5.0I08 10.0I08 13.7IFF 15.0F+1 19.0F+2 23.0F+3
+ADD CR00,#byte (RMW) +1 NOP        timer  30.00 bus  30.00  0.0F+0 4.0F+1 7.9F+2 12.0F+3 16.0F+4 21.0I08 25.0I08 28.7IFF
+ADD CR00,#byte (RMW) +2 NOP        timer  33.00 bus  33.00  0.0F+0 4.1F+1 8.0F+2 12.0F+3 16.1F+4 21.0I08 24.0I08 27.7IFF 29.0F+5
+ADD CR00,#byte (RMW) +3 NOP        timer  39.00 bus  39.00  0.0F+0 4.0F+1 8.0F+2 12.0F+3 16.0F+4 21.0I08 26.0I08 29.6IFF 31.0F+5 35.0F+6
+CMPW CR00,#word (read) +0 NOP      timer  24.00 bus  24.00  0.0F+0 4.1F+1 8.0F+2 12.0F+3 16.1F+4 21.0I08
+CMPW CR00,#word (read) +1 NOP      timer  30.00 bus  30.00  0.0F+0 4.0F+1 7.9F+2 12.0F+3 16.0F+4 21.0I08 24.6IFF 25.9F+5
+CMPW CR00,#word (read) +2 NOP      timer  33.00 bus  33.00  0.0F+0 4.0F+1 7.9F+2 12.0F+3 16.0F+4 21.0I08 23.6IFF 25.0F+5 28.9F+6
+CMPW CR00,#word (read) +3 NOP      timer  36.00 bus  36.00  0.0F+0 4.0F+1 7.9F+2 12.0F+3 16.0F+4 21.0I08 24.0F+5 28.0F+6 31.9F+7
+XCHW AX,CR00 (RMW) +0 NOP          timer  21.00 bus  20.88  0.0F+0 4.0I08 7.9I08 11.6IFF 13.0F+1 16.9F+2
+XCHW AX,CR00 (RMW) +1 NOP          timer  24.00 bus  24.00  0.0F+0 4.0F+1 8.0F+2 12.0F+3 16.0I08 19.0I08 22.7IFF
+XCHW AX,CR00 (RMW) +2 NOP          timer  30.00 bus  30.00  0.0F+0 4.0F+1 7.9F+2 12.0F+3 16.0I08 21.0I08 24.6IFF 25.9F+4
+XCHW AX,CR00 (RMW) +3 NOP          timer  33.00 bus  33.00  0.0F+0 4.0F+1 8.0F+2 12.0F+3 16.0I08 20.0I08 23.6IFF 25.0F+4 29.0F+5

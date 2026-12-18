@@ -1,0 +1,127 @@
+s2   0 PUSH/POP 01                        807 /   820 cycles agree,   8 sites  (counter phase 0)
+s2   1 PUSH/POP 03                        839 /   852 cycles agree,   8 sites  (counter phase 1)
+s2   2 PUSH/POP 0F                        903 /   916 cycles agree,   8 sites  (counter phase 0)
+s2   3 PUSH/POP FF                       1031 /  1045 cycles agree,   9 sites  (counter phase 2)
+s2   4 PUSH/POP PSW                       791 /   804 cycles agree,   8 sites  (counter phase 0)
+s2   5 CALL/RET                           823 /   836 cycles agree,   8 sites  (counter phase 1)
+s2   6 PUSH PSW, CALL/RETI                863 /   876 cycles agree,   8 sites  (counter phase 2)
+s2   7 MOVBK C=4                          813 /   858 cycles agree,  40 sites  (counter phase 2)
+s2   8 XCHBK C=4                          845 /   922 cycles agree,  72 sites  (counter phase 2)
+s2   9 MOVM C=4                           813 /   826 cycles agree,   8 sites  (counter phase 1)
+s2  10 XCHM C=4                           812 /   857 cycles agree,  40 sites  (counter phase 2)
+s2  11 IRAM NOP x8                        786 /   813 cycles agree,  20 sites  (counter phase 1)
+s2  12 IRAM MOV A,X x8                    786 /   814 cycles agree,  21 sites  (counter phase 0)
+s2  13 IRAM ADD A,#11H x8                 805 /   836 cycles agree,  24 sites  (counter phase 0)
+s2  14 IRAM BR $ x8                       477 /   847 cycles agree,   9 sites  (counter phase 2)
+s2  15 IRAM MOVW AX,#1234H x8             833 /   862 cycles agree,  25 sites  (counter phase 0)
+s2  16 OR                                 795 /   810 cycles agree,  11 sites  (counter phase 0)
+s2  17 XOR                                775 /   795 cycles agree,  15 sites  (counter phase 0)
+s2  18 NOT1                               788 /   803 cycles agree,  10 sites  (counter phase 0)
+s2  19 SET1                               787 /   803 cycles agree,  11 sites  (counter phase 0)
+s2  20 AND1                               779 /   796 cycles agree,  11 sites  (counter phase 0)
+s3   0 CALLF 08EBH                        807 /   820 cycles agree,  16 sites  (counter phase 0)
+s3   1 CALLT [40H] TPF=1                  841 /   854 cycles agree,   8 sites  (counter phase 0)
+s3   2 BRK TPF=0                          420 /   430 cycles agree,   6 sites  (counter phase 1)
+s3   3 BRK TPF=1                          425 /   435 cycles agree,   6 sites  (counter phase 0)
+s3   4 BRKCS RB5                          820 /   833 cycles agree,   8 sites  (counter phase 0)
+s3   5 DI                                 749 /   763 cycles agree,   9 sites  (counter phase 2)
+s3   6 EI                                 748 /   764 cycles agree,  11 sites  (counter phase 1)
+s4   0 NOP x0, BRKCS RB5                  820 /   833 cycles agree,   8 sites  (counter phase 1)
+s4   1 NOP x1, BRKCS RB5                  828 /   841 cycles agree,   8 sites  (counter phase 1)
+s4   2 NOP x2, BRKCS RB5                  835 /   848 cycles agree,   8 sites  (counter phase 1)
+s4   3 NOP x3, BRKCS RB5                  844 /   857 cycles agree,   8 sites  (counter phase 1)
+s4   4 MULU, BRKCS RB5                    820 /   849 cycles agree,  24 sites  (counter phase 2)
+s4   5 CMPBKE C=4                         936 /   949 cycles agree,   8 sites  (counter phase 2)
+s4   6 CMPBKNE C=4                        936 /   949 cycles agree,   8 sites  (counter phase 2)
+s4   7 CMPME C=4                          883 /   896 cycles agree,   8 sites  (counter phase 2)
+s4   8 CMPMNE C=4                         883 /   896 cycles agree,   8 sites  (counter phase 0)
+s4   9 CALL/RET m=1                       823 /   844 cycles agree,  16 sites  (counter phase 1)
+s4  10 09 80 10 D1 single                 749 /   762 cycles agree,   8 sites  (counter phase 2)
+s4  11 09 90 10 D1 single                 749 /   762 cycles agree,   8 sites  (counter phase 1)
+s4  12 TIMER IRQ TPF=0                    448 /   460 cycles agree,   8 sites  (counter phase 0)
+s4  13 TIMER IRQ TPF=1                    509 /  1117 cycles agree,  14 sites  (counter phase 2)
+s5   0 MS 8-bit inc MM->D108              448 /   913 cycles agree,   8 sites  (counter phase 0)
+s5   1 MS 16-bit inc MM->D108             881 /   915 cycles agree,  15 sites  (counter phase 2)
+s5   2 MS 8-bit inc D108->CR01L           449 /   914 cycles agree,   7 sites  (counter phase 2)
+s5   3 MS 8-bit inc MM->FE30              448 /   913 cycles agree,   8 sites  (counter phase 0)
+s5   4 DI x32                             768 /   784 cycles agree,  11 sites  (counter phase 0)
+s5   5 EI x32, DI                         769 /   785 cycles agree,  11 sites  (counter phase 2)
+s5   6 (DI, EI) x16                       768 /   785 cycles agree,  12 sites  (counter phase 2)
+s5   7 (DI, NOP) x16                      772 /   785 cycles agree,   8 sites  (counter phase 1)
+s5   8 (DI, NOP x3) x8                    772 /   785 cycles agree,   8 sites  (counter phase 1)
+s5   9 NOP x8, DI x24                     768 /   784 cycles agree,  11 sites  (counter phase 2)
+s5  10 SET1 CY x32                        772 /   785 cycles agree,   8 sites  (counter phase 0)
+s5  11 flags cleared, DI x32              783 /   799 cycles agree,  11 sites  (counter phase 1)
+phase   0 MOV r,CR01 (read) +0 NOP           771 /   789 cycles agree,  12 sites  (counter phase 1)
+phase   1 MOV r,CR01 (read) +1 NOP           779 /   796 cycles agree,  12 sites  (counter phase 1)
+phase   2 MOV r,CR01 (read) +2 NOP           787 /   803 cycles agree,  12 sites  (counter phase 1)
+phase   3 MOV r,CR01 (read) +3 NOP           795 /   812 cycles agree,  12 sites  (counter phase 1)
+phase   4 MOV CR00,#byte (write) +0 NOP      780 /   796 cycles agree,  11 sites  (counter phase 1)
+phase   5 MOV CR00,#byte (write) +1 NOP      787 /   803 cycles agree,  12 sites  (counter phase 1)
+phase   6 MOV CR00,#byte (write) +2 NOP      796 /   812 cycles agree,  11 sites  (counter phase 1)
+phase   7 MOV CR00,#byte (write) +3 NOP      803 /   819 cycles agree,  12 sites  (counter phase 1)
+phase   8 MOVW CR00,#word (write) +0 NOP     787 /   803 cycles agree,  12 sites  (counter phase 1)
+phase   9 MOVW CR00,#word (write) +1 NOP     795 /   813 cycles agree,  12 sites  (counter phase 1)
+phase  10 MOVW CR00,#word (write) +2 NOP     803 /   819 cycles agree,  12 sites  (counter phase 1)
+phase  11 MOVW CR00,#word (write) +3 NOP     812 /   828 cycles agree,  11 sites  (counter phase 1)
+phase  12 SET1 CR00.0 (RMW) +0 NOP           788 /   804 cycles agree,  11 sites  (counter phase 1)
+phase  13 SET1 CR00.0 (RMW) +1 NOP           795 /   812 cycles agree,  12 sites  (counter phase 1)
+phase  14 SET1 CR00.0 (RMW) +2 NOP           804 /   820 cycles agree,  11 sites  (counter phase 1)
+phase  15 SET1 CR00.0 (RMW) +3 NOP           811 /   828 cycles agree,  12 sites  (counter phase 1)
+phase  16 DEC CR01L (RMW) +0 NOP             779 /   798 cycles agree,  13 sites  (counter phase 1)
+phase  17 DEC CR01L (RMW) +1 NOP             787 /   805 cycles agree,  12 sites  (counter phase 1)
+phase  18 DEC CR01L (RMW) +2 NOP             795 /   813 cycles agree,  13 sites  (counter phase 1)
+phase  19 DEC CR01L (RMW) +3 NOP             803 /   820 cycles agree,  12 sites  (counter phase 1)
+phase  20 ADD CR00,#byte (RMW) +0 NOP        795 /   812 cycles agree,  12 sites  (counter phase 1)
+phase  21 ADD CR00,#byte (RMW) +1 NOP        803 /   822 cycles agree,  13 sites  (counter phase 1)
+phase  22 ADD CR00,#byte (RMW) +2 NOP        811 /   828 cycles agree,  12 sites  (counter phase 1)
+phase  23 ADD CR00,#byte (RMW) +3 NOP        819 /   835 cycles agree,  12 sites  (counter phase 1)
+phase  24 CMPW CR00,#word (read) +0 NOP      796 /   812 cycles agree,  11 sites  (counter phase 1)
+phase  25 CMPW CR00,#word (read) +1 NOP      804 /   820 cycles agree,  11 sites  (counter phase 1)
+phase  26 CMPW CR00,#word (read) +2 NOP      811 /   827 cycles agree,  12 sites  (counter phase 1)
+phase  27 CMPW CR00,#word (read) +3 NOP      819 /   837 cycles agree,  12 sites  (counter phase 1)
+phase  28 XCHW AX,CR00 (RMW) +0 NOP          787 /   804 cycles agree,  12 sites  (counter phase 1)
+phase  29 XCHW AX,CR00 (RMW) +1 NOP          795 /   811 cycles agree,  12 sites  (counter phase 1)
+phase  30 XCHW AX,CR00 (RMW) +2 NOP          803 /   820 cycles agree,  12 sites  (counter phase 1)
+phase  31 XCHW AX,CR00 (RMW) +3 NOP          811 /   827 cycles agree,  12 sites  (counter phase 1)
+0 / 86 traces agree in every cycle; 66733 / 70548 bus cycles agree
+disagreements by the emulator instructions running there (previous ; current):
+   200  MOV R2,#  ;  MOVBK [DE+],[HL+]                               e.g. s2 3 at -1210: chip -1212I:EB | emulator -
+   172  MOVBK [DE+],[HL+]  ;  MOVW AX,n                              e.g. s2 0 at -1311: chip -1312I:56 -1310F:38=E8 | emulator -1311F:38=E8 -1307I:56
+   172  PUSH RP0  ;  RETI                                            e.g. s2 0 at -53: spacing chip 9 emulator 10 before -56F:2C=14
+    86  MOVW AX,n  ;  PUSH RP0                                       e.g. s2 0 at -122: spacing chip 26 emulator 27 before -124W:2F=70
+    86  PUSH RP0  ;  MOVW AX,n                                       e.g. s2 0 at -108: chip -110I:58 -108F:69=01 | emulator -108F:69=01 -104I:58
+    78  MOVBK [DE+],[HL+]  ;  MOVW AX,SP                             e.g. s2 0 at 956: chip 955I:FC 957F:80=E8 | emulator 956F:80=E8 960I:FC
+    64  MOV R2,#  ;  XCHBK [DE+],[HL+]                               e.g. s2 8 at 114: write data chip 114W:00=71 emulator 114W:00=00
+    38  MOVW AX,TM0  ;  MOVW n,AX                                    e.g. s2 11 at 227: spacing chip 7 emulator 8 before 226F:37=4C
+    33  MOVW MD0,#  ;  MOV TMC0,#                                    e.g. s2 16 at -2254: spacing chip 10 emulator 5 before -2255F:18=2B
+    31  MOV R2,#  ;  XCHM [DE+],A                                    e.g. s2 10 at 122: write data chip 122W:01=FA emulator 122W:01=00
+    21  DI  ;  BR n                                                  e.g. s3 5 at 98: spacing chip 5 emulator 4 before 99F:32=C2
+     9  NOP  ;  NOP                                                  e.g. s2 11 at 269: chip 267I:00 | emulator -
+     8  CALLF n  ;  RET                                              e.g. s3 0 at 88: chip - | emulator 88I:EC
+     8  MULU R0  ;  BRKCS RB5                                        e.g. s4 4 at 102: spacing chip 10 emulator 9 before 103F:31=08
+     8  BRKCS RB5  ;  RETCS n                                        e.g. s4 4 at 113: spacing chip 6 emulator 7 before 113F:4F=29
+     7  ADD A,#  ;  ADD A,#                                          e.g. s2 13 at 367: spacing chip 7 emulator 3 before 373I:02
+     7  MOVW RP0,#  ;  MOVW RP0,#                                    e.g. s2 15 at 469: spacing chip 6 emulator 3 before 476I:04
+     5  SEL RB7  ;  CALL n                                           e.g. s2 11 at 261: spacing chip 2 emulator 3 before 259W:2F=C2
+     4  MOV A,R0  ;  MOV A,R0                                        e.g. s2 12 at 268: chip 267I:00 | emulator -
+     4  SEL RB7  ;  MOV MM,#                                         e.g. s4 9 at 17: spacing chip 4 emulator 5 before 16F:1F=40
+     4  RET  ;  MOV MM,#                                             e.g. s4 9 at 508: spacing chip 5 emulator 4 before 505F:44=40
+     4  NOP  ;  BR n                                                 e.g. s4 13 at 241: chip 233F:49=00 237F:4A=00 241F:4B=00 245F:4C=00 249F:4D=00 253F:4E=00 | emulator -
+     4  MOV TMC0,#  ;  NOP                                           e.g. s5 0 at 185: alignment lost: chip 187F:40=00 191F:41=00 195F:42=00 199F:43=00 203F:44=00 207F:45=00 | emulator 185I:40 188W:08=07 197F:40=00 201F:41=00 205F:42=00 209I:40
+     3  RETI  ;  NOP                                                 e.g. s4 13 at 317: chip 343F:4F=00 347F:50=00 351F:51=00 355F:52=00 359F:53=00 363F:54=00 | emulator 317F:49=00
+     3  DI  ;  DI                                                    e.g. s5 4 at 95: spacing chip 4 emulator 5 before 94F:31=4A
+     2  NOP  ;  RET                                                  e.g. s2 11 at 290: spacing chip 10 emulator 3 before 319I:08
+     2  MOV A,R0  ;  RET                                             e.g. s2 12 at 289: spacing chip 10 emulator 3 before 319I:08
+     2  ADD A,#  ;  RET                                              e.g. s2 13 at 409: spacing chip 7 emulator 3 before 443I:10
+     2  CALL n  ;  MOVW RP0,#                                        e.g. s2 15 at 460: chip 459I:00 | emulator -
+     2  MOVW RP0,#  ;  RET                                           e.g. s2 15 at 532: spacing chip 5 emulator 3 before 559F:2E=3D
+     1  SEL RB7  ;  PUSH RP0                                         e.g. s2 0 at 101: spacing chip 26 emulator 27 before 100W:2F=20
+     1  SEL RB7  ;  PUSH RP1,RP0                                     e.g. s2 1 at 97: spacing chip 22 emulator 23 before 96W:2F=7E
+     1  SEL RB7  ;  PUSH RP3,RP2,RP1,RP0                             e.g. s2 2 at 89: spacing chip 14 emulator 15 before 88W:2F=6A
+     1  CALL n  ;  ADD A,#                                           e.g. s2 13 at 364: chip 363I:00 | emulator -
+     1  CALL n  ;  BR n                                              e.g. s2 14 at 363: alignment lost: chip 366I:00 369I:01 377I:02 380I:02 383I:03 391I:04 | emulator 363I:01 366I:02 369I:03 372I:02 375I:03 378I:04
+     1  BR n  ;  PUSH PSW                                            e.g. s2 17 at 217: write data chip 217W:2E=01 emulator 217W:2E=05
+     1  MOVW MD0,#  ;  MOV TMIC0,#                                   e.g. s4 12 at 173: spacing chip 10 emulator 8 before 175F:3E=2B
+     1  EI  ;  EI                                                    e.g. s5 5 at 95: spacing chip 4 emulator 5 before 94F:31=4B
+     1  DI  ;  EI                                                    e.g. s5 6 at 95: spacing chip 4 emulator 5 before 94F:31=4B

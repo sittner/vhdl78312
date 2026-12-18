@@ -1,0 +1,945 @@
+s2   0 PUSH/POP 01                        821 /   821 cycles agree,   0 sites  (clock phase 1)
+s2   1 PUSH/POP 03                        853 /   853 cycles agree,   0 sites  (clock phase 2)
+s2   2 PUSH/POP 0F                        917 /   917 cycles agree,   0 sites  (clock phase 1)
+s2   3 PUSH/POP FF                       1045 /  1045 cycles agree,   0 sites  (clock phase 0)
+s2   4 PUSH/POP PSW                       805 /   805 cycles agree,   0 sites  (clock phase 1)
+s2   5 CALL/RET                           837 /   837 cycles agree,   0 sites  (clock phase 0)
+s2   6 PUSH PSW, CALL/RETI                877 /   877 cycles agree,   0 sites  (clock phase 2)
+s2   7 MOVBK C=4                          859 /   859 cycles agree,   0 sites  (clock phase 0)
+s2   8 XCHBK C=4                          923 /   923 cycles agree,   0 sites  (clock phase 0)
+s2   9 MOVM C=4                           827 /   827 cycles agree,   0 sites  (clock phase 2)
+s2  10 XCHM C=4                           859 /   859 cycles agree,   0 sites  (clock phase 0)
+s2  11 IRAM NOP x8                        820 /   824 cycles agree,   4 sites  (clock phase 2)
+        1159  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1159W:30=BA emulator 1159W:30=00
+        1171  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1171W:31=52 emulator 1171W:31=00
+        1183  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1183W:32=A3 emulator 1183W:32=00
+        1195  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1195W:33=52 emulator 1195W:33=00
+s2  12 IRAM MOV A,X x8                    820 /   824 cycles agree,   4 sites  (clock phase 1)
+        1159  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1159W:30=9C emulator 1159W:30=00
+        1171  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1171W:31=E2 emulator 1171W:31=00
+        1183  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1183W:32=85 emulator 1183W:32=00
+        1195  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1195W:33=E2 emulator 1195W:33=00
+s2  13 IRAM ADD A,#11H x8                 844 /   848 cycles agree,   4 sites  (clock phase 5)
+        1285  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1285W:30=81 emulator 1285W:30=00
+        1297  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1297W:31=A0 emulator 1297W:31=00
+        1309  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1309W:32=65 emulator 1309W:32=00
+        1321  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1321W:33=A0 emulator 1321W:33=00
+s2  14 IRAM BR $ x8                       852 /   856 cycles agree,   4 sites  (clock phase 1)
+        1318  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1318W:30=85 emulator 1318W:30=00
+        1330  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1330W:31=D8 emulator 1330W:31=00
+        1342  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1342W:32=64 emulator 1342W:32=00
+        1354  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1354W:33=D8 emulator 1354W:33=00
+s2  15 IRAM MOVW AX,#1234H x8             867 /   871 cycles agree,   4 sites  (clock phase 0)
+        1393  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1393W:30=26 emulator 1393W:30=00
+        1405  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1405W:31=EA emulator 1405W:31=00
+        1417  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1417W:32=08 emulator 1417W:32=00
+        1429  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1429W:33=EA emulator 1429W:33=00
+s2  16 OR                                 813 /   813 cycles agree,   0 sites  (clock phase 1)
+s2  17 XOR                                795 /   797 cycles agree,   2 sites  (clock phase 0)
+         217  BR !0C072H                ; PUSH PSW                   write data chip 217W:2E=01 emulator 217W:2E=05
+         314  MOV R2,#10H               ; MOVBK [DE+],[HL+]          write data chip 314W:01=0B emulator 314W:01=4D
+s2  18 NOT1                               805 /   805 cycles agree,   0 sites  (clock phase 5)
+s2  19 SET1                               805 /   805 cycles agree,   0 sites  (clock phase 4)
+s2  20 AND1                               797 /   797 cycles agree,   0 sites  (clock phase 1)
+s3   0 CALLF 08EBH                        821 /   821 cycles agree,   0 sites  (clock phase 1)
+s3   1 CALLT [40H] TPF=1                  855 /   855 cycles agree,   0 sites  (clock phase 0)
+s3   2 BRK TPF=0                          430 /   430 cycles agree,   0 sites  (clock phase 1)
+s3   3 BRK TPF=1                          435 /   435 cycles agree,   0 sites  (clock phase 0)
+s3   4 BRKCS RB5                          834 /   834 cycles agree,   0 sites  (clock phase 1)
+s3   5 DI                                 765 /   765 cycles agree,   0 sites  (clock phase 2)
+s3   6 EI                                 766 /   766 cycles agree,   0 sites  (clock phase 0)
+s4   0 NOP x0, BRKCS RB5                  834 /   834 cycles agree,   0 sites  (clock phase 2)
+s4   1 NOP x1, BRKCS RB5                  842 /   842 cycles agree,   0 sites  (clock phase 0)
+s4   2 NOP x2, BRKCS RB5                  850 /   850 cycles agree,   0 sites  (clock phase 1)
+s4   3 NOP x3, BRKCS RB5                  858 /   858 cycles agree,   0 sites  (clock phase 2)
+s4   4 MULU, BRKCS RB5                    850 /   850 cycles agree,   0 sites  (clock phase 2)
+s4   5 CMPBKE C=4                         951 /   951 cycles agree,   0 sites  (clock phase 1)
+s4   6 CMPBKNE C=4                        951 /   951 cycles agree,   0 sites  (clock phase 1)
+s4   7 CMPME C=4                          897 /   897 cycles agree,   0 sites  (clock phase 1)
+s4   8 CMPMNE C=4                         897 /   897 cycles agree,   0 sites  (clock phase 2)
+s4   9 CALL/RET m=1                       845 /   845 cycles agree,   0 sites  (clock phase 0)
+s4  10 09 80 10 D1 single                 764 /   764 cycles agree,   0 sites  (clock phase 0)
+s4  11 09 90 10 D1 single                 764 /   764 cycles agree,   0 sites  (clock phase 2)
+s4  12 TIMER IRQ TPF=0                    464 /   464 cycles agree,   0 sites  (clock phase 4)
+s4  13 TIMER IRQ TPF=1                    526 /  1029 cycles agree,   7 sites  (clock phase 1)
+         258  NOP                       ; BR !0C267H                 chip 257F:4F=00 261F:50=00 | emulator -
+         287  NOP                       ; BR !0C267H                 write data chip 296W:2C=4F emulator 287W:2C=4E
+         334  BR !0C267H                ; RETI                       chip 343F:4F=00 347F:50=00 351F:51=00 355F:52=00 359F:53=00 363F:54=00 | emulator 334F:4E=00 338F:4F=00
+         372  NOP                       ; BR !0C267H                 write data chip 398W:2C=53 emulator 372W:2C=4F
+         419  BR !0C267H                ; RETI                       chip 445F:53=00 449F:54=00 453F:55=00 457F:56=00 461F:57=2B 465F:58=CE | emulator 419F:4F=00 423F:50=00
+         457  NOP                       ; BR !0C267H                 write data chip 500W:2C=57 emulator 457W:2C=50
+         504  BR !0C267H                ; RETI                       alignment lost: chip 547F:57=2B 551F:58=CE 555F:59=47 559F:5A=0B 564I:CE 567F:5B=8A | emulator 504F:50=00 508F:51=00 513F:0E=12 517W:2F=72 521W:2E=00 525F:0F=CF
+s5   0 MS 8-bit inc MM->D108              478 /   916 cycles agree,   2 sites  (clock phase 2)
+         269  NOP                       ; NOP                        spacing chip 4 emulator 5 before 268F:51=00
+         273  NOP                       ; NOP                        alignment lost: chip 272F:52=00 276F:53=00 280F:54=00 285F:55=00 289I:40 292W:09=07 | emulator 273I:40 276W:09=07 285F:52=00 289F:53=00 293F:54=00 297F:55=00
+s5   1 MS 16-bit inc MM->D108             912 /   918 cycles agree,   3 sites  (clock phase 4)
+         166  MOVW MD0,#0003H           ; MOV TMC0,#80H              spacing chip 7 emulator 10 before 163F:3C=2B
+         231  NOP                       ; NOP                        spacing chip 4 emulator 5 before 227F:4A=00
+         235  NOP                       ; NOP                        chip 232F:4B=00 236I:40 239W:08=07 245W:09=00 | emulator 235I:40 238W:08=07 244W:09=00 253F:4B=00
+s5   2 MS 8-bit inc D108->CR01L           904 /   916 cycles agree,   5 sites  (clock phase 4)
+         318  NOP                       ; NOP                        spacing chip 5 emulator 4 before 319F:59=00
+         323  NOP                       ; NOP                        chip 323F:0A=1C 328I:0A 338F:5A=00 342F:5B=00 346F:5C=00 350F:5D=00 | emulator 323F:5A=00 327F:0A=1C 332I:0A 341F:5B=00 345F:5C=00 349F:5D=00
+         378  NOP                       ; NOP                        spacing chip 4 emulator 5 before 394F:64=00
+         382  NOP                       ; NOP                        chip - | emulator 382F:0B=2B 387I:0A
+         604  MOVW MD0,#0FFFFH          ; MOV TMC0,#80H              spacing chip 5 emulator 8 before 604F:96=2B
+s5   3 MS 8-bit inc MM->FE30              904 /   916 cycles agree,   2 sites  (clock phase 2)
+         313  NOP                       ; NOP                        spacing chip 5 emulator 4 before 314F:5A=00
+         318  NOP                       ; NOP                        chip 318I:40 321I:32 328F:5B=00 332F:5C=00 336F:5D=00 340F:5E=00 | emulator 318F:5B=00 322I:40 325I:32 332F:5C=00 336F:5D=00 340F:5E=00
+s5   4 DI x32                             786 /   786 cycles agree,   0 sites  (clock phase 0)
+s5   5 EI x32, DI                         787 /   787 cycles agree,   0 sites  (clock phase 1)
+s5   6 (DI, EI) x16                       786 /   786 cycles agree,   0 sites  (clock phase 2)
+s5   7 (DI, NOP) x16                      786 /   786 cycles agree,   0 sites  (clock phase 1)
+s5   8 (DI, NOP x3) x8                    786 /   786 cycles agree,   0 sites  (clock phase 1)
+s5   9 NOP x8, DI x24                     786 /   786 cycles agree,   0 sites  (clock phase 2)
+s5  10 SET1 CY x32                        786 /   786 cycles agree,   0 sites  (clock phase 0)
+s5  11 flags cleared, DI x32              801 /   801 cycles agree,   0 sites  (clock phase 2)
+camp   0 IRQ TMF0 TPF=0                     782 /   782 cycles agree,   0 sites  (clock phase 2)
+camp   1 IRQ TMF0 TPF=1                     792 /   792 cycles agree,   0 sites  (clock phase 2)
+camp   2 BRK                                440 /   440 cycles agree,   0 sites  (clock phase 2)
+camp   3 BRKCS RB5                          747 /   747 cycles agree,   0 sites  (clock phase 2)
+camp   4 IRAM NOP x8                        809 /   813 cycles agree,   4 sites  (clock phase 1)
+        1111  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1111W:10=1D emulator 1111W:10=00
+        1123  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1123W:11=0B emulator 1123W:11=00
+        1135  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1135W:12=06 emulator 1135W:12=00
+        1147  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1147W:13=0B emulator 1147W:13=00
+camp   5 IRAM MOV A,X x8                    809 /   813 cycles agree,   4 sites  (clock phase 1)
+        1111  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1111W:10=16 emulator 1111W:10=00
+        1123  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1123W:11=16 emulator 1123W:11=00
+        1135  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1135W:12=1F emulator 1135W:12=00
+        1147  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1147W:13=16 emulator 1147W:13=00
+camp   6 IRAM ADD A,#11H x8                 833 /   837 cycles agree,   4 sites  (clock phase 2)
+        1240  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1240W:10=06 emulator 1240W:10=00
+        1252  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1252W:11=14 emulator 1252W:11=00
+        1264  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1264W:12=0A emulator 1264W:12=00
+        1276  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1276W:13=14 emulator 1276W:13=00
+camp   7 IRAM BR $ x8                       841 /   845 cycles agree,   4 sites  (clock phase 1)
+        1270  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1270W:10=1C emulator 1270W:10=00
+        1282  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1282W:11=01 emulator 1282W:11=00
+        1294  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1294W:12=1B emulator 1294W:12=00
+        1306  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1306W:13=01 emulator 1306W:13=00
+camp   8 IRAM MOVW AX,#1234H x8             857 /   860 cycles agree,   3 sites  (clock phase 5)
+        1345  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1345W:10=04 emulator 1345W:10=00
+        1357  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1357W:11=0F emulator 1357W:11=00
+        1381  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1381W:13=0F emulator 1381W:13=00
+camp   9 CALL mask ROM RET                  771 /   775 cycles agree,   4 sites  (clock phase 3)
+         913  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 913W:10=14 emulator 913W:10=00
+         925  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 925W:11=1B emulator 925W:11=00
+         937  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 937W:12=07 emulator 937W:12=00
+         949  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 949W:13=1B emulator 949W:13=00
+camp  10 NOP                                785 /   785 cycles agree,   0 sites  (clock phase 0)
+camp  11 MOV                                809 /   809 cycles agree,   0 sites  (clock phase 4)
+camp  12 BR                                 801 /   801 cycles agree,   0 sites  (clock phase 4)
+camp  13 CALL                               825 /   825 cycles agree,   0 sites  (clock phase 4)
+camp  14 NOP                                785 /   785 cycles agree,   0 sites  (clock phase 4)
+camp  15 MOV                                809 /   809 cycles agree,   0 sites  (clock phase 1)
+camp  16 BR                                 801 /   801 cycles agree,   0 sites  (clock phase 1)
+camp  17 CALL                               825 /   825 cycles agree,   0 sites  (clock phase 5)
+camp  18 NOP                                785 /   785 cycles agree,   0 sites  (clock phase 1)
+camp  19 MOV                                809 /   809 cycles agree,   0 sites  (clock phase 0)
+camp  20 BR                                 801 /   801 cycles agree,   0 sites  (clock phase 4)
+camp  21 CALL                               825 /   825 cycles agree,   0 sites  (clock phase 5)
+camp  22 BRKCS                              762 /   762 cycles agree,   0 sites  (clock phase 1)
+camp  23 MOVM                               978 /   978 cycles agree,   0 sites  (clock phase 4)
+camp  24 XCHM                              1189 /  1189 cycles agree,   0 sites  (clock phase 0)
+camp  25 CMPME                              768 /   768 cycles agree,   0 sites  (clock phase 4)
+camp  26 CMPMNE                             772 /   772 cycles agree,   0 sites  (clock phase 3)
+camp  27 CMPMNC                             768 /   768 cycles agree,   0 sites  (clock phase 0)
+camp  28 CMPMC                              768 /   768 cycles agree,   0 sites  (clock phase 3)
+camp  29 MOVBK                             1039 /  1039 cycles agree,   0 sites  (clock phase 1)
+camp  30 XCHBK                              791 /   791 cycles agree,   0 sites  (clock phase 3)
+camp  31 CMPBKE                             769 /   769 cycles agree,   0 sites  (clock phase 0)
+camp  32 CMPBKNE                            849 /   849 cycles agree,   0 sites  (clock phase 3)
+camp  33 CMPBKNC                            771 /   771 cycles agree,   0 sites  (clock phase 4)
+camp  34 CMPBKC                             773 /   773 cycles agree,   0 sites  (clock phase 2)
+camp  35 RETCS                              761 /   761 cycles agree,   0 sites  (clock phase 2)
+camp  36 POP                                769 /   769 cycles agree,   0 sites  (clock phase 1)
+camp  37 PUSH                               769 /   769 cycles agree,   0 sites  (clock phase 3)
+camp  38 POPU                               769 /   769 cycles agree,   0 sites  (clock phase 3)
+camp  39 PUSHU                              769 /   769 cycles agree,   0 sites  (clock phase 5)
+camp  40 RET                                762 /   762 cycles agree,   0 sites  (clock phase 3)
+camp  41 RETI                               764 /   764 cycles agree,   0 sites  (clock phase 5)
+camp  42 CALLT TPF=1                        762 /   762 cycles agree,   0 sites  (clock phase 2)
+irq   0 TIMER IRQ                          453 /   453 cycles agree,   0 sites  (clock phase 2)
+phase   0 MOV r,CR01 (read) +0 NOP           789 /   789 cycles agree,   0 sites  (clock phase 5)
+phase   1 MOV r,CR01 (read) +1 NOP           797 /   797 cycles agree,   0 sites  (clock phase 4)
+phase   2 MOV r,CR01 (read) +2 NOP           805 /   805 cycles agree,   0 sites  (clock phase 3)
+phase   3 MOV r,CR01 (read) +3 NOP           813 /   813 cycles agree,   0 sites  (clock phase 2)
+phase   4 MOV CR00,#byte (write) +0 NOP      797 /   797 cycles agree,   0 sites  (clock phase 5)
+phase   5 MOV CR00,#byte (write) +1 NOP      805 /   805 cycles agree,   0 sites  (clock phase 1)
+phase   6 MOV CR00,#byte (write) +2 NOP      813 /   813 cycles agree,   0 sites  (clock phase 1)
+phase   7 MOV CR00,#byte (write) +3 NOP      821 /   821 cycles agree,   0 sites  (clock phase 0)
+phase   8 MOVW CR00,#word (write) +0 NOP     805 /   805 cycles agree,   0 sites  (clock phase 4)
+phase   9 MOVW CR00,#word (write) +1 NOP     813 /   813 cycles agree,   0 sites  (clock phase 0)
+phase  10 MOVW CR00,#word (write) +2 NOP     821 /   821 cycles agree,   0 sites  (clock phase 4)
+phase  11 MOVW CR00,#word (write) +3 NOP     829 /   829 cycles agree,   0 sites  (clock phase 0)
+phase  12 SET1 CR00.0 (RMW) +0 NOP           805 /   805 cycles agree,   0 sites  (clock phase 5)
+phase  13 SET1 CR00.0 (RMW) +1 NOP           813 /   813 cycles agree,   0 sites  (clock phase 5)
+phase  14 SET1 CR00.0 (RMW) +2 NOP           821 /   821 cycles agree,   0 sites  (clock phase 1)
+phase  15 SET1 CR00.0 (RMW) +3 NOP           829 /   829 cycles agree,   0 sites  (clock phase 3)
+phase  16 DEC CR01L (RMW) +0 NOP             797 /   797 cycles agree,   0 sites  (clock phase 4)
+phase  17 DEC CR01L (RMW) +1 NOP             805 /   805 cycles agree,   0 sites  (clock phase 2)
+phase  18 DEC CR01L (RMW) +2 NOP             813 /   813 cycles agree,   0 sites  (clock phase 5)
+phase  19 DEC CR01L (RMW) +3 NOP             821 /   821 cycles agree,   0 sites  (clock phase 3)
+phase  20 ADD CR00,#byte (RMW) +0 NOP        813 /   813 cycles agree,   0 sites  (clock phase 5)
+phase  21 ADD CR00,#byte (RMW) +1 NOP        821 /   821 cycles agree,   0 sites  (clock phase 0)
+phase  22 ADD CR00,#byte (RMW) +2 NOP        829 /   829 cycles agree,   0 sites  (clock phase 1)
+phase  23 ADD CR00,#byte (RMW) +3 NOP        837 /   837 cycles agree,   0 sites  (clock phase 3)
+phase  24 CMPW CR00,#word (read) +0 NOP      813 /   813 cycles agree,   0 sites  (clock phase 1)
+phase  25 CMPW CR00,#word (read) +1 NOP      821 /   821 cycles agree,   0 sites  (clock phase 2)
+phase  26 CMPW CR00,#word (read) +2 NOP      829 /   829 cycles agree,   0 sites  (clock phase 2)
+phase  27 CMPW CR00,#word (read) +3 NOP      837 /   837 cycles agree,   0 sites  (clock phase 2)
+phase  28 XCHW AX,CR00 (RMW) +0 NOP          805 /   805 cycles agree,   0 sites  (clock phase 1)
+phase  29 XCHW AX,CR00 (RMW) +1 NOP          813 /   813 cycles agree,   0 sites  (clock phase 3)
+phase  30 XCHW AX,CR00 (RMW) +2 NOP          821 /   821 cycles agree,   0 sites  (clock phase 2)
+phase  31 XCHW AX,CR00 (RMW) +3 NOP          829 /   829 cycles agree,   0 sites  (clock phase 5)
+q1   0 POP 01                             750 /   750 cycles agree,   0 sites  (clock phase 1)
+q1   1 POP 02                             750 /   750 cycles agree,   0 sites  (clock phase 0)
+q1   2 POP 04                             750 /   750 cycles agree,   0 sites  (clock phase 2)
+q1   3 POP 10                             750 /   750 cycles agree,   0 sites  (clock phase 1)
+q1   4 POP 80                             750 /   750 cycles agree,   0 sites  (clock phase 2)
+q1   5 POP 05                             752 /   752 cycles agree,   0 sites  (clock phase 2)
+q1   6 POP 81                             752 /   752 cycles agree,   0 sites  (clock phase 0)
+q1   7 POP 03                             752 /   752 cycles agree,   0 sites  (clock phase 1)
+q1   8 POPU 01                            750 /   750 cycles agree,   0 sites  (clock phase 1)
+q1   9 POPU 02                            750 /   750 cycles agree,   0 sites  (clock phase 0)
+q1  10 POPU 08                            750 /   750 cycles agree,   0 sites  (clock phase 2)
+q1  11 POPU 80                            750 /   750 cycles agree,   0 sites  (clock phase 2)
+q1  12 PUSH 05                            752 /   752 cycles agree,   0 sites  (clock phase 0)
+q1  13 PUSH 81                            752 /   752 cycles agree,   0 sites  (clock phase 1)
+q1  14 PUSH 0A                            752 /   752 cycles agree,   0 sites  (clock phase 2)
+q1  15 PUSH 03                            752 /   752 cycles agree,   0 sites  (clock phase 2)
+q1  16 PUSH 80                            750 /   750 cycles agree,   0 sites  (clock phase 1)
+q1  17 PUSHU 82                           752 /   752 cycles agree,   0 sites  (clock phase 1)
+q1  18 PUSHU 03                           752 /   752 cycles agree,   0 sites  (clock phase 1)
+q1  19 MULU, NOP x0, PUSH 01              752 /   752 cycles agree,   0 sites  (clock phase 0)
+q1  20 MULU, NOP x1, PUSH 01              753 /   753 cycles agree,   0 sites  (clock phase 1)
+q1  21 MULU, NOP x2, PUSH 01              754 /   754 cycles agree,   0 sites  (clock phase 2)
+q1  22 MULU, NOP x3, PUSH 01              755 /   755 cycles agree,   0 sites  (clock phase 1)
+q1  23 MOV A,[HL], PUSH 01                755 /   755 cycles agree,   0 sites  (clock phase 0)
+q1  24 MOVW AX,#, PUSH 01                 755 /   755 cycles agree,   0 sites  (clock phase 2)
+q1  25 MULU, NOP x0, POP 01               752 /   752 cycles agree,   0 sites  (clock phase 2)
+q1  26 MULU, NOP x1, POP 01               753 /   753 cycles agree,   0 sites  (clock phase 2)
+q1  27 MULU, NOP x2, POP 01               754 /   754 cycles agree,   0 sites  (clock phase 1)
+q1  28 MULU, NOP x3, POP 01               755 /   755 cycles agree,   0 sites  (clock phase 1)
+q1  29 MOV A,[HL], POP 01                 755 /   755 cycles agree,   0 sites  (clock phase 0)
+q1  30 MOVW AX,#, POP 01                  755 /   755 cycles agree,   0 sites  (clock phase 2)
+q1b   0 POPU 04                            750 /   750 cycles agree,   0 sites  (clock phase 2)
+q1b   1 POPU 10                            750 /   750 cycles agree,   0 sites  (clock phase 1)
+q1b   2 POPU 40                            750 /   750 cycles agree,   0 sites  (clock phase 2)
+q1b   3 POPU 03                            752 /   752 cycles agree,   0 sites  (clock phase 2)
+q1b   4 POPU 0C                            752 /   752 cycles agree,   0 sites  (clock phase 0)
+q1b   5 POPU 06                            752 /   752 cycles agree,   0 sites  (clock phase 1)
+q1b   6 POPU 01 UP=D118                    750 /   750 cycles agree,   0 sites  (clock phase 0)
+q1b   7 POPU 02 UP=D118                    750 /   750 cycles agree,   0 sites  (clock phase 2)
+q1b   8 POPU 08 UP=D118                    750 /   750 cycles agree,   0 sites  (clock phase 2)
+q1b   9 MULU, NOP, MOVW AX,saddrp          752 /   752 cycles agree,   0 sites  (clock phase 1)
+q1b  10 MULU, SET1 CY, MOVW AX,saddrp      752 /   752 cycles agree,   0 sites  (clock phase 1)
+q1b  11 MULU, SWRS, MOVW AX,saddrp         752 /   752 cycles agree,   0 sites  (clock phase 1)
+q1b  12 MULU, MOV A,X, MOVW AX,saddrp      752 /   752 cycles agree,   0 sites  (clock phase 2)
+q1b  13 MULU, XCH A,X, MOVW AX,saddrp      752 /   752 cycles agree,   0 sites  (clock phase 2)
+q1b  14 MULU, INC X, MOVW AX,saddrp        752 /   752 cycles agree,   0 sites  (clock phase 1)
+q1b  15 MULU, DEC X, MOVW AX,saddrp        752 /   752 cycles agree,   0 sites  (clock phase 1)
+q1b  16 MULU, INCW AX, MOVW AX,saddrp      752 /   752 cycles agree,   0 sites  (clock phase 2)
+q1b  17 MULU, DECW AX, MOVW AX,saddrp      752 /   752 cycles agree,   0 sites  (clock phase 1)
+q1b  18 MULU, ADJ4, MOVW AX,saddrp         752 /   752 cycles agree,   0 sites  (clock phase 0)
+q1b  19 MULU, MOV A,B, MOVW AX,saddrp      752 /   752 cycles agree,   0 sites  (clock phase 1)
+q1b  20 MULU, DI, MOVW AX,saddrp           752 /   752 cycles agree,   0 sites  (clock phase 2)
+q1b  21 MULU, NOP x2, MOVW AX,saddrp       754 /   754 cycles agree,   0 sites  (clock phase 1)
+q1b  22 MULU, INC X x2, MOVW AX,saddrp     754 /   754 cycles agree,   0 sites  (clock phase 0)
+q1b  23 MULU, MOV A,X x2, MOVW AX,saddrp   754 /   754 cycles agree,   0 sites  (clock phase 0)
+q1b  24 MULU, MOVW AX,saddrp               751 /   751 cycles agree,   0 sites  (clock phase 1)
+qx   0 MULU ; MOV A,saddr                 757 /   757 cycles agree,   0 sites  (clock phase 2)
+qx   1 MULU ; MOVW AX,saddrp              757 /   757 cycles agree,   0 sites  (clock phase 2)
+qx   2 MULU ; MOV saddr,A                 757 /   757 cycles agree,   0 sites  (clock phase 2)
+qx   3 MULU ; MOV saddr,#byte             758 /   758 cycles agree,   0 sites  (clock phase 2)
+qx   4 MULU ; ADD saddr,#byte             759 /   759 cycles agree,   0 sites  (clock phase 0)
+qx   5 MULU ; CMP saddr,#byte             758 /   758 cycles agree,   0 sites  (clock phase 1)
+qx   6 MULU ; MOV A,[HL+1]                758 /   758 cycles agree,   0 sites  (clock phase 0)
+qx   7 MULU ; MOV [HL+1],A                758 /   758 cycles agree,   0 sites  (clock phase 1)
+qx   8 MULU ; MOV A,[HL]                  756 /   756 cycles agree,   0 sites  (clock phase 0)
+qx   9 MULU ; MOV [HL],A                  756 /   756 cycles agree,   0 sites  (clock phase 2)
+qx  10 MULU ; BR $+2                      758 /   758 cycles agree,   0 sites  (clock phase 1)
+qx  11 MULU ; BR !addr16                  758 /   758 cycles agree,   0 sites  (clock phase 1)
+qx  12 MULU ; CALL !addr16                764 /   764 cycles agree,   0 sites  (clock phase 2)
+qx  13 MULU ; CALLF                       763 /   763 cycles agree,   0 sites  (clock phase 0)
+qx  14 MULU ; MOVW AX,#word ; MOVW AX,saddrp   760 /   760 cycles agree,   0 sites  (clock phase 0)
+qx  15 MULU ; SEL RB7 ; MOVW AX,saddrp    759 /   759 cycles agree,   0 sites  (clock phase 2)
+qx  16 MULU ; PUSH PSW                    760 /   760 cycles agree,   0 sites  (clock phase 0)
+qx  17 MULU ; MOV A,#byte ; MOVW AX,saddrp   759 /   759 cycles agree,   0 sites  (clock phase 0)
+qx  18 MULU ; INC saddr                   758 /   758 cycles agree,   0 sites  (clock phase 0)
+qx  19 MULU ; BT saddr.0,$+3              760 /   760 cycles agree,   0 sites  (clock phase 2)
+qx  20 MULU ; SET1 saddr.0                758 /   758 cycles agree,   0 sites  (clock phase 0)
+qx  21 MULU ; MOV1 CY,saddr.0             758 /   758 cycles agree,   0 sites  (clock phase 1)
+qx  22 MULU ; XCH A,saddr                 758 /   758 cycles agree,   0 sites  (clock phase 1)
+q4   0 NOP ; RET                          794 /   794 cycles agree,   0 sites  (clock phase 1)
+q4   1 PUSH 01 ; POP 01 ; RET             826 /   826 cycles agree,   0 sites  (clock phase 0)
+q4   2 POP 01 ; PUSH 01 ; RET             826 /   826 cycles agree,   0 sites  (clock phase 2)
+q4   3 MULU ; RET                         802 /   802 cycles agree,   0 sites  (clock phase 1)
+q4   4 MULU ; NOP ; RET                   806 /   806 cycles agree,   0 sites  (clock phase 2)
+q4   5 MULU ; NOP x2 ; RET                810 /   810 cycles agree,   0 sites  (clock phase 0)
+q4   6 PUSH 03 ; POP 03 ; RET             842 /   842 cycles agree,   0 sites  (clock phase 2)
+q4   7 MULU ; RETI                        822 /   822 cycles agree,   0 sites  (clock phase 0)
+q4   8 NOP ; RETI                         814 /   814 cycles agree,   0 sites  (clock phase 0)
+q4   9 MULU ; NOP ; RETI                  826 /   826 cycles agree,   0 sites  (clock phase 1)
+q13   0 IRQ md=3 NOP                       453 /   453 cycles agree,   0 sites  (clock phase 4)
+q13   1 IRQ md=3 MULU, NOP                 452 /   452 cycles agree,   0 sites  (clock phase 5)
+q13   2 IRQ md=4 NOP                       454 /   454 cycles agree,   0 sites  (clock phase 0)
+q13   3 IRQ md=4 MULU, NOP                 453 /   453 cycles agree,   0 sites  (clock phase 4)
+q13   4 IRQ md=5 NOP                       456 /   456 cycles agree,   0 sites  (clock phase 5)
+q13   5 IRQ md=5 MULU, NOP                 454 /   454 cycles agree,   0 sites  (clock phase 2)
+q13   6 IRQ md=6 NOP                       457 /   457 cycles agree,   0 sites  (clock phase 0)
+q13   7 IRQ md=6 MULU, NOP                 456 /   456 cycles agree,   0 sites  (clock phase 5)
+q13   8 IRQ md=8 NOP                       460 /   460 cycles agree,   0 sites  (clock phase 3)
+q13   9 IRQ md=8 MULU, NOP                 459 /   459 cycles agree,   0 sites  (clock phase 0)
+q13  10 IRQ md=12 NOP                      466 /   466 cycles agree,   0 sites  (clock phase 4)
+q13  11 IRQ md=12 MULU, NOP                465 /   465 cycles agree,   0 sites  (clock phase 4)
+q13  12 IRQ md=5 MULU x2, NOP              454 /   454 cycles agree,   0 sites  (clock phase 3)
+q13  13 IRQ md=5 INCW x1, NOP              456 /   456 cycles agree,   0 sites  (clock phase 1)
+q13  14 IRQ md=5 MULU                      454 /   454 cycles agree,   0 sites  (clock phase 2)
+q13  15 IRQ md=5 ADD A,#                   456 /   456 cycles agree,   0 sites  (clock phase 5)
+q13  16 IRQ md=8 MULU x2, NOP              457 /   457 cycles agree,   0 sites  (clock phase 1)
+q13  17 IRQ md=8 INCW x1, NOP              460 /   460 cycles agree,   0 sites  (clock phase 1)
+q13  18 IRQ md=8 MULU                      456 /   456 cycles agree,   0 sites  (clock phase 5)
+q13  19 IRQ md=8 ADD A,#                   462 /   462 cycles agree,   0 sites  (clock phase 5)
+q13  20 IRQ md=8 TMIC0, NOP x1, TMC0       461 /   461 cycles agree,   0 sites  (clock phase 5)
+q13  21 IRQ md=8 TMIC0, NOP x4, TMC0       464 /   464 cycles agree,   0 sites  (clock phase 3)
+q13  22 IRQ md=8 TMIC0, MULU, TMC0         461 /   461 cycles agree,   0 sites  (clock phase 0)
+q13  23 MS md=3 NOP                        467 /   837 cycles agree,   2 sites  (clock phase 1)
+         140  NOP                       ; NOP                        spacing chip 4 emulator 5 before 139F:47=00
+         144  NOP                       ; NOP                        alignment lost: chip 143F:48=00 147F:49=00 151F:4A=00 156F:4B=00 160I:40 163W:09=07 | emulator 144I:40 147W:09=07 156F:48=00 160F:49=00 164F:4A=00 168F:4B=00
+q13  24 MS md=3 MULU, NOP                  828 /   839 cycles agree,   4 sites  (clock phase 4)
+         189  NOP                       ; NOP                        spacing chip 5 emulator 4 before 190F:4E=00
+         194  NOP                       ; NOP                        chip 194I:40 197W:0A=07 206F:4F=00 210F:50=00 214F:51=00 218F:52=00 | emulator 194F:4F=00 198I:40 201W:0A=07 210F:50=00 214F:51=00 218F:52=00
+         247  NOP                       ; NOP                        spacing chip 4 emulator 5 before 259F:59=00
+         251  NOP                       ; NOP                        chip - | emulator 251I:40 254W:0B=07
+q13  25 MS md=5 NOP                        817 /   837 cycles agree,   6 sites  (clock phase 2)
+         140  NOP                       ; NOP                        spacing chip 4 emulator 5 before 139F:47=00
+         144  NOP                       ; NOP                        chip 143F:48=00 147F:49=00 151F:4A=00 156F:4B=00 160I:40 163W:09=07 | emulator 144I:40 147W:09=07 156F:48=00 160F:49=00 164F:4A=00 168F:4B=00
+         214  NOP                       ; NOP                        spacing chip 4 emulator 5 before 200F:53=00
+         218  NOP                       ; NOP                        chip - | emulator 218I:40 221W:0B=07
+         250  NOP                       ; NOP                        spacing chip 5 emulator 4 before 225F:59=00
+         254  NOP                       ; NOP                        chip 229I:40 232W:0A=07 241F:5A=00 245F:5B=00 249F:5C=00 253F:5D=2B | emulator 254F:5A=00 258F:5B=00 262F:5C=00 266F:5D=2B 270F:5E=CE
+q13  26 MS md=5 MULU, NOP                  825 /   840 cycles agree,   3 sites  (clock phase 4)
+          37  MOVW MD0,#0005H           ; MOV TMC0,#80H              spacing chip 5 emulator 8 before 34F:32=2B
+         107  NOP                       ; NOP                        spacing chip 5 emulator 4 before 105F:40=00
+         111  NOP                       ; NOP                        chip 109I:40 112W:08=07 121F:41=00 125F:42=00 129F:43=00 133F:44=00 | emulator 111F:41=00 115F:42=00 120F:43=00 124I:40 127W:08=07 136F:44=00
+q13  27 MS md=6 NOP                        821 /   837 cycles agree,   4 sites  (clock phase 0)
+         151  NOP                       ; NOP                        spacing chip 5 emulator 4 before 152F:4A=00
+         156  NOP                       ; NOP                        chip 156I:40 159W:09=07 168F:4B=00 | emulator 156F:4B=00 160I:40 163W:09=07
+         204  NOP                       ; NOP                        spacing chip 5 emulator 4 before 205F:54=00
+         209  NOP                       ; NOP                        chip 209I:40 212W:0A=07 221F:55=00 225F:56=00 229F:57=00 233F:58=00 | emulator 209F:55=00 213I:40 216W:0A=07 225F:56=00 229F:57=00 233F:58=00
+q13  28 MS md=6 MULU, NOP                  820 /   839 cycles agree,   4 sites  (clock phase 1)
+         153  NOP                       ; NOP                        spacing chip 5 emulator 4 before 154F:49=00
+         158  NOP                       ; NOP                        chip 158I:40 161W:09=07 170F:4A=00 | emulator 158F:4A=00 162I:40 165W:09=07
+         195  NOP                       ; NOP                        spacing chip 4 emulator 5 before 194F:50=00
+         199  NOP                       ; NOP                        chip 198F:51=00 202F:52=00 207F:53=00 211I:40 214W:0A=07 223F:54=00 | emulator 199I:40 202W:0A=07 211F:51=00 215F:52=00 219F:53=00 223F:54=00
+q13  29 MS md=8 NOP                        823 /   835 cycles agree,   6 sites  (clock phase 5)
+         133  NOP                       ; NOP                        spacing chip 5 emulator 4 before 134F:48=00
+         138  NOP                       ; NOP                        chip 138I:40 141W:08=07 150F:49=00 | emulator 138F:49=00 142I:40 145W:08=07
+         186  NOP                       ; NOP                        spacing chip 5 emulator 4 before 187F:52=00
+         191  NOP                       ; NOP                        chip 191I:40 194W:09=07 203F:53=00 | emulator 191F:53=00 195I:40 198W:09=07
+         239  NOP                       ; NOP                        spacing chip 5 emulator 4 before 240F:5C=00
+         244  NOP                       ; NOP                        chip 244I:40 247W:0A=07 256F:5D=2B | emulator 244F:5D=2B 248I:40 251W:0A=07
+q13  30 MS md=8 MULU, NOP                  837 /   837 cycles agree,   0 sites  (clock phase 3)
+q13  31 MS md=12 NOP                       823 /   833 cycles agree,   4 sites  (clock phase 3)
+         149  NOP                       ; NOP                        spacing chip 5 emulator 4 before 150F:4C=00
+         154  NOP                       ; NOP                        chip 154I:40 157W:08=07 166F:4D=00 | emulator 154F:4D=00 158I:40 161W:08=07
+         234  NOP                       ; MOV TMIC0,#47H             spacing chip 5 emulator 4 before 235F:5E=CE
+         239  NOP                       ; MOV TMIC0,#47H             chip 239I:40 242W:09=07 251F:5F=47 255F:60=0B 260I:CE | emulator 239F:5F=47 243I:40 246W:09=07 256I:CE 259F:60=0B
+q13  32 MS md=12 MULU, NOP                 835 /   835 cycles agree,   0 sites  (clock phase 1)
+q13  33 MS md=8 MULU                       815 /   815 cycles agree,   0 sites  (clock phase 3)
+q13  34 MS md=8 ADD A,#                    827 /   836 cycles agree,   5 sites  (clock phase 2)
+         183  ADD A,#11H                ; ADD A,#11H                 spacing chip 5 emulator 4 before 184F:52=11
+         188  ADD A,#11H                ; ADD A,#11H                 chip 188I:40 191W:09=07 195F:53=A8 | emulator 188F:53=A8 192I:40 195W:09=07
+         236  ADD A,#11H                ; ADD A,#11H                 spacing chip 5 emulator 4 before 233F:5C=11
+         241  ADD A,#11H                ; ADD A,#11H                 chip 237I:40 240W:0A=07 244F:5D=2B | emulator 241F:5D=2B 245I:40 248W:0A=07
+         292  MOVW MD0,#0FFFFH          ; MOV TMC0,#80H              spacing chip 8 emulator 6 before 286F:64=2B
+q6   0 IRAM NOP x12                       805 /   805 cycles agree,   0 sites  (clock phase 1)
+q6   1 IRAM (ADD A,# ; NOP) x5            813 /   813 cycles agree,   0 sites  (clock phase 1)
+q6   2 IRAM (ADD A,# ; NOP x2) x4         817 /   817 cycles agree,   0 sites  (clock phase 0)
+q6   3 IRAM (ADD A,# ; NOP x3) x3         813 /   813 cycles agree,   0 sites  (clock phase 1)
+q6   4 IRAM ADD A,# x6 odd                807 /   807 cycles agree,   0 sites  (clock phase 2)
+q6   5 IRAM NOP x9 odd                    797 /   797 cycles agree,   0 sites  (clock phase 0)
+q6   6 IRAM MOVW AX,# x5 odd              815 /   815 cycles agree,   0 sites  (clock phase 1)
+q6   7 IRAM MOV A,saddr x6                811 /   811 cycles agree,   0 sites  (clock phase 2)
+q6   8 IRAM MOV saddr,A x6                811 /   811 cycles agree,   0 sites  (clock phase 0)
+q6   9 IRAM MOV A,!addr16 x4              821 /   821 cycles agree,   0 sites  (clock phase 0)
+q6  10 IRAM MOV A,[HL] x6                 793 /   793 cycles agree,   0 sites  (clock phase 2)
+q6  11 IRAM (INC X ; ADD A,#) x4          805 /   805 cycles agree,   0 sites  (clock phase 1)
+q6  12 IRAM (MOVW AX,# ; NOP) x4          817 /   817 cycles agree,   0 sites  (clock phase 1)
+q6  13 IRAM INC X x10                     799 /   799 cycles agree,   0 sites  (clock phase 2)
+q6  14 IRAM BR $+2 x6 even                811 /   811 cycles agree,   0 sites  (clock phase 1)
+q6  15 IRAM BR $+2 x6 odd                 813 /   813 cycles agree,   0 sites  (clock phase 2)
+q6  16 IRAM (NOP ; BR $+2) x4             813 /   813 cycles agree,   0 sites  (clock phase 0)
+q6  17 IRAM MULU x4                       793 /   793 cycles agree,   0 sites  (clock phase 1)
+q6  18 IRAM (MULU ; NOP) x3               795 /   795 cycles agree,   0 sites  (clock phase 0)
+q6  19 IRAM SEL RB7 x6                    805 /   805 cycles agree,   0 sites  (clock phase 0)
+q6  20 IRAM MOV A,#byte x6                805 /   805 cycles agree,   0 sites  (clock phase 1)
+q6  21 IRAM DI x6                         787 /   787 cycles agree,   0 sites  (clock phase 2)
+q6  22 IRAM PUSH 01 ; POP 01              801 /   801 cycles agree,   0 sites  (clock phase 2)
+q6  23 IRAM BR !addr16 x3                 802 /   802 cycles agree,   0 sites  (clock phase 2)
+q11   0 CMPME cond after 1                 817 /   817 cycles agree,   0 sites  (clock phase 2)
+q11   1 CMPME cond after 2                 820 /   820 cycles agree,   0 sites  (clock phase 1)
+q11   2 CMPME cond after 3                 823 /   823 cycles agree,   0 sites  (clock phase 1)
+q11   3 CMPME cond after 4                 826 /   826 cycles agree,   0 sites  (clock phase 0)
+q11   4 CMPME count 1                      819 /   819 cycles agree,   0 sites  (clock phase 0)
+q11   5 CMPME count 2                      820 /   820 cycles agree,   0 sites  (clock phase 0)
+q11   6 CMPME count 3                      821 /   821 cycles agree,   0 sites  (clock phase 2)
+q11   7 CMPMNE cond after 1                806 /   806 cycles agree,   0 sites  (clock phase 1)
+q11   8 CMPMNE cond after 2                807 /   807 cycles agree,   0 sites  (clock phase 1)
+q11   9 CMPMNE cond after 3                808 /   808 cycles agree,   0 sites  (clock phase 1)
+q11  10 CMPMNE cond after 4                809 /   809 cycles agree,   0 sites  (clock phase 0)
+q11  11 CMPMNE count 1                     806 /   806 cycles agree,   0 sites  (clock phase 1)
+q11  12 CMPMNE count 2                     807 /   807 cycles agree,   0 sites  (clock phase 0)
+q11  13 CMPMNE count 3                     808 /   808 cycles agree,   0 sites  (clock phase 2)
+q11  14 CMPBKE cond after 1                815 /   815 cycles agree,   0 sites  (clock phase 1)
+q11  15 CMPBKE cond after 2                817 /   817 cycles agree,   0 sites  (clock phase 2)
+q11  16 CMPBKE cond after 3                819 /   819 cycles agree,   0 sites  (clock phase 0)
+q11  17 CMPBKE cond after 4                821 /   821 cycles agree,   0 sites  (clock phase 0)
+q11  18 CMPBKE count 1                     808 /   808 cycles agree,   0 sites  (clock phase 0)
+q11  19 CMPBKE count 2                     810 /   810 cycles agree,   0 sites  (clock phase 1)
+q11  20 CMPBKE count 3                     812 /   812 cycles agree,   0 sites  (clock phase 1)
+q11  21 CMPBKNE cond after 1               815 /   815 cycles agree,   0 sites  (clock phase 1)
+q11  22 CMPBKNE cond after 2               817 /   817 cycles agree,   0 sites  (clock phase 2)
+q11  23 CMPBKNE cond after 3               819 /   819 cycles agree,   0 sites  (clock phase 1)
+q11  24 CMPBKNE cond after 4               821 /   821 cycles agree,   0 sites  (clock phase 1)
+q11  25 CMPBKNE count 1                    808 /   808 cycles agree,   0 sites  (clock phase 1)
+q11  26 CMPBKNE count 2                    810 /   810 cycles agree,   0 sites  (clock phase 0)
+q11  27 CMPBKNE count 3                    812 /   812 cycles agree,   0 sites  (clock phase 0)
+q12   0 SET1 P0.0 ; BR $+2                 756 /   756 cycles agree,   0 sites  (clock phase 1)
+q12   1 SET1 P0.0 ; BR !addr16             756 /   756 cycles agree,   0 sites  (clock phase 2)
+q12   2 SET1 P0.0 ; CALL !addr16           762 /   762 cycles agree,   0 sites  (clock phase 1)
+q12   3 SET1 CCW.1 ; BR $+2                757 /   757 cycles agree,   0 sites  (clock phase 0)
+q12   4 SET1 CCW.1 ; BR !addr16            757 /   757 cycles agree,   0 sites  (clock phase 0)
+q12   5 SET1 CCW.1 ; CALL !addr16          763 /   763 cycles agree,   0 sites  (clock phase 0)
+q12   6 SET1 TMIC0.6 ; BR $+2              757 /   757 cycles agree,   0 sites  (clock phase 1)
+q12   7 SET1 TMIC0.6 ; BR !addr16          757 /   757 cycles agree,   0 sites  (clock phase 0)
+q12   8 SET1 TMIC0.6 ; CALL !addr16        763 /   763 cycles agree,   0 sites  (clock phase 2)
+q12   9 CLR1 CCW.1 ; BR $+2                757 /   757 cycles agree,   0 sites  (clock phase 2)
+q12  10 CLR1 CCW.1 ; BR !addr16            757 /   757 cycles agree,   0 sites  (clock phase 2)
+q12  11 CLR1 CCW.1 ; CALL !addr16          763 /   763 cycles agree,   0 sites  (clock phase 0)
+q12  12 MOV saddr,#byte ; BR $+2           756 /   756 cycles agree,   0 sites  (clock phase 1)
+q12  13 MOV saddr,#byte ; BR !addr16       756 /   756 cycles agree,   0 sites  (clock phase 1)
+q12  14 MOV saddr,#byte ; CALL !addr16     762 /   762 cycles agree,   0 sites  (clock phase 1)
+q12  15 MOV A,saddr ; BR $+2               755 /   755 cycles agree,   0 sites  (clock phase 2)
+q12  16 MOV A,saddr ; BR !addr16           755 /   755 cycles agree,   0 sites  (clock phase 2)
+q12  17 MOV A,saddr ; CALL !addr16         761 /   761 cycles agree,   0 sites  (clock phase 2)
+q12  18 INC saddr ; BR $+2                 756 /   756 cycles agree,   0 sites  (clock phase 2)
+q12  19 INC saddr ; BR !addr16             756 /   756 cycles agree,   0 sites  (clock phase 2)
+q12  20 INC saddr ; CALL !addr16           762 /   762 cycles agree,   0 sites  (clock phase 0)
+q12  21 SET1 CCW.1 ; CALLT [40H]           766 /   766 cycles agree,   0 sites  (clock phase 2)
+q12  22 SET1 CCW.1 ; NOP ; CALLT [40H]     768 /   768 cycles agree,   0 sites  (clock phase 1)
+q7b   0 DI x6, NOP x8                      760 /   760 cycles agree,   0 sites  (clock phase 2)
+q7b   1 DI x7, NOP x8                      761 /   761 cycles agree,   0 sites  (clock phase 1)
+q7b   2 DI x8, NOP x8                      762 /   762 cycles agree,   0 sites  (clock phase 1)
+q7b   3 DI x9, NOP x8                      763 /   763 cycles agree,   0 sites  (clock phase 2)
+q7b   4 DI x12, NOP x8                     766 /   766 cycles agree,   0 sites  (clock phase 0)
+q7b   5 DI x12, MOV A,!addr16, MOV !addr16,A, MOV A,saddr   775 /   775 cycles agree,   0 sites  (clock phase 1)
+q7b   6 DI x4, MOV A,X, DI x8              763 /   763 cycles agree,   0 sites  (clock phase 2)
+q7b   7 DI x7, SET1 CY, DI x7              765 /   765 cycles agree,   0 sites  (clock phase 1)
+q7b   8 DI x12, PUSH 01, POP 01            770 /   770 cycles agree,   0 sites  (clock phase 2)
+q7b   9 DI x12, MULU                       764 /   764 cycles agree,   0 sites  (clock phase 0)
+q9   0 TM0 /128, 0 NOPs                   778 /   779 cycles agree,   1 sites  (clock phase 3)
+         963  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 963W:32=FE emulator 963W:32=FF
+q9   1 TM0 /128, 3 NOPs                   781 /   782 cycles agree,   1 sites  (clock phase 5)
+         948  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 948W:30=FE emulator 948W:30=FF
+q9   2 TM0 /128, 6 NOPs                   784 /   785 cycles agree,   1 sites  (clock phase 0)
+         984  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 984W:32=FE emulator 984W:32=FF
+q9   3 TM0 /128, 9 NOPs                   788 /   788 cycles agree,   0 sites  (clock phase 3)
+q9   4 TM0 /128, 12 NOPs                  790 /   791 cycles agree,   1 sites  (clock phase 0)
+        1008  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1008W:32=FF emulator 1008W:32=FE
+q9   5 TM0 /128, 15 NOPs                  794 /   794 cycles agree,   0 sites  (clock phase 1)
+q9   6 TM0 /128, 18 NOPs                  797 /   797 cycles agree,   0 sites  (clock phase 4)
+q9   7 TM0 /128, 21 NOPs                  800 /   800 cycles agree,   0 sites  (clock phase 1)
+q9   8 TM0 /128, 24 NOPs                  803 /   803 cycles agree,   0 sites  (clock phase 2)
+q9   9 TM0 /128, 27 NOPs                  806 /   806 cycles agree,   0 sites  (clock phase 2)
+q9  10 TM0 /128, 30 NOPs                  808 /   809 cycles agree,   1 sites  (clock phase 3)
+        1080  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1080W:32=FD emulator 1080W:32=FE
+q9  11 TM0 /128, 33 NOPs                  811 /   812 cycles agree,   1 sites  (clock phase 2)
+        1095  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 1095W:32=FE emulator 1095W:32=FD
+q9  12 TM1, 0 NOPs                        779 /   779 cycles agree,   0 sites  (clock phase 4)
+q9  13 TM1, 5 NOPs                        784 /   784 cycles agree,   0 sites  (clock phase 0)
+q9  14 TM1, 10 NOPs                       789 /   789 cycles agree,   0 sites  (clock phase 3)
+q9  15 TM1, 15 NOPs                       794 /   794 cycles agree,   0 sites  (clock phase 2)
+q9  16 UDC1, 0 NOPs                       770 /   774 cycles agree,   4 sites  (clock phase 0)
+         902  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 902W:30=D4 emulator 902W:30=00
+         914  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 914W:31=49 emulator 914W:31=00
+         926  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 926W:32=E1 emulator 926W:32=00
+         938  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 938W:33=49 emulator 938W:33=00
+q9  17 UDC1, 1 NOPs                       771 /   775 cycles agree,   4 sites  (clock phase 1)
+         905  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 905W:30=F3 emulator 905W:30=00
+         917  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 917W:31=49 emulator 917W:31=00
+         929  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 929W:32=01 emulator 929W:32=00
+         941  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 941W:33=4A emulator 941W:33=00
+q9  18 UDC1, 2 NOPs                       772 /   776 cycles agree,   4 sites  (clock phase 0)
+         911  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 911W:30=13 emulator 911W:30=00
+         923  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 923W:31=4A emulator 923W:31=00
+         935  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 935W:32=23 emulator 935W:32=00
+         947  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 947W:33=4A emulator 947W:33=00
+q9  19 UDC1, 3 NOPs                       773 /   777 cycles agree,   4 sites  (clock phase 2)
+         914  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 914W:30=35 emulator 914W:30=00
+         926  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 926W:31=4A emulator 926W:31=00
+         938  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 938W:32=46 emulator 938W:32=00
+         950  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 950W:33=4A emulator 950W:33=00
+q9  20 UDC1, 6 NOPs                       776 /   780 cycles agree,   4 sites  (clock phase 1)
+         926  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 926W:30=58 emulator 926W:30=00
+         938  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 938W:31=4A emulator 938W:31=00
+         950  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 950W:32=6D emulator 950W:32=00
+         962  MOV R2,#20H               ; MOVBK [DE+],[HL+]          write data chip 962W:33=4A emulator 962W:33=00
+q10   0 m=1 PUSH 03 ; POP 03 x2            778 /   778 cycles agree,   0 sites  (clock phase 2)
+q10   1 m=1 MOVBK C=4                      772 /   772 cycles agree,   0 sites  (clock phase 2)
+q10   2 m=1 XCHM C=3                       767 /   767 cycles agree,   0 sites  (clock phase 1)
+q10   3 m=1 PUSH PSW ; CALL ; RETI         769 /   769 cycles agree,   0 sites  (clock phase 0)
+q10   4 m=1 MOV [HL+],A x3 ; MOV A,[HL]    765 /   765 cycles agree,   0 sites  (clock phase 0)
+q10   5 m=1 IRQ md=8                       464 /   464 cycles agree,   0 sites  (clock phase 5)
+q10   6 m=2 PUSH 03 ; POP 03 x2            778 /   778 cycles agree,   0 sites  (clock phase 2)
+q10   7 m=2 MOVBK C=4                      772 /   772 cycles agree,   0 sites  (clock phase 1)
+q10   8 m=2 XCHM C=3                       767 /   767 cycles agree,   0 sites  (clock phase 1)
+q10   9 m=2 PUSH PSW ; CALL ; RETI         769 /   769 cycles agree,   0 sites  (clock phase 1)
+q10  10 m=2 MOV [HL+],A x3 ; MOV A,[HL]    765 /   765 cycles agree,   0 sites  (clock phase 0)
+q10  11 m=2 IRQ md=8                       462 /   462 cycles agree,   0 sites  (clock phase 1)
+q6b   0 IRAM NOP x1 ; MOV A,saddr x4       799 /   799 cycles agree,   0 sites  (clock phase 1)
+q6b   1 IRAM NOP x1 ; MOV saddr,A x4       799 /   799 cycles agree,   0 sites  (clock phase 0)
+q6b   2 IRAM NOP x0 ; MOV saddr,#byte x3   798 /   798 cycles agree,   0 sites  (clock phase 1)
+q6b   3 IRAM NOP x1 ; MOV saddr,#byte x3   801 /   801 cycles agree,   0 sites  (clock phase 0)
+q6b   4 IRAM NOP x2 ; MOV saddr,#byte x3   804 /   804 cycles agree,   0 sites  (clock phase 2)
+q6b   5 IRAM NOP x0 ; ADD saddr,#byte x3   801 /   801 cycles agree,   0 sites  (clock phase 2)
+q6b   6 IRAM NOP x1 ; ADD saddr,#byte x3   804 /   804 cycles agree,   0 sites  (clock phase 1)
+q6b   7 IRAM NOP x0 ; INC saddr x4         801 /   801 cycles agree,   0 sites  (clock phase 1)
+q6b   8 IRAM NOP x1 ; INC saddr x4         803 /   803 cycles agree,   0 sites  (clock phase 0)
+q6b   9 IRAM NOP x0 ; MOVW AX,saddrp x4    797 /   797 cycles agree,   0 sites  (clock phase 0)
+q6b  10 IRAM NOP x1 ; MOVW AX,saddrp x4    799 /   799 cycles agree,   0 sites  (clock phase 2)
+q6b  11 IRAM NOP x0 ; SET1 saddr.0 x4      801 /   801 cycles agree,   0 sites  (clock phase 2)
+q6b  12 IRAM NOP x1 ; SET1 saddr.0 x4      803 /   803 cycles agree,   0 sites  (clock phase 0)
+q6b  13 IRAM NOP x0 ; XCH A,saddr x4       801 /   801 cycles agree,   0 sites  (clock phase 2)
+q6b  14 IRAM NOP x1 ; XCH A,saddr x4       803 /   803 cycles agree,   0 sites  (clock phase 2)
+q6b  15 IRAM NOP x1 ; MOV A,!addr16 x3     811 /   811 cycles agree,   0 sites  (clock phase 2)
+q6b  16 IRAM NOP x2 ; MOV A,!addr16 x3     814 /   814 cycles agree,   0 sites  (clock phase 1)
+q6b  17 IRAM NOP x3 ; MOV A,!addr16 x3     817 /   817 cycles agree,   0 sites  (clock phase 1)
+q6b  18 IRAM NOP x0 ; MOV !addr16,A x3     808 /   808 cycles agree,   0 sites  (clock phase 1)
+q6b  19 IRAM NOP x1 ; MOV !addr16,A x3     811 /   811 cycles agree,   0 sites  (clock phase 2)
+q6b  20 IRAM NOP x2 ; MOV !addr16,A x3     814 /   814 cycles agree,   0 sites  (clock phase 0)
+q6b  21 IRAM NOP x0 ; MOVW AX,#word x4     804 /   804 cycles agree,   0 sites  (clock phase 2)
+q6b  22 IRAM NOP x0 ; ADDW AX,#word x4     804 /   804 cycles agree,   0 sites  (clock phase 2)
+q6b  23 IRAM NOP x1 ; ADDW AX,#word x4     807 /   807 cycles agree,   0 sites  (clock phase 0)
+q6b  24 IRAM NOP x2 ; ADDW AX,#word x4     810 /   810 cycles agree,   0 sites  (clock phase 2)
+q6b  25 IRAM NOP x1 ; SEL RB7 x4           795 /   795 cycles agree,   0 sites  (clock phase 0)
+q6b  26 IRAM NOP x0 ; MOV A,[HL] x5        791 /   791 cycles agree,   0 sites  (clock phase 2)
+q6b  27 IRAM NOP x1 ; MOV A,[HL] x5        795 /   795 cycles agree,   0 sites  (clock phase 2)
+q6b  28 IRAM NOP x0 ; MOV [HL],A x5        791 /   791 cycles agree,   0 sites  (clock phase 0)
+q6b  29 IRAM NOP x1 ; MOV [HL],A x5        795 /   795 cycles agree,   0 sites  (clock phase 0)
+q6b  30 IRAM NOP x0 ; MOV A,[HL+1] x3      801 /   801 cycles agree,   0 sites  (clock phase 2)
+q6b  31 IRAM NOP x1 ; MOV A,[HL+1] x3      804 /   804 cycles agree,   0 sites  (clock phase 0)
+q6b  32 IRAM NOP x2 ; MOV A,[HL+1] x3      806 /   807 cycles agree,   1 sites  (clock phase 0)
+         448  MOV R2,#10H               ; MOVBK [DE+],[HL+]          write data chip 448W:01=AC emulator 448W:01=FF
+q6b  33 IRAM NOP x0 ; MOV A,P0 x4          796 /   797 cycles agree,   1 sites  (clock phase 2)
+         383  MOV R2,#10H               ; MOVBK [DE+],[HL+]          write data chip 383W:01=38 emulator 383W:01=28
+q6b  34 IRAM NOP x1 ; MOV A,P0 x4          798 /   799 cycles agree,   1 sites  (clock phase 2)
+         394  MOV R2,#10H               ; MOVBK [DE+],[HL+]          write data chip 394W:01=38 emulator 394W:01=28
+q6b  35 IRAM NOP x0 ; SET1 CY ; BC $+2 x4 (taken)   801 /   801 cycles agree,   0 sites  (clock phase 1)
+q6b  36 IRAM NOP x0 ; SET1 CY ; BNC $+2 x4 (not taken)   795 /   795 cycles agree,   0 sites  (clock phase 0)
+q6b  37 IRAM NOP x0 ; BR !addr16 x3        802 /   802 cycles agree,   0 sites  (clock phase 2)
+q6b  38 IRAM NOP x0 ; CALLF !08EBH x3      805 /   805 cycles agree,   0 sites  (clock phase 0)
+q6b  39 IRAM NOP x1 ; SET1 CY ; BC $+2 x4 (taken)   803 /   803 cycles agree,   0 sites  (clock phase 2)
+q6b  40 IRAM NOP x1 ; SET1 CY ; BNC $+2 x4 (not taken)   799 /   799 cycles agree,   0 sites  (clock phase 0)
+q6b  41 IRAM NOP x1 ; BR !addr16 x3        805 /   805 cycles agree,   0 sites  (clock phase 2)
+q6b  42 IRAM NOP x1 ; CALLF !08EBH x3      809 /   809 cycles agree,   0 sites  (clock phase 1)
+q6b  43 IRAM CALL !FE10 x2 ; CALL !FE11    841 /   841 cycles agree,   0 sites  (clock phase 2)
+q6b  44 IRAM NOP ; CALL !FE10 x2 ; CALL !FE11   842 /   842 cycles agree,   0 sites  (clock phase 0)
+q6b  45 IRAM MOV A,#byte ; NOP ; MOVW AX,#word ; MOV A,saddr ; ADD A,#byte ; MULU ; NOP   809 /   809 cycles agree,   0 sites  (clock phase 0)
+q6c   0 IRAM NOP x0 ; MOV A,[DE+] (16 00) x4   800 /   800 cycles agree,   0 sites  (clock phase 2)
+q6c   1 IRAM NOP x1 ; MOV A,[DE+] (16 00) x4   802 /   802 cycles agree,   0 sites  (clock phase 2)
+q6c   2 IRAM NOP x0 ; ADD A,[DE+] (16 08) x4   800 /   800 cycles agree,   0 sites  (clock phase 0)
+q6c   3 IRAM NOP x1 ; ADD A,[DE+] (16 08) x4   802 /   802 cycles agree,   0 sites  (clock phase 1)
+q6c   4 IRAM NOP x0 ; MOV A,[HL+word] (0A 30) x3   811 /   811 cycles agree,   0 sites  (clock phase 0)
+q6c   5 IRAM NOP x1 ; MOV A,[HL+word] (0A 30) x3   814 /   814 cycles agree,   0 sites  (clock phase 2)
+q6c   6 IRAM NOP x2 ; MOV A,[HL+word] (0A 30) x3   817 /   817 cycles agree,   0 sites  (clock phase 0)
+q6c   7 IRAM NOP x3 ; MOV A,[HL+word] (0A 30) x3   820 /   820 cycles agree,   0 sites  (clock phase 1)
+q6c   8 IRAM NOP x0 ; MOV [HL+word],A (0A B0) x3   811 /   811 cycles agree,   0 sites  (clock phase 2)
+q6c   9 IRAM NOP x1 ; MOV [HL+word],A (0A B0) x3   814 /   814 cycles agree,   0 sites  (clock phase 0)
+q6c  10 IRAM NOP x0 ; MOV [HL+1],A (06 B0) x3   801 /   801 cycles agree,   0 sites  (clock phase 2)
+q6c  11 IRAM NOP x1 ; MOV [HL+1],A (06 B0) x3   804 /   804 cycles agree,   0 sites  (clock phase 2)
+q6c  12 IRAM NOP x2 ; MOV [HL+1],A (06 B0) x3   807 /   807 cycles agree,   0 sites  (clock phase 1)
+q6c  13 IRAM NOP x0 ; MOV X,A (24 08?) register,register x4   793 /   793 cycles agree,   0 sites  (clock phase 0)
+q6c  14 IRAM NOP x1 ; MOV X,A (24 08?) register,register x4   795 /   795 cycles agree,   0 sites  (clock phase 1)
+q6c  15 IRAM NOP x0 ; ADD A,X (88 10) register,register x4   793 /   793 cycles agree,   0 sites  (clock phase 1)
+q6c  16 IRAM NOP x1 ; ADD A,X (88 10) register,register x4   795 /   795 cycles agree,   0 sites  (clock phase 2)
+q6c  17 IRAM NOP x0 ; ADD A,saddr (98 40) x4   797 /   797 cycles agree,   0 sites  (clock phase 0)
+q6c  18 IRAM NOP x1 ; ADD A,saddr (98 40) x4   799 /   799 cycles agree,   0 sites  (clock phase 2)
+q6c  19 IRAM NOP x0 ; ADD saddr,saddr (78 41 40) x3   804 /   804 cycles agree,   0 sites  (clock phase 1)
+q6c  20 IRAM NOP x1 ; ADD saddr,saddr (78 41 40) x3   807 /   807 cycles agree,   0 sites  (clock phase 0)
+q6c  21 IRAM NOP x2 ; ADD saddr,saddr (78 41 40) x3   810 /   810 cycles agree,   0 sites  (clock phase 0)
+q6c  22 IRAM NOP x0 ; MOV saddr,saddr (38 41 40) x3   801 /   801 cycles agree,   0 sites  (clock phase 0)
+q6c  23 IRAM NOP x1 ; MOV saddr,saddr (38 41 40) x3   804 /   804 cycles agree,   0 sites  (clock phase 2)
+q6c  24 IRAM NOP x2 ; MOV saddr,saddr (38 41 40) x3   807 /   807 cycles agree,   0 sites  (clock phase 1)
+q6c  25 IRAM NOP x0 ; MOVW saddrp,#word (0C 40) x3   808 /   808 cycles agree,   0 sites  (clock phase 1)
+q6c  26 IRAM NOP x1 ; MOVW saddrp,#word (0C 40) x3   811 /   811 cycles agree,   0 sites  (clock phase 2)
+q6c  27 IRAM NOP x2 ; MOVW saddrp,#word (0C 40) x3   814 /   814 cycles agree,   0 sites  (clock phase 1)
+q6c  28 IRAM NOP x3 ; MOVW saddrp,#word (0C 40) x3   817 /   817 cycles agree,   0 sites  (clock phase 2)
+q6c  29 IRAM NOP x0 ; MOVW saddrp,AX (1A 40) x4   797 /   797 cycles agree,   0 sites  (clock phase 0)
+q6c  30 IRAM NOP x1 ; MOVW saddrp,AX (1A 40) x4   799 /   799 cycles agree,   0 sites  (clock phase 1)
+q6c  31 IRAM NOP x1 ; CMP A,#byte (AF) x4   795 /   795 cycles agree,   0 sites  (clock phase 1)
+q6c  32 IRAM NOP x0 ; MOV1 CY,saddr.0 (08 00 40) x3   798 /   798 cycles agree,   0 sites  (clock phase 0)
+q6c  33 IRAM NOP x1 ; MOV1 CY,saddr.0 (08 00 40) x3   802 /   802 cycles agree,   0 sites  (clock phase 0)
+q6c  34 IRAM NOP x2 ; MOV1 CY,saddr.0 (08 00 40) x3   804 /   804 cycles agree,   0 sites  (clock phase 1)
+q6c  35 IRAM NOP x0 ; CLR1 saddr.0 (A0 40) x4   801 /   801 cycles agree,   0 sites  (clock phase 0)
+q6c  36 IRAM NOP x1 ; CLR1 saddr.0 (A0 40) x4   803 /   803 cycles agree,   0 sites  (clock phase 0)
+q6c  37 IRAM NOP x0 ; XOR A,PSWL via sfr (01 9D FE) x3   797 /   798 cycles agree,   1 sites  (clock phase 1)
+         395  MOV R2,#10H               ; MOVBK [DE+],[HL+]          write data chip 395W:01=64 emulator 395W:01=49
+q6c  38 IRAM NOP x1 ; XOR A,PSWL via sfr (01 9D FE) x3   800 /   802 cycles agree,   2 sites  (clock phase 0)
+         321  BR !0C06BH                ; PUSH PSW                   write data chip 321W:2E=04 emulator 321W:2E=00
+         418  MOV R2,#10H               ; MOVBK [DE+],[HL+]          write data chip 418W:01=72 emulator 418W:01=73
+q6c  39 IRAM NOP x2 ; XOR A,PSWL via sfr (01 9D FE) x3   802 /   804 cycles agree,   2 sites  (clock phase 0)
+         335  BR !0C06BH                ; PUSH PSW                   write data chip 335W:2E=80 emulator 335W:2E=00
+         432  MOV R2,#10H               ; MOVBK [DE+],[HL+]          write data chip 432W:01=D0 emulator 432W:01=79
+q6c  40 IRAM NOP x0 ; SHR A,3 (30 xx) x4   793 /   793 cycles agree,   0 sites  (clock phase 1)
+q6c  41 IRAM NOP x1 ; SHR A,3 (30 xx) x4   795 /   795 cycles agree,   0 sites  (clock phase 0)
+q6c  42 IRAM NOP x0 ; SHR A,1 (30 xx) x4   793 /   793 cycles agree,   0 sites  (clock phase 2)
+q6c  43 IRAM NOP x1 ; SHR A,1 (30 xx) x4   795 /   795 cycles agree,   0 sites  (clock phase 0)
+q6c  44 IRAM NOP x0 ; INCW AX (44) x6      787 /   787 cycles agree,   0 sites  (clock phase 2)
+q6c  45 IRAM NOP x0 ; PUSH PSW ; POP PSW x3   799 /   799 cycles agree,   0 sites  (clock phase 1)
+q6c  46 IRAM NOP x1 ; PUSH PSW ; POP PSW x3   801 /   801 cycles agree,   0 sites  (clock phase 1)
+q6c  47 IRAM NOP x0 ; PUSH 81 ; POP 81 x2   809 /   809 cycles agree,   0 sites  (clock phase 0)
+q6c  48 IRAM NOP x1 ; PUSH 81 ; POP 81 x2   811 /   811 cycles agree,   0 sites  (clock phase 1)
+q6c  49 IRAM NOP x1 ; POP 01 ; PUSH 01 x2   803 /   803 cycles agree,   0 sites  (clock phase 2)
+q6c  50 IRAM NOP x0 ; BT saddr.0 taken x3   813 /   813 cycles agree,   0 sites  (clock phase 2)
+q6c  51 IRAM NOP x0 ; BT saddr.0 not taken x3   806 /   806 cycles agree,   0 sites  (clock phase 2)
+q6c  52 IRAM NOP x1 ; BT saddr.0 taken x3   816 /   816 cycles agree,   0 sites  (clock phase 2)
+q6c  53 IRAM NOP x1 ; BT saddr.0 not taken x3   809 /   809 cycles agree,   0 sites  (clock phase 2)
+q6c  54 IRAM NOP x2 ; BT saddr.0 taken x3   819 /   819 cycles agree,   0 sites  (clock phase 2)
+q6c  55 IRAM NOP x2 ; BT saddr.0 not taken x3   812 /   812 cycles agree,   0 sites  (clock phase 0)
+q6c  56 IRAM NOP x0 ; DBNZ C,$-0 loop of 3   789 /   789 cycles agree,   0 sites  (clock phase 0)
+q6c  57 IRAM NOP x0 ; MOVBK C=3            795 /   795 cycles agree,   0 sites  (clock phase 2)
+q6c  58 IRAM NOP x0 ; MOVM C=3             789 /   789 cycles agree,   0 sites  (clock phase 0)
+q6c  59 IRAM NOP x0 ; MOV A,!FE40 x3 (16-bit address into internal RAM)   808 /   808 cycles agree,   0 sites  (clock phase 2)
+q6c  60 IRAM NOP x0 ; MOV A,[HL] x4, HL = FE40   788 /   788 cycles agree,   0 sites  (clock phase 1)
+q6c  61 IRAM NOP x0 ; MOV [HL],A x4, HL = FE40   788 /   788 cycles agree,   0 sites  (clock phase 2)
+q6c  62 IRAM NOP x0 ; PUSH PSW ; CALL !FE10 (RETI)   837 /   837 cycles agree,   0 sites  (clock phase 1)
+q6c  63 IRAM NOP x1 ; DBNZ C,$-0 loop of 3   793 /   793 cycles agree,   0 sites  (clock phase 0)
+q6c  64 IRAM NOP x1 ; MOVBK C=3            799 /   799 cycles agree,   0 sites  (clock phase 1)
+q6c  65 IRAM NOP x1 ; MOVM C=3             793 /   793 cycles agree,   0 sites  (clock phase 1)
+q6c  66 IRAM NOP x1 ; MOV A,!FE40 x3 (16-bit address into internal RAM)   811 /   811 cycles agree,   0 sites  (clock phase 1)
+q6c  67 IRAM NOP x1 ; MOV A,[HL] x4, HL = FE40   790 /   790 cycles agree,   0 sites  (clock phase 2)
+q6c  68 IRAM NOP x1 ; MOV [HL],A x4, HL = FE40   790 /   790 cycles agree,   0 sites  (clock phase 0)
+q6c  69 IRAM NOP x1 ; PUSH PSW ; CALL !FE10 (RETI)   838 /   838 cycles agree,   0 sites  (clock phase 2)
+q6c  70 IRAM IRQ md=5 NOP                  549 /   549 cycles agree,   0 sites  (clock phase 5)
+q6c  71 IRAM IRQ md=5 ADD A,#              549 /   549 cycles agree,   0 sites  (clock phase 3)
+q6c  72 IRAM IRQ md=5 MULU                 508 /   508 cycles agree,   0 sites  (clock phase 3)
+q6c  73 IRAM IRQ md=8 NOP                  551 /   551 cycles agree,   0 sites  (clock phase 1)
+q6c  74 IRAM IRQ md=8 ADD A,#              550 /   550 cycles agree,   0 sites  (clock phase 2)
+q6c  75 IRAM IRQ md=8 MULU                 510 /   510 cycles agree,   0 sites  (clock phase 4)
+q6c  76 IRAM MS md=5 NOP                   546 /   928 cycles agree,   1 sites  (clock phase 5)
+         618  CALL !0FE00H              ; NOP                        alignment lost: chip 621I:40 624W:08=07 633I:00 636I:01 646I:02 649I:03 | emulator 618I:00 621I:01 631I:02 634I:03 648I:40 651W:08=07
+q6c  77 IRAM MS md=5 ADD A,#               546 /   927 cycles agree,   1 sites  (clock phase 5)
+         618  CALL !0FE00H              ; ADD A,#11H                 alignment lost: chip 621I:40 624W:08=07 633I:00 636I:01 643I:02 646I:03 | emulator 618I:00 621I:01 628I:02 631I:03 638I:04 641I:05
+q6c  78 IRAM MS md=8 NOP                   552 /   928 cycles agree,   3 sites  (clock phase 2)
+         621  CALL !0FE00H              ; NOP                        chip 624I:40 627W:08=07 | emulator -
+         667  NOP                       ; NOP                        spacing chip 7 emulator 17 before 672I:40
+         670  NOP                       ; NOP                        alignment lost: chip 675W:09=07 690I:06 693I:07 703I:08 706I:09 719I:40 | emulator 670W:08=07 679I:06 682I:07 692I:08 695I:09 705I:0A
+q6c  79 IRAM MS md=8 ADD A,#               909 /   928 cycles agree,   6 sites  (clock phase 5)
+         618  CALL !0FE00H              ; ADD A,#11H                 chip 621I:40 624W:08=07 | emulator -
+         664  ADD A,#11H                ; ADD A,#11H                 spacing chip 7 emulator 13 before 673I:40
+         667  ADD A,#11H                ; ADD A,#11H                 chip 676W:09=07 | emulator 667W:08=07
+         706  ADD A,#11H                ; ADD A,#11H                 chip 721I:40 724W:0A=07 733I:0E 736I:0F 743I:10 746I:11 | emulator 706I:0E 709I:0F 716I:10 719I:11 729I:40 732W:09=07
+         823  ADD A,#11H                ; ADD A,#11H                 chip - | emulator 823I:40 826W:0B=07
+        2666  MOV R2,#04H               ; MOVBK [DE+],[HL+]          spacing chip 5 emulator 4 before 2660F:A2=0D
+q13b   0 MS sw request pr=0 NOP             834 /   834 cycles agree,   0 sites  (clock phase 3)
+q13b   1 MS sw request pr=0 MULU, NOP       836 /   836 cycles agree,   0 sites  (clock phase 1)
+q13b   2 MS sw request pr=0 ADD A,#         834 /   834 cycles agree,   0 sites  (clock phase 1)
+q13b   3 MS sw request pr=1 NOP             834 /   834 cycles agree,   0 sites  (clock phase 3)
+q13b   4 MS sw request pr=1 MULU, NOP       836 /   836 cycles agree,   0 sites  (clock phase 5)
+q13b   5 MS sw request pr=1 ADD A,#         834 /   834 cycles agree,   0 sites  (clock phase 3)
+q13b   6 MS sw request pr=2 NOP             834 /   834 cycles agree,   0 sites  (clock phase 1)
+q13b   7 MS sw request pr=2 MULU, NOP       836 /   836 cycles agree,   0 sites  (clock phase 5)
+q13b   8 MS sw request pr=2 ADD A,#         834 /   834 cycles agree,   0 sites  (clock phase 1)
+q13b   9 MS sw request pr=3 NOP             834 /   834 cycles agree,   0 sites  (clock phase 5)
+q13b  10 MS sw request pr=3 MULU, NOP       836 /   836 cycles agree,   0 sites  (clock phase 4)
+q13b  11 MS sw request pr=3 ADD A,#         834 /   834 cycles agree,   0 sites  (clock phase 4)
+q13b  12 MS sw request pr=5 NOP             834 /   834 cycles agree,   0 sites  (clock phase 3)
+q13b  13 MS sw request pr=5 MULU, NOP       836 /   836 cycles agree,   0 sites  (clock phase 5)
+q13b  14 MS sw request pr=5 ADD A,#         834 /   834 cycles agree,   0 sites  (clock phase 2)
+q13b  15 MS sw request pr=7 NOP             834 /   834 cycles agree,   0 sites  (clock phase 0)
+q13b  16 MS sw request pr=7 MULU, NOP       836 /   836 cycles agree,   0 sites  (clock phase 5)
+q13b  17 MS sw request pr=7 ADD A,#         834 /   834 cycles agree,   0 sites  (clock phase 5)
+q13b  18 MS sw request pr=0 MULU            814 /   814 cycles agree,   0 sites  (clock phase 2)
+q13b  19 MS SET1 TMIC0.7 pr=0 NOP           839 /   839 cycles agree,   0 sites  (clock phase 5)
+q13b  20 MS sw request pr=3 MULU            814 /   814 cycles agree,   0 sites  (clock phase 4)
+q13b  21 MS SET1 TMIC0.7 pr=3 NOP           839 /   839 cycles agree,   0 sites  (clock phase 4)
+q13b  22 MS sw request pr=7 MULU            814 /   814 cycles agree,   0 sites  (clock phase 4)
+q13b  23 MS SET1 TMIC0.7 pr=7 NOP           839 /   839 cycles agree,   0 sites  (clock phase 5)
+q13b  24 MS TM0 md=5 pr=0 NOP               467 /   849 cycles agree,   2 sites  (clock phase 0)
+         103  NOP                       ; NOP                        spacing chip 5 emulator 4 before 104F:47=00
+         108  NOP                       ; NOP                        alignment lost: chip 108I:40 111W:08=07 120F:48=00 124F:49=00 128F:4A=00 132F:4B=00 | emulator 108F:48=00 112I:40 115W:08=07 124F:49=00 128F:4A=00 132F:4B=00
+q13b  25 MS TM0 md=8 pr=0 NOP               832 /   847 cycles agree,   6 sites  (clock phase 1)
+         135  NOP                       ; NOP                        spacing chip 5 emulator 4 before 136F:4F=00
+         140  NOP                       ; NOP                        chip 140I:40 143W:08=07 152F:50=00 | emulator 140F:50=00 144I:40 147W:08=07
+         177  NOP                       ; NOP                        spacing chip 4 emulator 5 before 176F:56=00
+         181  NOP                       ; NOP                        chip 180F:57=00 184F:58=00 189F:59=00 193I:40 196W:09=07 | emulator 181I:40 184W:09=07 193F:57=00 197F:58=00 201F:59=00
+         234  NOP                       ; NOP                        spacing chip 4 emulator 5 before 233F:61=00
+         238  NOP                       ; NOP                        chip 237F:62=00 242F:63=2B 246I:40 249W:0A=07 | emulator 238I:40 241W:0A=07 250F:62=00 254F:63=2B
+q13b  26 MS TM0 md=5 pr=3 NOP               475 /   850 cycles agree,   1 sites  (clock phase 4)
+         143  NOP                       ; NOP                        alignment lost: chip 140F:4D=00 144F:4E=00 148F:4F=00 152F:50=00 157F:51=00 161I:40 | emulator 143I:40 146W:09=07 155F:4D=00 159F:4E=00 163F:4F=00 167F:50=00
+q13b  27 MS TM0 md=8 pr=3 NOP               847 /   847 cycles agree,   0 sites  (clock phase 4)
+q13b  28 MS TM0 md=5 pr=5 NOP               845 /   850 cycles agree,   5 sites  (clock phase 4)
+         144  NOP                       ; NOP                        spacing chip 5 emulator 4 before 145F:4E=00
+         151  NOP                       ; NOP                        spacing chip 4 emulator 7 before 149I:40
+         175  NOP                       ; NOP                        spacing chip 5 emulator 4 before 174F:52=00
+         182  NOP                       ; NOP                        spacing chip 4 emulator 7 before 178I:40
+         329  MOVW MD0,#0FFFFH          ; MOV TMC0,#80H              spacing chip 7 emulator 9 before 323F:6D=2B
+q13b  29 MS TM0 md=8 pr=5 NOP               847 /   847 cycles agree,   0 sites  (clock phase 2)
+q13b  30 IRQ sw request pr=0 NOP            446 /   446 cycles agree,   0 sites  (clock phase 4)
+q13b  31 IRQ sw request pr=0 MULU, NOP      451 /   451 cycles agree,   0 sites  (clock phase 3)
+q13b  32 IRQ sw request pr=7 NOP            450 /   450 cycles agree,   0 sites  (clock phase 0)
+q13b  33 IRQ sw request pr=7 MULU, NOP      451 /   451 cycles agree,   0 sites  (clock phase 1)
+q13b  34 IRQ TM0 md=8 pr=0 NOP              468 /   468 cycles agree,   0 sites  (clock phase 5)
+q13b  35 MS two sources CRIC00 pr=0, TMIC0 pr=7   853 /   857 cycles agree,   2 sites  (clock phase 4)
+          85  NOP                       ; NOP                        spacing chip 5 emulator 4 before 86F:4C=00
+          90  NOP                       ; NOP                        chip 90I:40 93W:08=07 102F:4D=00 | emulator 90F:4D=00 94I:40 97W:08=07
+q13b  36 MS two sources CRIC00 pr=7, TMIC0 pr=0   853 /   857 cycles agree,   2 sites  (clock phase 3)
+          85  NOP                       ; NOP                        spacing chip 5 emulator 4 before 86F:4C=00
+          90  NOP                       ; NOP                        chip 90I:40 93W:20=07 102F:4D=00 | emulator 90F:4D=00 94I:40 97W:20=07
+q13b  37 MS two sources CRIC00 pr=3, TMIC0 pr=3   857 /   857 cycles agree,   0 sites  (clock phase 0)
+q13b  38 MS two sources CRIC00 pr=5, TMIC0 pr=2   854 /   857 cycles agree,   3 sites  (clock phase 2)
+          89  NOP                       ; NOP                        spacing chip 5 emulator 4 before 90F:4C=00
+          96  NOP                       ; NOP                        spacing chip 4 emulator 7 before 94I:40
+         286  MOVW MD0,#0FFFFH          ; MOV TMC0,#80H              spacing chip 7 emulator 5 before 286F:76=2B
+q13b  39 MS md=4, stop after 6 NOPs         851 /   851 cycles agree,   0 sites  (clock phase 3)
+q13b  40 MS md=4, stop after 7 NOPs         852 /   852 cycles agree,   0 sites  (clock phase 0)
+q13b  41 MS md=4, stop after 8 NOPs         853 /   853 cycles agree,   0 sites  (clock phase 5)
+q13b  42 MS md=4, stop after 9 NOPs         854 /   854 cycles agree,   0 sites  (clock phase 5)
+q13b  43 MS md=4, stop after 10 NOPs        853 /   857 cycles agree,   2 sites  (clock phase 5)
+         137  NOP                       ; NOP                        spacing chip 5 emulator 4 before 138F:4B=00
+         142  NOP                       ; NOP                        chip 142I:40 145W:09=07 154F:4C=00 | emulator 142F:4C=00 146I:40 149W:09=07
+q13b  44 MS md=4, stop after 11 NOPs        858 /   858 cycles agree,   0 sites  (clock phase 2)
+q13b  45 MS md=4, stop after 12 NOPs        859 /   859 cycles agree,   0 sites  (clock phase 1)
+q13b  46 MS md=4, stop after 13 NOPs        860 /   860 cycles agree,   0 sites  (clock phase 3)
+q13b  47 MS md=4, stop after 14 NOPs        861 /   861 cycles agree,   0 sites  (clock phase 2)
+q13b  48 MS md=5, stop after 6 NOPs         847 /   851 cycles agree,   2 sites  (clock phase 1)
+         117  NOP                       ; NOP                        spacing chip 5 emulator 4 before 118F:49=00
+         122  NOP                       ; NOP                        chip 122I:40 125W:08=07 134F:4A=00 | emulator 122F:4A=00 126I:40 129W:08=07
+q13b  49 MS md=5, stop after 7 NOPs         852 /   852 cycles agree,   0 sites  (clock phase 0)
+q13b  50 MS md=5, stop after 8 NOPs         853 /   853 cycles agree,   0 sites  (clock phase 1)
+q13b  51 MS md=5, stop after 9 NOPs         854 /   854 cycles agree,   0 sites  (clock phase 4)
+q13b  52 MS md=5, stop after 10 NOPs        855 /   855 cycles agree,   0 sites  (clock phase 2)
+q13b  53 MS md=5, stop after 11 NOPs        856 /   856 cycles agree,   0 sites  (clock phase 3)
+q13b  54 MS md=5, stop after 12 NOPs        857 /   857 cycles agree,   0 sites  (clock phase 1)
+q13b  55 MS md=5, stop after 13 NOPs        858 /   858 cycles agree,   0 sites  (clock phase 2)
+q13b  56 MS md=5, stop after 14 NOPs        859 /   859 cycles agree,   0 sites  (clock phase 3)
+q13b  57 m=1 MS TM0 md=8 NOP                833 /   854 cycles agree,   8 sites  (clock phase 4)
+         147  NOP                       ; NOP                        spacing chip 6 emulator 5 before 148F:4D=00
+         153  NOP                       ; NOP                        chip 153I:40 156W:08=17 161F:4E=00 | emulator 153F:4E=00 158I:40 161W:08=17
+         220  NOP                       ; NOP                        spacing chip 10 emulator 5 before 220F:57=00
+         255  NOP                       ; NOP                        spacing chip 6 emulator 5 before 256F:5E=00
+         261  NOP                       ; NOP                        chip 261I:40 264W:0A=17 274F:5F=00 | emulator 261F:5F=00 266I:40 269W:0A=17
+         304  NOP                       ; NOP                        spacing chip 6 emulator 5 before 310F:66=2B
+         309  NOP                       ; MOV MM,#07H                chip 315I:40 318W:0B=17 328F:67=40 333F:68=07 338F:69=2B 344I:40 | emulator 309F:67=40 314F:68=07 319F:69=2B 325I:40 329F:6A=CE 333I:40
+         389  MOVW MD0,#0FFFFH          ; MOV TMC0,#80H              spacing chip 9 emulator 7 before 401F:73=2B
+q13b  58 m=2 MS TM0 md=8 NOP                840 /   854 cycles agree,   8 sites  (clock phase 4)
+         183  NOP                       ; NOP                        spacing chip 11 emulator 6 before 188F:4D=00
+         201  NOP                       ; NOP                        spacing chip 7 emulator 6 before 207F:50=00
+         208  NOP                       ; NOP                        chip 213I:40 216W:09=27 222F:51=00 | emulator 208F:51=00 214I:40 217W:09=27
+         259  NOP                       ; NOP                        spacing chip 7 emulator 6 before 265F:58=00
+         266  NOP                       ; NOP                        chip 271I:40 274W:0A=27 285F:59=00 | emulator 266F:59=00 272I:40 275W:0A=27
+         316  NOP                       ; NOP                        spacing chip 7 emulator 6 before 322F:5F=00
+         323  NOP                       ; NOP                        chip 328I:40 331W:0B=27 342F:60=00 | emulator 323F:60=00 329I:40 332W:0B=27
+         449  MOVW MD0,#0FFFFH          ; MOV TMC0,#80H              spacing chip 10 emulator 8 before 461F:73=2B
+q13c   0 MS pr=0, NOP x0, SHR A,1           814 /   817 cycles agree,   3 sites  (clock phase 4)
+          44  SHR R1,1                  ; NOP                        spacing chip 5 emulator 4 before 45F:38=00
+          51  SHR R1,1                  ; NOP                        spacing chip 4 emulator 7 before 49I:40
+         189  MOVW MD0,#0FFFFH          ; MOV TMC0,#80H              spacing chip 5 emulator 9 before 183F:55=2B
+q13c   1 MS pr=0, NOP x0, SHR A,2           816 /   816 cycles agree,   0 sites  (clock phase 5)
+q13c   2 MS pr=0, NOP x0, SHR A,3           816 /   816 cycles agree,   0 sites  (clock phase 2)
+q13c   3 MS pr=0, NOP x0, SHR A,4           816 /   816 cycles agree,   0 sites  (clock phase 3)
+q13c   4 MS pr=0, NOP x0, SHR A,5           816 /   816 cycles agree,   0 sites  (clock phase 4)
+q13c   5 MS pr=0, NOP x0, SHR A,6           816 /   816 cycles agree,   0 sites  (clock phase 1)
+q13c   6 MS pr=0, NOP x0, SHR A,7           816 /   816 cycles agree,   0 sites  (clock phase 0)
+q13c   7 MS pr=0, NOP x1, SHR A,1           817 /   817 cycles agree,   0 sites  (clock phase 2)
+q13c   8 MS pr=0, NOP x1, SHR A,2           817 /   817 cycles agree,   0 sites  (clock phase 5)
+q13c   9 MS pr=0, NOP x1, SHR A,3           817 /   817 cycles agree,   0 sites  (clock phase 5)
+q13c  10 MS pr=0, NOP x1, SHR A,4           817 /   817 cycles agree,   0 sites  (clock phase 1)
+q13c  11 MS pr=0, NOP x1, SHR A,5           817 /   817 cycles agree,   0 sites  (clock phase 1)
+q13c  12 MS pr=0, NOP x1, SHR A,6           817 /   817 cycles agree,   0 sites  (clock phase 2)
+q13c  13 MS pr=0, NOP x1, SHR A,7           817 /   817 cycles agree,   0 sites  (clock phase 2)
+q13c  14 MS pr=1, NOP x0, SHR A,1           814 /   817 cycles agree,   3 sites  (clock phase 0)
+          44  SHR R1,1                  ; NOP                        spacing chip 5 emulator 4 before 45F:38=00
+          51  SHR R1,1                  ; NOP                        spacing chip 4 emulator 7 before 49I:40
+         189  MOVW MD0,#0FFFFH          ; MOV TMC0,#80H              spacing chip 5 emulator 9 before 183F:55=2B
+q13c  15 MS pr=1, NOP x0, SHR A,2           816 /   816 cycles agree,   0 sites  (clock phase 5)
+q13c  16 MS pr=1, NOP x0, SHR A,3           816 /   816 cycles agree,   0 sites  (clock phase 5)
+q13c  17 MS pr=1, NOP x0, SHR A,4           816 /   816 cycles agree,   0 sites  (clock phase 4)
+q13c  18 MS pr=1, NOP x0, SHR A,5           816 /   816 cycles agree,   0 sites  (clock phase 0)
+q13c  19 MS pr=1, NOP x0, SHR A,6           816 /   816 cycles agree,   0 sites  (clock phase 5)
+q13c  20 MS pr=1, NOP x0, SHR A,7           816 /   816 cycles agree,   0 sites  (clock phase 3)
+q13c  21 MS pr=1, NOP x1, SHR A,1           817 /   817 cycles agree,   0 sites  (clock phase 2)
+q13c  22 MS pr=1, NOP x1, SHR A,2           817 /   817 cycles agree,   0 sites  (clock phase 1)
+q13c  23 MS pr=1, NOP x1, SHR A,3           817 /   817 cycles agree,   0 sites  (clock phase 1)
+q13c  24 MS pr=1, NOP x1, SHR A,4           817 /   817 cycles agree,   0 sites  (clock phase 3)
+q13c  25 MS pr=1, NOP x1, SHR A,5           817 /   817 cycles agree,   0 sites  (clock phase 1)
+q13c  26 MS pr=1, NOP x1, SHR A,6           817 /   817 cycles agree,   0 sites  (clock phase 4)
+q13c  27 MS pr=1, NOP x1, SHR A,7           817 /   817 cycles agree,   0 sites  (clock phase 0)
+q13c  28 MS pr=2, NOP x0, SHR A,1           814 /   817 cycles agree,   3 sites  (clock phase 5)
+          44  SHR R1,1                  ; NOP                        spacing chip 5 emulator 4 before 45F:38=00
+          51  SHR R1,1                  ; NOP                        spacing chip 4 emulator 7 before 49I:40
+         189  MOVW MD0,#0FFFFH          ; MOV TMC0,#80H              spacing chip 5 emulator 9 before 183F:55=2B
+q13c  29 MS pr=2, NOP x0, SHR A,2           816 /   816 cycles agree,   0 sites  (clock phase 0)
+q13c  30 MS pr=2, NOP x0, SHR A,3           816 /   816 cycles agree,   0 sites  (clock phase 1)
+q13c  31 MS pr=2, NOP x0, SHR A,4           816 /   816 cycles agree,   0 sites  (clock phase 0)
+q13c  32 MS pr=2, NOP x0, SHR A,5           816 /   816 cycles agree,   0 sites  (clock phase 3)
+q13c  33 MS pr=2, NOP x0, SHR A,6           816 /   816 cycles agree,   0 sites  (clock phase 1)
+q13c  34 MS pr=2, NOP x0, SHR A,7           816 /   816 cycles agree,   0 sites  (clock phase 1)
+q13c  35 MS pr=2, NOP x1, SHR A,1           814 /   817 cycles agree,   3 sites  (clock phase 1)
+          48  SHR R1,1                  ; NOP                        spacing chip 5 emulator 4 before 49F:39=00
+          55  SHR R1,1                  ; NOP                        spacing chip 4 emulator 7 before 53I:40
+         189  MOVW MD0,#0FFFFH          ; MOV TMC0,#80H              spacing chip 7 emulator 5 before 189F:56=2B
+q13c  36 MS pr=2, NOP x1, SHR A,2           817 /   817 cycles agree,   0 sites  (clock phase 3)
+q13c  37 MS pr=2, NOP x1, SHR A,3           817 /   817 cycles agree,   0 sites  (clock phase 0)
+q13c  38 MS pr=2, NOP x1, SHR A,4           817 /   817 cycles agree,   0 sites  (clock phase 2)
+q13c  39 MS pr=2, NOP x1, SHR A,5           817 /   817 cycles agree,   0 sites  (clock phase 3)
+q13c  40 MS pr=2, NOP x1, SHR A,6           817 /   817 cycles agree,   0 sites  (clock phase 3)
+q13c  41 MS pr=2, NOP x1, SHR A,7           817 /   817 cycles agree,   0 sites  (clock phase 2)
+q13c  42 MS pr=3, NOP x0, SHR A,1           814 /   817 cycles agree,   3 sites  (clock phase 2)
+          44  SHR R1,1                  ; NOP                        spacing chip 5 emulator 4 before 45F:38=00
+          51  SHR R1,1                  ; NOP                        spacing chip 4 emulator 7 before 49I:40
+         189  MOVW MD0,#0FFFFH          ; MOV TMC0,#80H              spacing chip 5 emulator 9 before 183F:55=2B
+q13c  43 MS pr=3, NOP x0, SHR A,2           816 /   816 cycles agree,   0 sites  (clock phase 4)
+q13c  44 MS pr=3, NOP x0, SHR A,3           816 /   816 cycles agree,   0 sites  (clock phase 4)
+q13c  45 MS pr=3, NOP x0, SHR A,4           816 /   816 cycles agree,   0 sites  (clock phase 3)
+q13c  46 MS pr=3, NOP x0, SHR A,5           816 /   816 cycles agree,   0 sites  (clock phase 0)
+q13c  47 MS pr=3, NOP x0, SHR A,6           816 /   816 cycles agree,   0 sites  (clock phase 1)
+q13c  48 MS pr=3, NOP x0, SHR A,7           816 /   816 cycles agree,   0 sites  (clock phase 3)
+q13c  49 MS pr=3, NOP x1, SHR A,1           814 /   817 cycles agree,   3 sites  (clock phase 0)
+          48  SHR R1,1                  ; NOP                        spacing chip 5 emulator 4 before 49F:39=00
+          55  SHR R1,1                  ; NOP                        spacing chip 4 emulator 7 before 53I:40
+         189  MOVW MD0,#0FFFFH          ; MOV TMC0,#80H              spacing chip 7 emulator 5 before 189F:56=2B
+q13c  50 MS pr=3, NOP x1, SHR A,2           817 /   817 cycles agree,   0 sites  (clock phase 0)
+q13c  51 MS pr=3, NOP x1, SHR A,3           817 /   817 cycles agree,   0 sites  (clock phase 5)
+q13c  52 MS pr=3, NOP x1, SHR A,4           817 /   817 cycles agree,   0 sites  (clock phase 4)
+q13c  53 MS pr=3, NOP x1, SHR A,5           817 /   817 cycles agree,   0 sites  (clock phase 3)
+q13c  54 MS pr=3, NOP x1, SHR A,6           817 /   817 cycles agree,   0 sites  (clock phase 0)
+q13c  55 MS pr=3, NOP x1, SHR A,7           817 /   817 cycles agree,   0 sites  (clock phase 1)
+q13c  56 MS pr=4, NOP x0, SHR A,1           814 /   817 cycles agree,   3 sites  (clock phase 5)
+          44  SHR R1,1                  ; NOP                        spacing chip 5 emulator 4 before 45F:38=00
+          51  SHR R1,1                  ; NOP                        spacing chip 4 emulator 7 before 49I:40
+         189  MOVW MD0,#0FFFFH          ; MOV TMC0,#80H              spacing chip 5 emulator 9 before 183F:55=2B
+q13c  57 MS pr=4, NOP x0, SHR A,2           816 /   816 cycles agree,   0 sites  (clock phase 0)
+q13c  58 MS pr=4, NOP x0, SHR A,3           816 /   816 cycles agree,   0 sites  (clock phase 5)
+q13c  59 MS pr=4, NOP x0, SHR A,4           816 /   816 cycles agree,   0 sites  (clock phase 3)
+q13c  60 MS pr=4, NOP x0, SHR A,5           816 /   816 cycles agree,   0 sites  (clock phase 2)
+q13c  61 MS pr=4, NOP x0, SHR A,6           816 /   816 cycles agree,   0 sites  (clock phase 5)
+q13c  62 MS pr=4, NOP x0, SHR A,7           816 /   816 cycles agree,   0 sites  (clock phase 1)
+q13c  63 MS pr=4, NOP x1, SHR A,1           814 /   817 cycles agree,   3 sites  (clock phase 1)
+          48  SHR R1,1                  ; NOP                        spacing chip 5 emulator 4 before 49F:39=00
+          55  SHR R1,1                  ; NOP                        spacing chip 4 emulator 7 before 53I:40
+         189  MOVW MD0,#0FFFFH          ; MOV TMC0,#80H              spacing chip 7 emulator 5 before 189F:56=2B
+q13c  64 MS pr=4, NOP x1, SHR A,2           817 /   817 cycles agree,   0 sites  (clock phase 3)
+q13c  65 MS pr=4, NOP x1, SHR A,3           817 /   817 cycles agree,   0 sites  (clock phase 1)
+q13c  66 MS pr=4, NOP x1, SHR A,4           817 /   817 cycles agree,   0 sites  (clock phase 2)
+q13c  67 MS pr=4, NOP x1, SHR A,5           817 /   817 cycles agree,   0 sites  (clock phase 5)
+q13c  68 MS pr=4, NOP x1, SHR A,6           817 /   817 cycles agree,   0 sites  (clock phase 5)
+q13c  69 MS pr=4, NOP x1, SHR A,7           817 /   817 cycles agree,   0 sites  (clock phase 3)
+q13c  70 MS pr=5, NOP x0, SHR A,1           816 /   816 cycles agree,   0 sites  (clock phase 3)
+q13c  71 MS pr=5, NOP x0, SHR A,2           816 /   816 cycles agree,   0 sites  (clock phase 0)
+q13c  72 MS pr=5, NOP x0, SHR A,3           816 /   816 cycles agree,   0 sites  (clock phase 3)
+q13c  73 MS pr=5, NOP x0, SHR A,4           816 /   816 cycles agree,   0 sites  (clock phase 0)
+q13c  74 MS pr=5, NOP x0, SHR A,5           816 /   816 cycles agree,   0 sites  (clock phase 0)
+q13c  75 MS pr=5, NOP x0, SHR A,6           816 /   816 cycles agree,   0 sites  (clock phase 4)
+q13c  76 MS pr=5, NOP x0, SHR A,7           816 /   816 cycles agree,   0 sites  (clock phase 4)
+q13c  77 MS pr=5, NOP x1, SHR A,1           814 /   817 cycles agree,   3 sites  (clock phase 0)
+          48  SHR R1,1                  ; NOP                        spacing chip 5 emulator 4 before 49F:39=00
+          55  SHR R1,1                  ; NOP                        spacing chip 4 emulator 7 before 53I:40
+         189  MOVW MD0,#0FFFFH          ; MOV TMC0,#80H              spacing chip 7 emulator 5 before 189F:56=2B
+q13c  78 MS pr=5, NOP x1, SHR A,2           817 /   817 cycles agree,   0 sites  (clock phase 1)
+q13c  79 MS pr=5, NOP x1, SHR A,3           817 /   817 cycles agree,   0 sites  (clock phase 5)
+q13c  80 MS pr=5, NOP x1, SHR A,4           817 /   817 cycles agree,   0 sites  (clock phase 5)
+q13c  81 MS pr=5, NOP x1, SHR A,5           817 /   817 cycles agree,   0 sites  (clock phase 1)
+q13c  82 MS pr=5, NOP x1, SHR A,6           817 /   817 cycles agree,   0 sites  (clock phase 3)
+q13c  83 MS pr=5, NOP x1, SHR A,7           817 /   817 cycles agree,   0 sites  (clock phase 2)
+q13c  84 MS pr=6, NOP x0, SHR A,1           816 /   816 cycles agree,   0 sites  (clock phase 0)
+q13c  85 MS pr=6, NOP x0, SHR A,2           816 /   816 cycles agree,   0 sites  (clock phase 2)
+q13c  86 MS pr=6, NOP x0, SHR A,3           816 /   816 cycles agree,   0 sites  (clock phase 0)
+q13c  87 MS pr=6, NOP x0, SHR A,4           816 /   816 cycles agree,   0 sites  (clock phase 1)
+q13c  88 MS pr=6, NOP x0, SHR A,5           816 /   816 cycles agree,   0 sites  (clock phase 1)
+q13c  89 MS pr=6, NOP x0, SHR A,6           816 /   816 cycles agree,   0 sites  (clock phase 3)
+q13c  90 MS pr=6, NOP x0, SHR A,7           816 /   816 cycles agree,   0 sites  (clock phase 5)
+q13c  91 MS pr=6, NOP x1, SHR A,1           814 /   817 cycles agree,   3 sites  (clock phase 2)
+          48  SHR R1,1                  ; NOP                        spacing chip 5 emulator 4 before 49F:39=00
+          55  SHR R1,1                  ; NOP                        spacing chip 4 emulator 7 before 53I:40
+         189  MOVW MD0,#0FFFFH          ; MOV TMC0,#80H              spacing chip 7 emulator 5 before 189F:56=2B
+q13c  92 MS pr=6, NOP x1, SHR A,2           817 /   817 cycles agree,   0 sites  (clock phase 1)
+q13c  93 MS pr=6, NOP x1, SHR A,3           817 /   817 cycles agree,   0 sites  (clock phase 3)
+q13c  94 MS pr=6, NOP x1, SHR A,4           817 /   817 cycles agree,   0 sites  (clock phase 1)
+q13c  95 MS pr=6, NOP x1, SHR A,5           817 /   817 cycles agree,   0 sites  (clock phase 1)
+q13c  96 MS pr=6, NOP x1, SHR A,6           817 /   817 cycles agree,   0 sites  (clock phase 1)
+q13c  97 MS pr=6, NOP x1, SHR A,7           817 /   817 cycles agree,   0 sites  (clock phase 1)
+q13c  98 MS pr=7, NOP x0, SHR A,1           816 /   816 cycles agree,   0 sites  (clock phase 5)
+q13c  99 MS pr=7, NOP x0, SHR A,2           816 /   816 cycles agree,   0 sites  (clock phase 3)
+q13c 100 MS pr=7, NOP x0, SHR A,3           816 /   816 cycles agree,   0 sites  (clock phase 5)
+q13c 101 MS pr=7, NOP x0, SHR A,4           816 /   816 cycles agree,   0 sites  (clock phase 3)
+q13c 102 MS pr=7, NOP x0, SHR A,5           816 /   816 cycles agree,   0 sites  (clock phase 1)
+q13c 103 MS pr=7, NOP x0, SHR A,6           816 /   816 cycles agree,   0 sites  (clock phase 4)
+q13c 104 MS pr=7, NOP x0, SHR A,7           816 /   816 cycles agree,   0 sites  (clock phase 0)
+q13c 105 MS pr=7, NOP x1, SHR A,1           817 /   817 cycles agree,   0 sites  (clock phase 4)
+q13c 106 MS pr=7, NOP x1, SHR A,2           817 /   817 cycles agree,   0 sites  (clock phase 4)
+q13c 107 MS pr=7, NOP x1, SHR A,3           817 /   817 cycles agree,   0 sites  (clock phase 1)
+q13c 108 MS pr=7, NOP x1, SHR A,4           817 /   817 cycles agree,   0 sites  (clock phase 1)
+q13c 109 MS pr=7, NOP x1, SHR A,5           817 /   817 cycles agree,   0 sites  (clock phase 3)
+q13c 110 MS pr=7, NOP x1, SHR A,6           817 /   817 cycles agree,   0 sites  (clock phase 4)
+q13c 111 MS pr=7, NOP x1, SHR A,7           817 /   817 cycles agree,   0 sites  (clock phase 5)
+q16   0 m=0 XCHM C=3                       761 /   761 cycles agree,   0 sites  (clock phase 2)
+q16   1 m=0 XCHBK C=3                      770 /   770 cycles agree,   0 sites  (clock phase 0)
+q16   2 m=0 MOVBK C=3                      764 /   764 cycles agree,   0 sites  (clock phase 2)
+q16   3 m=0 MOVM C=3                       758 /   758 cycles agree,   0 sites  (clock phase 2)
+q16   4 m=0 MULU ; XCHM C=3                758 /   763 cycles agree,   3 sites  (clock phase 0)
+          46  MULU R0                   ; XCHM [DE+],A               chip 46F:28=00 50F:00=E5 54W:00=06 | emulator 46F:00=00 50W:00=06 54F:28=00
+          62  MULU R0                   ; XCHM [DE+],A               spacing chip 6 emulator 4 before 64F:01=E5
+        1849  MOV R2,#04H               ; MOVBK [DE+],[HL+]          spacing chip 3 emulator 5 before 1849F:A2=0D
+q16   5 m=1 XCHM C=3                       769 /   769 cycles agree,   0 sites  (clock phase 2)
+q16   6 m=1 XCHBK C=3                      778 /   778 cycles agree,   0 sites  (clock phase 0)
+q16   7 m=1 MOVBK C=3                      772 /   772 cycles agree,   0 sites  (clock phase 0)
+q16   8 m=1 MOVM C=3                       766 /   766 cycles agree,   0 sites  (clock phase 1)
+q16   9 m=1 MULU ; XCHM C=3                766 /   771 cycles agree,   3 sites  (clock phase 2)
+          65  MULU R0                   ; XCHM [DE+],A               chip 65F:2B=00 70F:00=00 75W:00=EC | emulator 65F:00=00 70W:00=EC 75F:2B=00
+          85  MULU R0                   ; XCHM [DE+],A               spacing chip 6 emulator 5 before 86F:01=00
+        1894  MOV R2,#04H               ; MOVBK [DE+],[HL+]          spacing chip 3 emulator 4 before 1894F:A2=0D
+q16  10 m=2 XCHM C=3                       769 /   769 cycles agree,   0 sites  (clock phase 2)
+q16  11 m=2 XCHBK C=3                      778 /   778 cycles agree,   0 sites  (clock phase 2)
+q16  12 m=2 MOVBK C=3                      772 /   772 cycles agree,   0 sites  (clock phase 1)
+q16  13 m=2 MOVM C=3                       766 /   766 cycles agree,   0 sites  (clock phase 1)
+q16  14 m=2 MULU ; XCHM C=3                771 /   771 cycles agree,   0 sites  (clock phase 0)
+q16  15 m=3 XCHM C=3                       769 /   769 cycles agree,   0 sites  (clock phase 0)
+q16  16 m=3 XCHBK C=3                      778 /   778 cycles agree,   0 sites  (clock phase 0)
+q16  17 m=3 MOVBK C=3                      772 /   772 cycles agree,   0 sites  (clock phase 1)
+q16  18 m=3 MOVM C=3                       766 /   766 cycles agree,   0 sites  (clock phase 2)
+q16  19 m=3 MULU ; XCHM C=3                771 /   771 cycles agree,   0 sites  (clock phase 0)
+q16  20 DI ; MOV RFM,#0 ; MOVW SP,#word    759 /   759 cycles agree,   0 sites  (clock phase 2)
+q16  21 NOP ; MOVW SP,#word                755 /   755 cycles agree,   0 sites  (clock phase 2)
+q16  22 DI ; MOVW SP,#word                 755 /   755 cycles agree,   0 sites  (clock phase 2)
+q16  23 DI x2 ; MOVW SP,#word              756 /   756 cycles agree,   0 sites  (clock phase 0)
+q16  24 MULU ; MOVW SP,#word               756 /   756 cycles agree,   0 sites  (clock phase 0)
+q16  25 MOV RFM,#0 ; MOVW SP,#word         758 /   758 cycles agree,   0 sites  (clock phase 2)
+q16  26 DI x3 ; MOVW SP,#word              757 /   757 cycles agree,   0 sites  (clock phase 0)
+q16  27 MULU ; MOVW MD0,#word              755 /   755 cycles agree,   0 sites  (clock phase 4)
+q16  28 MULU ; MOV !addr16,A               755 /   755 cycles agree,   0 sites  (clock phase 1)
+q16  29 MULU ; MOVW saddrp,#word           755 /   755 cycles agree,   0 sites  (clock phase 0)
+q16  30 DI x3 ; MOVW MD0,#word             756 /   756 cycles agree,   0 sites  (clock phase 2)
+q16  31 DI x3 ; MOV !addr16,A              756 /   756 cycles agree,   0 sites  (clock phase 0)
+q16  32 DI x3 ; MOVW saddrp,#word          756 /   756 cycles agree,   0 sites  (clock phase 1)
+q16  33 PUSH 01 ; POP 01 ; MOVW MD0,#word   761 /   761 cycles agree,   0 sites  (clock phase 0)
+q16  34 PUSH 01 ; POP 01 ; MOV !addr16,A   761 /   761 cycles agree,   0 sites  (clock phase 2)
+q16  35 PUSH 01 ; POP 01 ; MOVW saddrp,#word   761 /   761 cycles agree,   0 sites  (clock phase 0)
+713 / 784 traces agree in every cycle; 612213 / 615779 bus cycles agree
+disagreements by the emulator instructions running there (previous ; current):
+    80  MOV R2,#  ;  MOVBK [DE+],[HL+]                               e.g. s2 11 at 1159: write data chip 1159W:30=BA emulator 1159W:30=00
+    78  NOP  ;  NOP                                                  e.g. s5 0 at 269: spacing chip 4 emulator 5 before 268F:51=00
+    20  SHR R1,1  ;  NOP                                             e.g. q13c 0 at 44: spacing chip 5 emulator 4 before 45F:38=00
+    18  MOVW MD0,#  ;  MOV TMC0,#                                    e.g. s5 1 at 166: spacing chip 7 emulator 10 before 163F:3C=2B
+     8  ADD A,#  ;  ADD A,#                                          e.g. q13 34 at 183: spacing chip 5 emulator 4 before 184F:52=11
+     4  NOP  ;  BR n                                                 e.g. s4 13 at 258: chip 257F:4F=00 261F:50=00 | emulator -
+     4  MOVW RP0,RP2  ;  RET                                         e.g. q5 1 at 56: spacing chip 21 emulator 22 before 55F:2E=21
+     4  MULU R0  ;  XCHM [DE+],A                                     e.g. q16 4 at 46: chip 46F:28=00 50F:00=E5 54W:00=06 | emulator 46F:00=00 50W:00=06 54F:28=00
+     3  BR n  ;  PUSH PSW                                            e.g. s2 17 at 217: write data chip 217W:2E=01 emulator 217W:2E=05
+     3  BR n  ;  RETI                                                e.g. s4 13 at 334: chip 343F:4F=00 347F:50=00 351F:51=00 355F:52=00 359F:53=00 363F:54=00 | emulator 334F:4E=00 338F:4F=00
+     2  NOP  ;  MOV TMIC0,#                                          e.g. q13 31 at 234: spacing chip 5 emulator 4 before 235F:5E=CE
+     2  CALL n  ;  NOP                                               e.g. q6c 76 at 618: alignment lost: chip 621I:40 624W:08=07 633I:00 636I:01 646I:02 649I:03 | emulator 618I:00 621I:01 631I:02 634I:03 648I:40 651W:08=07
+     2  CALL n  ;  ADD A,#                                           e.g. q6c 77 at 618: alignment lost: chip 621I:40 624W:08=07 633I:00 636I:01 643I:02 646I:03 | emulator 618I:00 621I:01 628I:02 631I:03 638I:04 641I:05
+     1  NOP  ;  MOV MM,#                                             e.g. q13b 57 at 309: chip 315I:40 318W:0B=17 328F:67=40 333F:68=07 338F:69=2B 344I:40 | emulator 309F:67=40 314F:68=07 319F:69=2B 325I:40 329F:6A=CE 333I:40

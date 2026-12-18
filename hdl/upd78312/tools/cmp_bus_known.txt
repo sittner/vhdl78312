@@ -1,0 +1,69 @@
+# cmp_bus.py --expect: the traces known to differ from the chip (docs/checks.md, check-cycle-bus)
+# set test agreeing-cycles compared-cycles sites  ; the test
+s2 11 820 824 4  ; IRAM NOP x8
+s2 12 820 824 4  ; IRAM MOV A,X x8
+s2 13 844 848 4  ; IRAM ADD A,#11H x8
+s2 14 852 856 4  ; IRAM BR $ x8
+s2 15 867 871 4  ; IRAM MOVW AX,#1234H x8
+s2 17 795 797 2  ; XOR
+s4 13 514 866 6  ; TIMER IRQ TPF=1
+s5 0 478 916 2  ; MS 8-bit inc MM->D108
+s5 1 912 918 3  ; MS 16-bit inc MM->D108
+s5 2 904 916 5  ; MS 8-bit inc D108->CR01L
+s5 3 904 916 2  ; MS 8-bit inc MM->FE30
+camp 4 809 813 4  ; IRAM NOP x8
+camp 5 809 813 4  ; IRAM MOV A,X x8
+camp 6 833 837 4  ; IRAM ADD A,#11H x8
+camp 7 841 845 4  ; IRAM BR $ x8
+camp 8 857 860 3  ; IRAM MOVW AX,#1234H x8
+camp 9 771 775 4  ; CALL mask ROM RET
+q13 23 467 837 2  ; MS md=3 NOP
+q13 24 828 839 4  ; MS md=3 MULU, NOP
+q13 25 817 837 6  ; MS md=5 NOP
+q13 26 825 840 3  ; MS md=5 MULU, NOP
+q13 27 821 837 4  ; MS md=6 NOP
+q13 28 820 839 4  ; MS md=6 MULU, NOP
+q13 29 823 835 6  ; MS md=8 NOP
+q13 31 823 833 4  ; MS md=12 NOP
+q13 34 827 836 5  ; MS md=8 ADD A,#
+q9 0 778 779 1  ; TM0 /128, 0 NOPs
+q9 1 781 783 2  ; TM0 /128, 3 NOPs
+q9 2 784 785 1  ; TM0 /128, 6 NOPs
+q9 4 790 791 1  ; TM0 /128, 12 NOPs
+q9 10 808 809 1  ; TM0 /128, 30 NOPs
+q9 16 770 774 4  ; UDC1, 0 NOPs
+q9 17 771 775 4  ; UDC1, 1 NOPs
+q9 18 772 776 4  ; UDC1, 2 NOPs
+q9 19 773 777 4  ; UDC1, 3 NOPs
+q9 20 776 780 4  ; UDC1, 6 NOPs
+q6b 32 806 807 1  ; IRAM NOP x2 ; MOV A,[HL+1] x3
+q6c 37 797 798 1  ; IRAM NOP x0 ; XOR A,PSWL via sfr (01 9D FE) x3
+q6c 38 800 802 2  ; IRAM NOP x1 ; XOR A,PSWL via sfr (01 9D FE) x3
+q6c 39 802 804 2  ; IRAM NOP x2 ; XOR A,PSWL via sfr (01 9D FE) x3
+q6c 76 546 928 1  ; IRAM MS md=5 NOP
+q6c 77 546 927 1  ; IRAM MS md=5 ADD A,#
+q6c 78 552 928 3  ; IRAM MS md=8 NOP
+q6c 79 909 928 6  ; IRAM MS md=8 ADD A,#
+q13b 24 467 849 2  ; MS TM0 md=5 pr=0 NOP
+q13b 25 832 847 6  ; MS TM0 md=8 pr=0 NOP
+q13b 26 475 850 1  ; MS TM0 md=5 pr=3 NOP
+q13b 28 845 850 5  ; MS TM0 md=5 pr=5 NOP
+q13b 35 853 857 2  ; MS two sources CRIC00 pr=0, TMIC0 pr=7
+q13b 36 853 857 2  ; MS two sources CRIC00 pr=7, TMIC0 pr=0
+q13b 38 854 857 3  ; MS two sources CRIC00 pr=5, TMIC0 pr=2
+q13b 43 853 857 2  ; MS md=4, stop after 10 NOPs
+q13b 48 847 851 2  ; MS md=5, stop after 6 NOPs
+q13b 57 833 854 8  ; m=1 MS TM0 md=8 NOP
+q13b 58 840 854 8  ; m=2 MS TM0 md=8 NOP
+q13c 0 814 817 3  ; MS pr=0, NOP x0, SHR A,1
+q13c 14 814 817 3  ; MS pr=1, NOP x0, SHR A,1
+q13c 28 814 817 3  ; MS pr=2, NOP x0, SHR A,1
+q13c 35 814 817 3  ; MS pr=2, NOP x1, SHR A,1
+q13c 42 814 817 3  ; MS pr=3, NOP x0, SHR A,1
+q13c 49 814 817 3  ; MS pr=3, NOP x1, SHR A,1
+q13c 56 814 817 3  ; MS pr=4, NOP x0, SHR A,1
+q13c 63 814 817 3  ; MS pr=4, NOP x1, SHR A,1
+q13c 77 814 817 3  ; MS pr=5, NOP x1, SHR A,1
+q13c 91 814 817 3  ; MS pr=6, NOP x1, SHR A,1
+q16 4 758 763 3  ; m=0 MULU ; XCHM C=3
+q16 9 766 771 3  ; m=1 MULU ; XCHM C=3

@@ -1,0 +1,83 @@
+# Table 3-3 "Special Function Register (SFR) List", NEC uPD78312A User's Manual IEU-1265D,
+# printed 3-14 ... 3-19 = PDF pages 72 ... 77, read from the page images on 2026-11-28.
+# addr	symbol	access	word	reset	pdf	name
+FF00	P0	RW	-	undef	72	Port 0
+FF01	P1	RW	-	undef	72	Port 1
+FF02	P2	RW*	-	undef	72	Port 2 (bits 0-3 read only)
+FF03	P3	RW*	-	undef	72	Port 3 (bits 0-3 read only)
+FF04	P4	RW	-	undef	72	Port 4
+FF05	P5	RW	-	undef	72	Port 5
+FF08	CR00	RW	w	undef	72	Capture/compare register 00
+FF0A	CR01	RW	w	undef	72	Capture/compare register 01
+FF0C	CR10	RW	w	undef	72	Capture/compare register 10
+FF0E	CR11	RW	w	undef	72	Capture/compare register 11
+FF10	CPT0	RW?	w	undef	72	Capture register 0 (the scan has a new R/W cell from here: R or R/W)
+FF12	CPT1	RW?	w	undef	72	Capture register 1
+FF14	PWM0	RW	w	undef	72	PWM register 0
+FF16	PWM1	RW	w	undef	72	PWM register 1
+FF1C	UDC0	RW	w	undef	73	Presettable up/down count register 0
+FF1E	UDC1	RW	w	undef	73	Presettable up/down count register 1
+FF20	PM0	RW	-	FF	73	Port 0 mode register
+FF21	PM1	RW	-	FF	73	Port 1 mode register
+FF22	PM2	RW	-	FF	73	Port 2 mode register
+FF23	PM3	RW	-	FF	73	Port 3 mode register
+FF25	PM5	RW	-	FF	73	Port 5 mode register
+FF32	PMC2	RW	-	0F	73	Port 2 mode control register
+FF33	PMC3	RW	-	0F	73	Port 3 mode control register
+FF38	RTPC	RW	-	08	73	Real time output port control register
+FF3A	P0L	RW	-	undef	73	Port 0 buffer register (low 4 bits)
+FF3B	P0H	RW	-	undef	73	Port 0 buffer register (high 4 bits)
+FF40	MM	RW	-	30	73	Memory expansion mode register
+FF41	RFM	RW	-	10	73	Refresh mode register
+FF42	WDM	RW	-	00	73	Watchdog timer mode register
+FF44	STBC	RW	-	2x	73	Standby control register (bit 3 not affected by RESET: 20 or 28)
+FF46	TBM	RW	-	00	74	Time base mode register
+FF48	INTM	RW	-	00	74	External interrupt mode register
+FF4A	ISPR	R	-	00	74	In-service priority register
+FF4E	CCW	RW	-	00	74	CPU control word
+FF50	SCM	RW	-	00	74	Serial communication mode register
+FF52	SCC	RW	-	00	74	Serial communication control register
+FF53	BRG	RW	-	00	74	Baud rate generator
+FF56	RXB	R	-	undef	74	Serial communication receive buffer
+FF57	TXB	W	-	undef	74	Serial communication transmit buffer
+FF60	FRCC	RW	-	00	74	Free running counter control register
+FF64	CPTM	RW	-	00	74	Capture mode register
+FF66	PWMM	RW	-	00	74	PWM mode register
+FF68	ADM	RW	-	00	74	Analog-to-digital converter mode register
+FF6A	ADCR	R	-	undef	74	Analog-to-digital conversion result register
+FF70	CUIM	RW	-	00	74	Count unit input mode register
+FF72	UDCC0	RW	-	00	74	Up/down counter control register 0
+FF74	CRC	RW	-	00	74	Capture compare register control register
+FF7A	UDCC1	RW	-	00	74	Up/down counter control register 1
+FF80	TMC0	RW	-	00	75	Timer control register 0
+FF82	TMC1	RW	-	00	75	Timer control register 1
+FF88	TM0	RW	w	undef	75	Timer register 0
+FF8A	MD0	RW	w	undef	75	Modulo/timer register 0
+FF8C	TM1	RW	w	undef	75	Timer register 1
+FF8E	MD1	RW	w	undef	75	Modulo/timer register 1
+FFC0	CRIC00	RW	-	47	75	Count unit 0 interrupt request control register 0
+FFC1	CRMS00	RW	-	undef	75	Count unit 0 macro service control register 0
+FFC2	CRIC01	RW	-	47	75	Count unit 0 interrupt request control register 1
+FFC4	CRIC10	RW	-	47	75	Count unit 1 interrupt request control register 0
+FFC5	CRMS10	RW	-	undef	75	Count unit 1 macro service control register 0
+FFC6	CRIC11	RW	-	47	75	Count unit 1 interrupt request control register 1
+FFC8	EXIC0	RW	-	47	76	External interrupt pin interrupt request control register 0
+FFC9	EXMS0	RW	-	undef	76	External interrupt pin macro service control register 0
+FFCA	EXIC1	RW	-	47	76	External interrupt pin interrupt request control register 1
+FFCB	EXMS1	RW	-	undef	76	External interrupt pin macro service control register 1
+FFCC	EXIC2	RW	-	47	76	External interrupt pin interrupt request control register 2
+FFCD	EXMS2	RW	-	undef	76	External interrupt pin macro service control register 2
+FFCE	TMIC0	RW	-	47	76	Timer unit interrupt request control register 0
+FFCF	TMMS0	RW	-	undef	76	Timer unit macro service control register 0
+FFD0	TMIC1	RW	-	47	76	Timer unit interrupt request control register 1
+FFD1	TMMS1	RW	-	undef	76	Timer unit macro service control register 1
+FFD2	TMIC2	RW	-	47	76	Timer unit interrupt request control register 2
+FFD3	TMMS2	RW	-	undef	76	Timer unit macro service control register 2
+FFDA	SEIC	RW	-	47	76	Serial communication reception error interrupt request control register
+FFDC	SRIC	RW	-	47	76	Serial communication reception completion interrupt request control register
+FFDD	SRMS	RW	-	undef	77	Serial communication reception completion macro service control register
+FFDE	STIC	RW	-	47	77	Serial communication transmission completion interrupt request control register
+FFDF	STMS	RW	-	undef	77	Serial communication transmission completion macro service control register
+FFE0	ADIC	RW	-	47	77	Analog-to-digital converter interrupt request control register
+FFE1	ADMS	RW	-	undef	77	Analog-to-digital converter macro service control register
+FFE2	TBIC	RW	-	47	77	Time base counter interrupt request register

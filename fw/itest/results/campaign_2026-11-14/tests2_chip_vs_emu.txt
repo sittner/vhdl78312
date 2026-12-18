@@ -1,0 +1,2 @@
+test 44 01 9D FE  XOR: regs: eb48ddd88dbdd1cfec1b32f113001538 / eb35ddd88dbdd1cfec1b32f113001538
+3677 / 3678 tests agree

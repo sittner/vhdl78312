@@ -1,0 +1,35 @@
+# The split map of this repository: where every tracked path of it belongs (model/tools/splitmap.py,
+# make check-split-map). One rule per line: PATTERN SIDE REASON; a pattern starting with ! is an override.
+
+mk/cpu.mk                          cpu      the CPU repository's part of the Makefile
+LICENSE                            both     the GNU GPL version 3 text: the licence of our code
+LICENSES/{GPL-3.0-or-later,CC-BY-SA-4.0,BSD-3-Clause}.txt both     the licence texts by SPDX name
+REUSE.toml                         both     the licence listing of the files without a header
+asm/test78k3/                      cpu      the 78K/3 encoding tests of our ASL patches
+hdl/upd78312/                      cpu      the core, its peripherals, the Python machine, the tables, benches, gates
+docs/upd78312/{cpu,two-phase,ucode-rows,sfr-timing,rom-fetch,generic-audit,open-questions,marks,test-board}.md cpu      the CPU's documents
+docs/upd78312/check-lines.md       cpu      the check lines cpu.md's [C: ...] tags name
+docs/upd78312/timing_part{1,2}.csv cpu      the instruction timing table, the manual cited
+fw/itest/                          cpu      the instruction tests and the chip's results
+fw/periph/                         cpu      the peripheral test programs and the chip's results
+fw/remon/{README.md,remon.asm,remon.py,rstphase.asm,test_emu.py,monwatch.py} cpu      the monitor the chip was measured through
+fw/remon/prog/adconv.asm           cpu      the monitor's A/D test program
+fw/irom-test/                      cpu      the test ROM: an internal mask ROM image of our own (the vectors' hand-over to the external memory), loaded by every bench, gate and emulator run from reset
+model/emu/{cpu78k3.cpp,cpu78k3_cycle.cpp,cpu78k3.h,decode.cpp,decode.h,busq.h,extint.h,sertx.h,gen_sfr_names.py,gen_timing.py} cpu      the emulator's CPU
+model/tools/dasm78k3/              cpu      MAME's 78K/3 disassembler (five vendored files, upstream commit recorded) and our driver
+model/tools/{aslcheck,aslbin}.py   cpu      ASL's listing against MAME's disassembler
+model/tools/{cpubus,emuserial,adbench}.py cpu      the CPU's capture reader and serial / A/D tools
+model/tools/{benchhost,scope}.py   cpu      the bench host (BENCH_HOST, no default) and the scope's SCPI link: how the chip was measured
+model/tools/gpiopulse.c            cpu      the bench host's GPIO pulse program
+model/tools/extint/                cpu      the emulator CPU's external interrupt test
+model/tools/sertx/                 cpu      the emulator CPU's serial transmitter test
+model/tools/{need,level2,livepaths,pkgcmp,splitmap,pubscan,headers,cpuroot}.py both     the check helpers every Makefile part calls
+docs/public-text-rest.txt          both     the text check's listed rest
+asm/asl-current                    fork     the ASL fork, a submodule (its own licence)
+.gitmodules                        cpu      this repository's submodules
+.gitignore                         cpu      placed by the split (pub/cpu/.gitignore)
+Makefile                           cpu      placed by the split (pub/cpu/Makefile)
+NOTICE.md                          cpu      placed by the split (pub/cpu/NOTICE.md)
+README.md                          cpu      placed by the split (pub/cpu/README.md)
+docs/checks.md                     cpu      placed by the split (pub/cpu/checks.md)
+docs/split-map.txt                 cpu      this tree's own rules (written by the split)

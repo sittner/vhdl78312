@@ -1,0 +1,45 @@
+states between the two TM0 reads (6-state ticks): form, emulator, chip
+00  NOP x32 MM=07                                168   168
+06 00 0C  MOV x32 MM=07                          552   552
+06 80 3C  MOV x32 MM=07                          612   588
+14 00  BR x32 MM=07                              522   588
+28 T  CALL x32 MM=07                             804   840
+01 68 08 22  ADD x32 MM=07                       774   906
+01 98 0A  ADD x32 MM=07                          522   522
+05 08  MULU x32 MM=07                            612   582
+00  NOP x32 MM=17                                204   210
+06 00 0C  MOV x32 MM=17                          684   690
+06 80 3C  MOV x32 MM=17                          750   720
+14 00  BR x32 MM=17                              594   564
+28 T  CALL x32 MM=17                             978  1044
+01 68 08 22  ADD x32 MM=17                       906  1008
+01 98 0A  ADD x32 MM=17                          624   630
+05 08  MULU x32 MM=17                            624   588
+00  NOP x32 MM=27                                246   252
+06 00 0C  MOV x32 MM=27                          822   828
+06 80 3C  MOV x32 MM=27                          888   858
+14 00  BR x32 MM=27                              660   666
+28 T  CALL x32 MM=27                            1140  1242
+01 68 08 22  ADD x32 MM=27                      1050  1116
+01 98 0A  ADD x32 MM=27                          726   732
+05 08  MULU x32 MM=27                            630   600
+00  NOP x32 MM=37                                282   288
+06 00 0C  MOV x32 MM=37                          960   960
+06 80 3C  MOV x32 MM=37                         1026   996
+14 00  BR x32 MM=37                              738   768
+28 T  CALL x32 MM=37                            1314  1440
+01 68 08 22  ADD x32 MM=37                      1182  1314
+01 98 0A  ADD x32 MM=37                          828   834
+05 08  MULU x32 MM=37                            636   606
+IRAM NOP x0                                       78    84
+IRAM NOP x8                                      126   138
+IRAM MOV A,X x0                                   78    84
+IRAM MOV A,X x8                                  126   138
+IRAM ADD A,#11H x0                                78    84
+IRAM ADD A,#11H x8                               150   168
+IRAM BR $ x0                                      78    84
+IRAM BR $ x8                                     186   198
+IRAM MOVW AX,#1234H x0                            78    84
+IRAM MOVW AX,#1234H x8                           174   180
+CALL into the mask ROM (RET at 045DH)             78    78
+CALL external RET                                 78    84

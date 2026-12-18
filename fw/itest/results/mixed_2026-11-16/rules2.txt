@@ -1,0 +1,9 @@
+busan: 85 forms, period 84, pattern 84
+phase: 32 traces, period 32, pattern 32
+wait states: 12 traces, period and pattern 12
+step 2: 11 traces, period 11, pattern 11; timer 10 / 10
+step 3: 7 traces, period 7, pattern 6; timer 7 / 7
+step 4: 12 traces, agree 12
+step 5: macro service 4 traces, agree 4
+interrupt entry: agrees
+timer: agree 1644, differ 2, no rule 34

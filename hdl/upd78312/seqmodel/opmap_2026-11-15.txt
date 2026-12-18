@@ -1,0 +1,106 @@
+== page --: 247 opcodes, 43 timing classes
+   70 ops 11 cubes  110x0xxx 01x00xxx 101x1xxx x100xx1x 1100xxxx 1x0011x0 0x000x  ADD A,#byte; ADDC A,#byte; ADDC r,r1; ADJ4 ; AND A,#byte; AND r,r1; CLR1 CY; CMP A,#byte; 
+    1 ops  1 cubes  0000100x                                                      MOV !addr16,A; MOV A,!addr16; MOV STBC,#byte; MOV WDM,#byte; MOVW !addr16,rp1; MOVW rp1,!a
+    2 ops  2 cubes  0000x01x 000x0011                                             DI ; MOVW SP,#word; MOVW SP,AX; MOVW sfrp,#word; MOVW sfrp,AX
+    4 ops  3 cubes  00x11010 00001x00 00x00010                                    MOV saddr,#byte; MOV saddr,A; MOV sfr,#byte; MOV sfr,A; MOVW saddrp,#word; MOVW saddrp,AX;
+    9 ops  5 cubes  01101xx0 011010xx 0000x101 0000xx10 01101x0x                  ADD saddr,#byte; ADDC saddr,#byte; ADDW saddrp,#word; AND saddr,#byte; OR saddr,#byte; SUB
+    2 ops  1 cubes  000x1111                                                      CMPW AX,saddrp; CMPW saddrp,#word
+    1 ops  1 cubes  00010000                                                      MOV A,PSWH; MOV A,PSWL; MOV A,sfr
+    1 ops  1 cubes  000x0001                                                      DI ; MOVW AX,SP; MOVW AX,sfrp
+    3 ops  3 cubes  00101011 00101100 000x0010                                    BR !addr16; MOV PSWH,#byte; MOV PSWH,A; MOV PSWL,#byte; MOV PSWL,A; MOV sfr,#byte; MOV sfr
+    1 ops  1 cubes  00010100                                                      BR $addr16
+    1 ops  1 cubes  000x0101                                                      CMPBKC [DE+],[HL+]; CMPBKC [DE-],[HL-]; CMPBKE [DE+],[HL+]; CMPBKE [DE-],[HL-]; CMPBKNC [D
+    2 ops  1 cubes  000x011x                                                      ADD A,mem; ADD mem,A; ADDC A,mem; ADDC mem,A; AND A,mem; AND mem,A; CMP A,mem; CMP mem,A; 
+    1 ops  1 cubes  000x1000                                                      MOV A,[saddrp]
+    1 ops  1 cubes  00011001                                                      MOV [saddrp],A
+    6 ops  4 cubes  00111x00 00x0011x 00011011 00x00001                           DEC saddr; INC saddr; MOV saddr,saddr; MOVW saddrp,saddrp; XCH A,saddr; XCHW AX,saddrp
+    2 ops  2 cubes  00100000 00011100                                             MOV A,saddr; MOV A,sfr; MOVW AX,saddrp; MOVW AX,sfrp
+    2 ops  2 cubes  00011110 00011101                                             ADDW AX,saddrp; SUBW AX,saddrp
+    1 ops  1 cubes  00x00011                                                      XCH A,[saddrp]
+    1 ops  1 cubes  00x00101                                                      XCH r,r1; XCHW rp,rp1
+   10 ops  3 cubes  10010xxx 01010110 00x01000                                    CALL !addr16; CALLF !addr11; RET 
+    1 ops  1 cubes  00101001                                                      RETCS !addr16
+    2 ops  2 cubes  00x01010 00111001                                             XCH saddr,saddr; XCHW saddrp,saddrp
+    9 ops  2 cubes  11011xxx 00101101                                             ADDW AX,#word; XCH A,r1
+    2 ops  1 cubes  0010111x                                                      CMPW AX,#word; SUBW AX,#word
+    2 ops  1 cubes  0011000x                                                      ROL r1,n; ROLC r1,n; ROR r1,n; RORC r1,n; SHL r1,n; SHLW rp1,n; SHR r1,n; SHRW rp1,n
+    2 ops  1 cubes  0011001x                                                      DBNZ r2,$addr16
+    2 ops  1 cubes  001101x0                                                      POP post; POPU post
+    2 ops  1 cubes  001101x1                                                      PUSH post; PUSHU post
+    1 ops  1 cubes  00111011                                                      DBNZ saddr,$addr16
+    9 ops  4 cubes  01111xx0 011110xx 0x111101 0x111110                           ADD saddr,saddr; ADDC saddr,saddr; ADDW saddrp,saddrp; AND saddr,saddr; OR saddr,saddr; SU
+   18 ops  3 cubes  101x0xxx 00111111 01101111                                    CLR1 saddr.bit; CMP saddr,#byte; CMPW saddrp,saddrp; SET1 saddr.bit
+    1 ops  1 cubes  0x001000                                                      POP PSW
+    1 ops  1 cubes  01001001                                                      PUSH PSW
+    6 ops  2 cubes  01010x0x 010100xx                                             MOV mem,A
+    1 ops  1 cubes  0101x111                                                      RETI 
+    6 ops  2 cubes  01011x0x 010110xx                                             MOV A,mem
+    1 ops  1 cubes  0101111x                                                      BRK 
+    8 ops  1 cubes  01110xxx                                                      BT saddr.bit,$addr16
+    1 ops  1 cubes  01x11111                                                      CMP saddr,saddr
+    8 ops  1 cubes  10000xxx                                                      BC $addr16; BN $addr16; BNC $addr16; BNV $addr16; BNZ $addr16; BP $addr16; BV $addr16; BZ 
+    3 ops  2 cubes  x00010x0 10001111                                             ADD r,r1; ADDW rp,rp1; CMP r,r1; CMPW rp,rp1; SUB r,r1; SUBW rp,rp1
+    8 ops  1 cubes  10011xxx                                                      ADD A,saddr; ADDC A,saddr; AND A,saddr; CMP A,saddr; OR A,saddr; SUB A,saddr; SUBC A,saddr
+   32 ops  1 cubes  111xxxxx                                                      CALLT [addr5]
+== page 01: 24 opcodes, 7 timing classes
+    9 ops  3 cubes  xxx01x0x xxx0xxx0 xx1xx01x                                    ADD sfr,#byte; ADDC sfr,#byte; ADDW sfrp,#word; AND sfr,#byte; DI ; OR sfr,#byte; SUB sfr,
+    2 ops  1 cubes  00xxx111                                                      CMPW AX,sfrp; CMPW sfrp,#word; DI 
+    1 ops  1 cubes  0x0xx0xx                                                      DI ; XCHW AX,sfrp
+    2 ops  2 cubes  0xx1xxx0 0xx1xx0x                                             ADDW AX,sfrp; DI ; SUBW AX,sfrp
+    1 ops  1 cubes  x01xxxxx                                                      DI ; XCH A,sfr
+    1 ops  1 cubes  xx1xx111                                                      CMP sfr,#byte; DI 
+    8 ops  1 cubes  1xxxxxxx                                                      ADD A,sfr; ADDC A,sfr; AND A,sfr; CMP A,sfr; DI ; OR A,sfr; SUB A,sfr; SUBC A,sfr; XOR A,s
+== page 02: 224 opcodes, 5 timing classes
+   97 ops  4 cubes  0xx0xxxx 001xxxxx 010xxxxx 0x0x0000                           AND1 CY,/PSWH.bit; AND1 CY,/PSWL.bit; AND1 CY,PSWH.bit; AND1 CY,PSWL.bit; MOV1 CY,PSWH.bit
+   15 ops  4 cubes  0001x1xx 00011xxx 0001xxx1 0001xx1x                           MOV1 PSWH.bit,CY; MOV1 PSWL.bit,CY
+   48 ops  2 cubes  100xxxxx x111xxxx                                             CLR1 PSWH.bit; CLR1 PSWL.bit; NOT1 PSWH.bit; NOT1 PSWL.bit; SET1 PSWH.bit; SET1 PSWL.bit
+   32 ops  1 cubes  1x1xxxxx                                                      BF PSWH.bit,$addr16; BF PSWL.bit,$addr16; BT PSWH.bit,$addr16; BT PSWL.bit,$addr16
+   32 ops  1 cubes  11xxxxxx                                                      BFSET PSWH.bit,$addr16; BFSET PSWL.bit,$addr16; BTCLR PSWH.bit,$addr16; BTCLR PSWL.bit,$ad
+== page 03: 224 opcodes, 5 timing classes
+   96 ops  3 cubes  0xx0xxxx 001xxxxx 010xxxxx                                    AND1 CY,/A.bit; AND1 CY,/X.bit; AND1 CY,A.bit; AND1 CY,X.bit; MOV1 CY,A.bit; MOV1 CY,X.bit
+   16 ops  1 cubes  0001xxxx                                                      MOV1 A.bit,CY; MOV1 X.bit,CY
+   48 ops  2 cubes  100xxxxx x111xxxx                                             CLR1 A.bit; CLR1 X.bit; NOT1 A.bit; NOT1 X.bit; SET1 A.bit; SET1 X.bit
+   32 ops  1 cubes  1x1xxxxx                                                      BF A.bit,$addr16; BF X.bit,$addr16; BT A.bit,$addr16; BT X.bit,$addr16
+   32 ops  1 cubes  11xxxxxx                                                      BFSET A.bit,$addr16; BFSET X.bit,$addr16; BTCLR A.bit,$addr16; BTCLR X.bit,$addr16
+== page 05: 106 opcodes, 12 timing classes
+    8 ops  1 cubes  0000xxxx                                                      MULU r1
+    8 ops  1 cubes  00x1xxxx                                                      DIVUW r1
+    8 ops  1 cubes  001xxxxx                                                      MULUW rp1
+    8 ops  1 cubes  0100xxxx                                                      BR rp1
+    8 ops  1 cubes  0101xxxx                                                      CALL rp1
+    8 ops  1 cubes  0110xxxx                                                      BR [rp1]
+    8 ops  1 cubes  x111xxxx                                                      CALL [rp1]
+   16 ops  1 cubes  100xxxxx                                                      ROL4 [rp1]; ROR4 [rp1]
+   16 ops  1 cubes  101xxxxx                                                      SEL RBn; SEL RBn,ALT
+    2 ops  1 cubes  1100xxxx                                                      DECW SP; INCW SP
+    8 ops  1 cubes  11x1xxxx                                                      BRKCS RBn
+    8 ops  1 cubes  111xxxxx                                                      DIVUX rp1
+== page 06: 95 opcodes, 6 timing classes
+    5 ops  1 cubes  0xxx00xx                                                      MOV A,mem
+    5 ops  1 cubes  xxxx01xx                                                      XCH A,mem
+   40 ops  1 cubes  0xxx1xxx                                                      ADD A,mem; ADDC A,mem; AND A,mem; CMP A,mem; OR A,mem; SUB A,mem; SUBC A,mem; XOR A,mem
+    5 ops  1 cubes  1xxx0xxx                                                      MOV mem,A
+   35 ops  3 cubes  1xxx1x0x 1xxxxx10 1xxxx0x1                                    ADD mem,A; ADDC mem,A; AND mem,A; OR mem,A; SUB mem,A; SUBC mem,A; XOR mem,A
+    5 ops  1 cubes  1xxxx111                                                      CMP mem,A
+== page 07: 8 opcodes, 2 timing classes
+    2 ops  1 cubes  xxx0xxxx                                                      DECW saddrp; INCW saddrp
+    6 ops  1 cubes  xxx1xxxx                                                      BGE $addr16; BGT $addr16; BH $addr16; BLE $addr16; BLT $addr16; BNH $addr16
+== page 08: 224 opcodes, 10 timing classes
+   48 ops  3 cubes  0xx00xxx 010x0xxx 001x0xxx                                    AND1 CY,/saddr.bit; AND1 CY,/sfr.bit; AND1 CY,saddr.bit; AND1 CY,sfr.bit; MOV1 CY,saddr.bi
+   48 ops  3 cubes  0xx01xxx 010x1xxx 001x1xxx                                    AND1 CY,/sfr.bit; AND1 CY,sfr.bit; DI ; MOV1 CY,sfr.bit; OR1 CY,/sfr.bit; OR1 CY,sfr.bit; 
+    8 ops  1 cubes  00010xxx                                                      MOV1 saddr.bit,CY; MOV1 sfr.bit,CY
+    8 ops  1 cubes  00011xxx                                                      DI ; MOV1 sfr.bit,CY
+    8 ops  1 cubes  x1110xxx                                                      NOT1 saddr.bit; NOT1 sfr.bit
+   40 ops  2 cubes  100xxxxx x1111xxx                                             CLR1 sfr.bit; DI ; NOT1 sfr.bit; SET1 sfr.bit
+    8 ops  1 cubes  1x100xxx                                                      BF saddr.bit,$addr16; BF sfr.bit,$addr16
+   24 ops  2 cubes  1x1x1xxx 1x11xxxx                                             BF sfr.bit,$addr16; BT sfr.bit,$addr16; DI 
+   16 ops  1 cubes  11xx0xxx                                                      BFSET saddr.bit,$addr16; BFSET sfr.bit,$addr16; BTCLR saddr.bit,$addr16; BTCLR sfr.bit,$ad
+   16 ops  1 cubes  11xx1xxx                                                      BFSET sfr.bit,$addr16; BTCLR sfr.bit,$addr16; DI 
+== page 0A: 76 opcodes, 6 timing classes
+    4 ops  1 cubes  0xxx00xx                                                      MOV A,mem
+    4 ops  1 cubes  xxxx01xx                                                      XCH A,mem
+   32 ops  1 cubes  0xxx1xxx                                                      ADD A,mem; ADDC A,mem; AND A,mem; CMP A,mem; OR A,mem; SUB A,mem; SUBC A,mem; XOR A,mem
+    4 ops  1 cubes  1xxx0xxx                                                      MOV mem,A
+   28 ops  3 cubes  1xxx1x0x 1xxxxx10 1xxxx0x1                                    ADD mem,A; ADDC mem,A; AND mem,A; OR mem,A; SUB mem,A; SUBC mem,A; XOR mem,A
+    4 ops  1 cubes  1xxxx111                                                      CMP mem,A
+total: 96 classes, 155 cubes

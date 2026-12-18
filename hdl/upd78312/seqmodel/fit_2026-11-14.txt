@@ -1,0 +1,50 @@
+01 0D 08 66 A0  ADDW                30.0 0F+0 4F+1 8F+2 12F+3 16F+4 21I 25I 29I   t4 e5 bI1 e3 bI1 e3 bI1 t1 | t4 e5 bI1 e3 bI1 e3 bI1 t1 e1 | t4 e5 bI1 e3 bI1 e3 bI1 t1 e2
+01 0E 0A 3F 89  SUBW                30.0 0F+0 4F+1 8F+2 12F+3 16F+4 21I 25I 29I   t4 e5 bI1 e3 bI1 e3 bI1 t1 | t4 e5 bI1 e3 bI1 e3 bI1 t1 e1 | t4 e5 bI1 e3 bI1 e3 bI1 t1 e2
+01 0F 08 9A CA  CMPW                24.0 0F+0 4F+1 8F+2 12F+3 16F+4 21I           t4 e5 bI3 t1 | t4 e5 bI3 t1 e1 | t4 e5 bI3 t1 e2
+01 1B 08  XCHW                      21.0 0F+0 4I 8I 12I 13F+1 17F+2               t1 bI1 e3 bI1 e3 bI1 t2 | t1 bI1 e3 bI1 e3 bI1 t2 e1 | t1 bI1 e3 bI1 e3 bI1 t2 e2
+01 1D 08  ADDW                      15.0 0F+0 4I 7F+1 11F+2                       t1 bI3 t2 | t1 bI3 t2 e1 | t1 bI3 t2 e2
+01 1E 08  SUBW                      15.0 0F+0 4I 6I 7F+1 11F+2                    t1 bI1 e1 bI1 t2 | t1 bI1 e1 bI1 t2 e1 | t1 bI1 e1 bI1 t2 e2
+01 1F 08  CMPW                      15.0 0F+0 4I 7F+1 11F+2                       t1 bI3 t2 | t1 bI3 t2 e1 | t1 bI3 t2 e2
+01 21 0A  XCH                       21.0 0F+0 4I 8I 12I 13F+1 17F+2               t1 bI1 e3 bI1 e3 bI1 t2 | t1 bI1 e3 bI1 e3 bI1 t2 e1 | t1 bI1 e3 bI1 e3 bI1 t2 e2
+01 68 08 22  ADD                    27.0 0F+0 5I 10I 14I 15F+1 19F+2 23F+3        t1 bI2 e3 bI1 e3 bI1 t3 e5 | t1 e1 bI2 e3 bI1 e3 bI1 t3 | t1 e1 bI2 e3 bI1 e3 bI1 t3 e1
+01 69 08 02  ADDC                   27.0 0F+0 5I 10I 14I 15F+1 19F+2 23F+3        t1 bI2 e3 bI1 e3 bI1 t3 e5 | t1 e1 bI2 e3 bI1 e3 bI1 t3 | t1 e1 bI2 e3 bI1 e3 bI1 t3 e1
+01 6A 0A 7D  SUB                    27.0 0F+0 5I 10I 14I 15F+1 19F+2 23F+3        t1 bI2 e3 bI1 e3 bI1 t3 e5 | t1 e1 bI2 e3 bI1 e3 bI1 t3 | t1 e1 bI2 e3 bI1 e3 bI1 t3 e1
+01 6B 08 C4  SUBC                   27.0 0F+0 5I 10I 14I 15F+1 19F+2 23F+3        t1 bI2 e3 bI1 e3 bI1 t3 e5 | t1 e1 bI2 e3 bI1 e3 bI1 t3 | t1 e1 bI2 e3 bI1 e3 bI1 t3 e1
+01 6C 0A 04  AND                    27.0 0F+0 5I 10I 14I 15F+1 19F+2 23F+3        t1 bI2 e3 bI1 e3 bI1 t3 e5 | t1 e1 bI2 e3 bI1 e3 bI1 t3 | t1 e1 bI2 e3 bI1 e3 bI1 t3 e1
+01 6D 0A 85  XOR                    27.0 0F+0 5I 10I 14I 15F+1 19F+2 23F+3        t1 bI2 e3 bI1 e3 bI1 t3 e5 | t1 e1 bI2 e3 bI1 e3 bI1 t3 | t1 e1 bI2 e3 bI1 e3 bI1 t3 e1
+01 6E FE D2  OR                     21.0 0F+0 5I 7I 8I 9F+1 13F+2 17F+3           t1 bI1 e1 bI1 bI1 t3 e5 | t1 e1 bI1 e1 bI1 bI1 t3 | t1 e1 bI1 e1 bI1 bI1 t3 e1
+01 6F 08 93  CMP                    21.0 0F+0 5I 8I 9F+1 13F+2 17F+3              t1 bI1 e2 bI1 t3 e5 | t1 e1 bI1 e2 bI1 t3 | t1 e1 bI1 e2 bI1 t3 e1
+01 98 0A  ADD                       15.0 0F+0 4I 7F+1 11F+2                       t1 bI3 t2 | t1 bI3 t2 e1 | t1 bI3 t2 e2
+01 99 08  ADDC                      15.0 0F+0 4I 7F+1 11F+2                       t1 bI3 t2 | t1 bI3 t2 e1 | t1 bI3 t2 e2
+01 9A 0A  SUB                       15.0 0F+0 4I 7F+1 11F+2                       t1 bI3 t2 | t1 bI3 t2 e1 | t1 bI3 t2 e2
+01 9B 0A  SUBC                      15.0 0F+0 4I 7F+1 11F+2                       t1 bI3 t2 | t1 bI3 t2 e1 | t1 bI3 t2 e2
+01 9C 08  AND                       15.0 0F+0 4I 7F+1 11F+2                       t1 bI3 t2 | t1 bI3 t2 e1 | t1 bI3 t2 e2
+01 9E 0A  OR                        15.0 0F+0 4I 7F+1 11F+2                       t1 bI3 t2 | t1 bI3 t2 e1 | t1 bI3 t2 e2
+01 9F 08  CMP                       15.0 0F+0 4I 6I 7F+1 11F+2                    t1 bI1 e1 bI1 t2 | t1 bI1 e1 bI1 t2 e1 | t1 bI1 e1 bI1 t2 e2
+05 88  ROR4                         16.0 0F+0 4R 8W 12F+1                         t1 bR4 bW4 t1 | t1 bR4 bW4 t1 e1 | t1 bR4 bW4 t1 e2
+05 98  ROL4                         16.0 0F+0 4R 8W 11I 12F+1                     NONE
+06 00 0C  MOV                       16.0 0F+0 4R 8F+1 12F+2                       t1 bR4 t2 | t1 bR4 t2 e1 | t1 bR4 t2 e2
+06 04 26  XCH                       20.0 0F+0 4R 8W 12F+1 16F+2                   t1 bR4 bW4 t2 | t1 bR4 bW4 t2 e1 | t1 bR4 bW4 t2 e2
+06 0D 16  XOR                       16.0 0F+0 4R 8F+1 12F+2                       t1 bR4 t2 | t1 bR4 t2 e1 | t1 bR4 t2 e2
+06 80 3C  MOV                       17.0 0F+0 5W 8I 9F+1 13F+2                    NONE
+08 2C FE  AND1                      14.0 0F+0 4I 5I 6F+1 10F+2                    t1 bI1 bI1 t2 | t1 bI1 bI1 t2 e1 | t1 bI1 bI1 t2 e2
+08 4C FE  OR1                       14.0 0F+0 4I 5I 6F+1 10F+2                    t1 bI1 bI1 t2 | t1 bI1 bI1 t2 e1 | t1 bI1 bI1 t2 e2
+08 73 08  NOT1                      21.0 0F+0 4I 8I 12I 13F+1 17F+2               t1 bI1 e3 bI1 e3 bI1 t2 | t1 bI1 e3 bI1 e3 bI1 t2 e1 | t1 bI1 e3 bI1 e3 bI1 t2 e2
+08 80 08  SET1                      21.0 0F+0 4I 8I 12I 13F+1 17F+2               t1 bI1 e3 bI1 e3 bI1 t2 | t1 bI1 e3 bI1 e3 bI1 t2 e1 | t1 bI1 e3 bI1 e3 bI1 t2 e2
+08 90 40  CLR1                      16.0 0F+0 4I 6I 8F+1 12F+2                    t1 bI1 e1 bI2 t2 | t1 bI1 e1 bI2 t2 e1 | t1 bI1 e1 bI2 t2 e2
+08 D0 0A 00  BTCLR                  21.0 0F+0 4F+1 8F+2 12F+3 17I 20I             t3 e5 bI1 e2 bI1 t1 | t3 e5 bI1 e2 bI1 t1 e1 | t3 e5 bI1 e2 bI1 t1 e2
+0B 08 17 72  MOVW                   21.0 0F+0 4F+1 8F+2 12F+3 17I 20I             t3 e5 bI1 e2 bI1 t1 | t3 e5 bI1 e2 bI1 t1 e1 | t3 e5 bI1 e2 bI1 t1 e2
+0C 42 5E 8F  MOVW                   19.0 0F+0 4F+1 8F+2 12F+3 17I                 t3 e5 bI2 t1 | t3 e5 bI2 t1 e1 | t3 e5 bI2 t1 e2
+1B 3E  XCHW                         12.0 0F+0 4I 6I 8F+1                          t1 bI1 e1 bI2 t1 | t1 bI1 e1 bI2 t1 e1 | t1 bI1 e1 bI2 t1 e2
+26 4A  INC                          12.0 0F+0 4I 6I 8F+1                          t1 bI1 e1 bI2 t1 | t1 bI1 e1 bI2 t1 e1 | t1 bI1 e1 bI2 t1 e2
+27 0A  DEC                          18.0 0F+0 4I 9I 14F+1                         t1 e4 bI1 e4 bI5 t1 e4 | t1 e5 bI1 e4 bI5 t1 e3 | t1 bI2 e3 bI5 t1
+30 1E  RORC                        skipped (0F+0 9F+1)
+30 48  ROR                         skipped (0F+0 4F+1)
+30 80  SHR                         skipped (0F+0 4F+1)
+30 D4  SHRW                        skipped (0F+0 6F+1)
+31 08  ROLC                        skipped (0F+0 4F+1)
+31 5D  ROL                         skipped (0F+0 9F+1)
+31 81  SHL                         skipped (0F+0 4F+1)
+31 C6  SHLW                        skipped (0F+0 4F+1)
+
+[exited with code 0]

@@ -1,0 +1,150 @@
+mnemonic,operands,bytes,states,idle,notes
+MOV,"r1,#byte",2,3,3,
+MOV,"saddr,#byte",3,3,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 4 (manual ""3/4"")"
+MOV,"sfr,#byte",3,4,0,footnote *: STBC/WDM as sfr is a separate dedicated instruction with different bytes/states
+MOV,"r,r1",2,3,3,
+MOV,"A,r1",1,3,3,
+MOV,"A,saddr",2,3,1,"SFR-area saddr/saddrp (FF00H-FF1FH): 4 (manual ""3/4"")"
+MOV,"saddr,A",2,3,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 4 (manual ""3/4"")"
+MOV,"saddr,saddr",3,4,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 6 (manual ""4/6"")"
+MOV,"A,sfr",2,4,1,
+MOV,"sfr,A",2,4,0,
+MOV,"A,mem",1-4,5,3,"mem: states ""5, 6"" idle ""3, 4"" = reg-indirect / base-index,base,index (see 10-7 table); bytes: reg-indirect 1 (MOV with [DE],[HL],[DE+],[HL+],[DE-],[HL-] only) else 2; base-index 2; base 3; index 4"
+MOV,"mem,A",1-4,5,2,"mem: states ""5, 6"" idle ""2"" = reg-indirect / base-index,base,index (see 10-7 table); bytes: reg-indirect 1 (MOV with [DE],[HL],[DE+],[HL+],[DE-],[HL-] only) else 2; base-index 2; base 3; index 4"
+MOV,"A,[saddrp]",2,5,1,"SFR-area saddr/saddrp (FF00H-FF1FH): 6 (manual ""5/6"")"
+MOV,"[saddrp],A",2,4,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 5 (manual ""4/5"")"
+MOV,"A,!addr16",4,5,3,
+MOV,"!addr16,A",4,4,2,
+MOV,"PSWL,#byte",3,4,0,flags S Z AC P/V SUB CY all x
+MOV,"PSWH,#byte",3,4,0,
+MOV,"PSWL,A",2,4,0,flags S Z AC P/V SUB CY all x
+MOV,"PSWH,A",2,4,0,
+MOV,"A,PSWL",2,4,1,
+MOV,"A,PSWH",2,4,1,
+XCH,"A,r1",1,4,4,
+XCH,"r,r1",2,4,4,
+XCH,"A,mem",2-4,7,3,"mem: states ""7, 8"" idle ""3, 4"" = reg-indirect / base-index,base,index (see 10-7 table); bytes: reg-indirect 2, base-index 2, base 3, index 4"
+XCH,"A,saddr",2,4,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 6 (manual ""4/6"")"
+XCH,"A,sfr",3,8,3,
+XCH,"A,[saddrp]",2,6,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 7 (manual ""6/7"")"
+XCH,"saddr,saddr",3,8,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 12 (manual ""8/12"")"
+MOVW,"rp1,#word",3,3,3,
+MOVW,"saddrp,#word",4,3,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 4 (manual ""3/4"")"
+MOVW,"sfrp,#word",4,4,0,
+MOVW,"rp,rp1",2,3,3,
+MOVW,"AX,saddrp",2,3,1,"SFR-area saddr/saddrp (FF00H-FF1FH): 4 (manual ""3/4"")"
+MOVW,"saddrp,AX",2,3,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 4 (manual ""3/4"")"
+MOVW,"saddrp,saddrp",3,4,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 6 (manual ""4/6"")"
+MOVW,"AX,sfrp",2,4,1,
+MOVW,"sfrp,AX",2,4,0,
+MOVW,"rp1,!addr16",4,10,6,
+MOVW,"!addr16,rp1",4,8,4,"operand printed as ""!addr16 rp1"" (comma not visible in scan)"
+XCHW,"AX,saddrp",2,4,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 6 (manual ""4/6"")"
+XCHW,"AX,sfrp",3,9,3,
+XCHW,"saddrp,saddrp",3,8,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 12 (manual ""8/12"")"
+XCHW,"rp,rp1",2,5,5,
+ADD,"A,#byte",2,3,3,
+ADD,"saddr,#byte",3,5,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 7 (manual ""5/7"")"
+ADD,"sfr,#byte",4,10,3,
+ADD,"r,r1",2,3,3,
+ADD,"A,saddr",2,3,1,"SFR-area saddr/saddrp (FF00H-FF1FH): 4 (manual ""3/4"")"
+ADD,"A,sfr",3,7,4,
+ADD,"saddr,saddr",3,6,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 9 (manual ""6/9"")"
+ADD,"A,mem",2-4,6,4,"mem: states ""6, 7"" idle ""4, 5"" = reg-indirect / base-index,base,index (see 10-7 table); bytes: reg-indirect 2, base-index 2, base 3, index 4"
+ADD,"mem,A",2-4,7,2,"mem: states ""7, 8"" idle ""2, 3"" = reg-indirect / base-index,base,index (see 10-7 table); bytes: reg-indirect 2, base-index 2, base 3, index 4"
+ADDC,"A,#byte",2,3,3,
+ADDC,"saddr,#byte",3,5,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 7 (manual ""5/7"")"
+ADDC,"sfr,#byte",4,10,3,
+ADDC,"r,r1",2,3,3,
+ADDC,"A,saddr",2,3,1,"SFR-area saddr/saddrp (FF00H-FF1FH): 4 (manual ""3/4"")"
+ADDC,"A,sfr",3,7,4,
+ADDC,"saddr,saddr",3,6,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 9 (manual ""6/9"")"
+ADDC,"A,mem",2-4,6,4,"mem: states ""6, 7"" idle ""4, 5"" = reg-indirect / base-index,base,index (see 10-7 table); bytes: reg-indirect 2, base-index 2, base 3, index 4"
+ADDC,"mem,A",2-4,7,2,"mem: states ""7, 8"" idle ""2, 3"" = reg-indirect / base-index,base,index (see 10-7 table); bytes: reg-indirect 2, base-index 2, base 3, index 4"
+SUB,"A,#byte",2,3,3,
+SUB,"saddr,#byte",3,5,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 7 (manual ""5/7"")"
+SUB,"sfr,#byte",4,10,3,
+SUB,"r,r1",2,3,3,
+SUB,"A,saddr",2,3,1,"SFR-area saddr/saddrp (FF00H-FF1FH): 4 (manual ""3/4"")"
+SUB,"A,sfr",3,7,4,
+SUB,"saddr,saddr",3,6,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 9 (manual ""6/9"")"
+SUB,"A,mem",2-4,6,4,"mem: states ""6, 7"" idle ""4, 5"" = reg-indirect / base-index,base,index (see 10-7 table); bytes: reg-indirect 2, base-index 2, base 3, index 4"
+SUB,"mem,A",2-4,7,2,"mem: states ""7, 8"" idle ""2, 3"" = reg-indirect / base-index,base,index (see 10-7 table); bytes: reg-indirect 2, base-index 2, base 3, index 4"
+SUBC,"A,#byte",2,3,3,
+SUBC,"saddr,#byte",3,5,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 7 (manual ""5/7"")"
+SUBC,"sfr,#byte",4,10,3,
+SUBC,"r,r1",2,3,3,
+SUBC,"A,saddr",2,3,1,"SFR-area saddr/saddrp (FF00H-FF1FH): 4 (manual ""3/4"")"
+SUBC,"A,sfr",3,7,4,
+SUBC,"saddr,saddr",3,6,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 9 (manual ""6/9"")"
+SUBC,"A,mem",2-4,6,4,"mem: states ""6, 7"" idle ""4, 5"" = reg-indirect / base-index,base,index (see 10-7 table); bytes: reg-indirect 2, base-index 2, base 3, index 4"
+SUBC,"mem,A",2-4,7,2,"mem: states ""7, 8"" idle ""2, 3"" = reg-indirect / base-index,base,index (see 10-7 table); bytes: reg-indirect 2, base-index 2, base 3, index 4"
+AND,"A,#byte",2,3,3,
+AND,"saddr,#byte",3,5,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 7 (manual ""5/7"")"
+AND,"sfr,#byte",4,10,3,
+AND,"r,r1",2,3,3,
+AND,"A,saddr",2,3,1,"SFR-area saddr/saddrp (FF00H-FF1FH): 4 (manual ""3/4"")"
+AND,"A,sfr",3,7,4,
+AND,"saddr,saddr",3,6,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 9 (manual ""6/9"")"
+AND,"A,mem",2-4,6,4,"mem: states ""6, 7"" idle ""4, 5"" = reg-indirect / base-index,base,index (see 10-7 table); bytes: reg-indirect 2, base-index 2, base 3, index 4"
+AND,"mem,A",2-4,7,2,"mem: states ""7, 8"" idle ""2, 3"" = reg-indirect / base-index,base,index (see 10-7 table); bytes: reg-indirect 2, base-index 2, base 3, index 4"
+OR,"A,#byte",2,3,3,
+OR,"saddr,#byte",3,5,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 7 (manual ""5/7"")"
+OR,"sfr,#byte",4,10,3,
+OR,"r,r1",2,3,3,
+OR,"A,saddr",2,3,1,"SFR-area saddr/saddrp (FF00H-FF1FH): 4 (manual ""3/4"")"
+OR,"A,sfr",3,7,4,
+OR,"saddr,saddr",3,6,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 9 (manual ""6/9"")"
+OR,"A,mem",2-4,6,4,"mem: states ""6, 7"" idle ""4, 5"" = reg-indirect / base-index,base,index (see 10-7 table); bytes: reg-indirect 2, base-index 2, base 3, index 4"
+OR,"mem,A",2-4,7,2,"mem: states ""7, 8"" idle ""2, 3"" = reg-indirect / base-index,base,index (see 10-7 table); bytes: reg-indirect 2, base-index 2, base 3, index 4"
+XOR,"A,#byte",2,3,3,
+XOR,"saddr,#byte",3,5,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 7 (manual ""5/7"")"
+XOR,"sfr,#byte",4,10,3,
+XOR,"r,r1",2,3,3,
+XOR,"A,saddr",2,3,1,"SFR-area saddr/saddrp (FF00H-FF1FH): 4 (manual ""3/4"")"
+XOR,"A,sfr",3,7,4,
+XOR,"saddr,saddr",3,6,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 9 (manual ""6/9"")"
+XOR,"A,mem",2-4,6,4,"mem: states ""6, 7"" idle ""4, 5"" = reg-indirect / base-index,base,index (see 10-7 table); bytes: reg-indirect 2, base-index 2, base 3, index 4"
+XOR,"mem,A",2-4,7,2,"mem: states ""7, 8"" idle ""2, 3"" = reg-indirect / base-index,base,index (see 10-7 table); bytes: reg-indirect 2, base-index 2, base 3, index 4"
+CMP,"A,#byte",2,3,3,
+CMP,"saddr,#byte",3,5,1,"SFR-area saddr/saddrp (FF00H-FF1FH): 7 (manual ""5/7"")"
+CMP,"sfr,#byte",4,10,4,
+CMP,"r,r1",2,3,3,
+CMP,"A,saddr",2,3,1,"SFR-area saddr/saddrp (FF00H-FF1FH): 4 (manual ""3/4"")"
+CMP,"A,sfr",3,7,4,
+CMP,"saddr,saddr",3,6,1,"SFR-area saddr/saddrp (FF00H-FF1FH): 8 (manual ""6/8"")"
+CMP,"A,mem",2-4,6,4,"mem: states ""6, 7"" idle ""4, 5"" = reg-indirect / base-index,base,index (see 10-7 table); bytes: reg-indirect 2, base-index 2, base 3, index 4"
+CMP,"mem,A",2-4,6,3,"mem: states ""6, 7"" idle ""3, 4"" = reg-indirect / base-index,base,index (see 10-7 table); bytes: reg-indirect 2, base-index 2, base 3, index 4"
+ADDW,"AX,#word",3,4,4,
+ADDW,"saddrp,#word",4,5,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 7 (manual ""5/7"")"
+ADDW,"sfrp,#word",5,10,3,
+ADDW,"rp,rp1",2,4,4,
+ADDW,"AX,saddrp",2,4,2,"SFR-area saddr/saddrp (FF00H-FF1FH): 5 (manual ""4/5"")"
+ADDW,"AX,sfrp",3,8,5,
+ADDW,"saddrp,saddrp",3,6,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 9 (manual ""6/9"")"
+SUBW,"AX,#word",3,4,3,
+SUBW,"saddrp,#word",4,5,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 7 (manual ""5/7"")"
+SUBW,"sfrp,#word",5,10,3,
+SUBW,"rp,rp1",2,4,4,
+SUBW,"AX,saddrp",2,4,2,"SFR-area saddr/saddrp (FF00H-FF1FH): 5 (manual ""4/5"")"
+SUBW,"AX,sfrp",3,8,5,
+SUBW,"saddrp,saddrp",3,6,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 9 (manual ""6/9"")"
+CMPW,"AX,#word",3,4,3,
+CMPW,"saddrp,#word",4,4,1,"SFR-area saddr/saddrp (FF00H-FF1FH): 5 (manual ""4/5"")"
+CMPW,"sfrp,#word",5,8,4,
+CMPW,"rp,rp1",2,4,4,
+CMPW,"AX,saddrp",2,4,1,"SFR-area saddr/saddrp (FF00H-FF1FH): 5 (manual ""4/5"")"
+CMPW,"AX,sfrp",3,8,4,
+CMPW,"saddrp,saddrp",3,5,1,"SFR-area saddr/saddrp (FF00H-FF1FH): 7 (manual ""5/7"")"
+MULU,r1,2,18,18,
+DIVUW,r1,2,26,26,
+MULUW,rp1,2,27,27,
+DIVUX,rp1,2,50,50,
+INC,r1,1,3,3,
+INC,saddr,2,4,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 6 (manual ""4/6"")"
+DEC,r1,1,3,3,
+DEC,saddr,2,4,0,"SFR-area saddr/saddrp (FF00H-FF1FH): 6 (manual ""4/6"")"
+INCW,rp2,1,3,3,
+INCW,saddrp,3,6,2,"SFR-area saddr/saddrp (FF00H-FF1FH): 8 (manual ""6/8"")"
+DECW,rp2,1,3,3,
+DECW,saddrp,3,6,2,"SFR-area saddr/saddrp (FF00H-FF1FH): 8 (manual ""6/8"")"

@@ -1,0 +1,2 @@
+baseline (two TM0 reads): 42 / 42 states
+1680 / 1680 forms agree within half a state per instruction (columns: emulator, chip, difference; resolution 6 / 32 states)

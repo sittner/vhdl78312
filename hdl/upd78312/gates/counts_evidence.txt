@@ -1,0 +1,63 @@
+# The chip's measured state counts that contradict the manual's Table 10.1 (README 4.7; read by tools/counts.py). A
+# class / form whose row differs from the manual is judged "capture overrides" only when it is listed here and its
+# row (words + the one rule's SFR-area accesses) equals the chip's count; otherwise it is "open". Every entry names
+# its capture evidence; none is taken from a run of the core.
+# mnemonic | operands (as Table 10.1) | condition (as counts.txt, '*' = every) | the chip's states (a number, a formula in n, or 'list') | source
+DI |  | * | 5 | cpu.md 3.2.3: "DI / EI 5 states (manual 3)", pinned by captures [C: check-machine stored, time, irq]
+EI |  | * | 5 | cpu.md 3.2.3: "DI / EI 5 states (manual 3)" [C: check-machine stored, time, irq]
+MULU | r1 | * | 17 | cpu.md 3.2.3: "MULU 17 (18)" [C: check-machine stored, time, irq]
+MULUW | rp1 | * | 26 | cpu.md 3.2.3: "MULUW 26 (27)" [C: check-machine stored, time, irq]
+DIVUW | r1 | * | 25 | cpu.md 3.2.3: "DIVUW 25 (26)" [C: check-machine stored, time, irq]
+DIVUX | rp1 | * | 48 | cpu.md 3.2.3: "DIVUX 48 (50)" [C: check-machine stored, time, irq]
+RETI |  | * | 17 | cpu.md 3.2.3: "RETI 17 with the stack in internal RAM (14)" [C: check-machine stored, time, irq]
+BRK |  | * | 16 | cpu.md 3.2.3: "BRK 16 (20)" [C: check-machine stored, time, irq]
+PUSH | post | * | list | cpu.md 3.2.3: "the lists end behind the last set bit of the list byte (the manual's 41 + 4n is the loop over all eight bits)" [C: check-machine stored, time, irq]
+POP | post | * | list | cpu.md 3.2.3, as PUSH post
+PUSHU | post | * | list | cpu.md 3.2.3, as PUSH post (PUSHU / POPU = PUSH / POP + 1 in row and manual)
+POPU | post | * | list | cpu.md 3.2.3, as PUSH post
+CALLT | [addr5] | * | 9 | the row four words longer (in front or at the end) fails the 7 CALLT captures q12 21, 22, s3 1, q23 187, 188, 193, 194 (`m2.py bus q12 s3 q23`), TPF = 1 (the same row for TPF = 0)
+XCHM | [DE+],A | * | 1+10n | two words more per element fail q10 2, 8, q16 0, 4, 5, 9, 10, 14, 15, 19, s2 10 (XCHM C = 3 / 4 at m = 0 ... 3; `m2.py bus q10 q16 s2 q24 q25`)
+XCHM | [DE-],A | * | 1+10n | the same row as XCHM [DE+],A
+MOVBK | [DE+],[HL+] | * | 1+10n | MOVBK 1 + 10n against the manual's 2 + 10n [C: check-machine irq (q27 21, 22)]
+MOVBK | [DE-],[HL-] | * | 1+10n | the same row as MOVBK [DE+],[HL+]
+CMP | saddr,#byte | - | 4 | m1.py's row `-$3 B R` (CMP saddr,IMM): "4 states on the chip (q18); the manual has 5 / 1" [C: check-machine stored]
+CMP | saddr,saddr | - | 5 | m1.py's row `-$3 R R` (CMP saddr,saddr): "5 (q18; the manual has 6 / 1)" [C: check-machine stored]
+MOVM | [DE+],A | * | 1+7n | one word more in front of the loop fails q16 3, s2 9, q6c 58, 65 (MOVM C = 3 / 4; `m2.py bus q11 q16 s2 s4 q24 q25 q6c`)
+MOVM | [DE-],A | * | 1+7n | as MOVM [DE+],A; q25 0, 1 (MOVM [DE-],A C = 3)
+XCHBK | [DE+],[HL+] | * | 1+15n | one word more in front of the loop fails q16 1, s2 8, q24 64, 65 (XCHBK C = 3 / 4)
+XCHBK | [DE-],[HL-] | * | 1+15n | q25 6, 7 (XCHBK [DE-],[HL-] C = 3)
+CMPME | [DE+],A | count | 1+7n | one word more in front of the loop fails every compare-string capture (q11 0 - 27 ended by the count and by the condition, s4 5 - 8, q24 66 - 73, q25 8 - 31)
+CMPME | [DE+],A | condition | 0+7n | as above; ended by its condition the row leaves one word earlier (m1.py COMPARES; q11 'cond after k' agree with the rows)
+CMPME | [DE-],A | count | 1+7n | one word more in front of the loop fails every compare-string capture (q11 0 - 27 ended by the count and by the condition, s4 5 - 8, q24 66 - 73, q25 8 - 31)
+CMPME | [DE-],A | condition | 0+7n | as above; ended by its condition the row leaves one word earlier (m1.py COMPARES; q11 'cond after k' agree with the rows)
+CMPMNE | [DE+],A | count | 1+7n | one word more in front of the loop fails every compare-string capture (q11 0 - 27 ended by the count and by the condition, s4 5 - 8, q24 66 - 73, q25 8 - 31)
+CMPMNE | [DE+],A | condition | 0+7n | as above; ended by its condition the row leaves one word earlier (m1.py COMPARES; q11 'cond after k' agree with the rows)
+CMPMNE | [DE-],A | count | 1+7n | one word more in front of the loop fails every compare-string capture (q11 0 - 27 ended by the count and by the condition, s4 5 - 8, q24 66 - 73, q25 8 - 31)
+CMPMNE | [DE-],A | condition | 0+7n | as above; ended by its condition the row leaves one word earlier (m1.py COMPARES; q11 'cond after k' agree with the rows)
+CMPMC | [DE+],A | count | 1+7n | one word more in front of the loop fails every compare-string capture (q11 0 - 27 ended by the count and by the condition, s4 5 - 8, q24 66 - 73, q25 8 - 31)
+CMPMC | [DE+],A | condition | 0+7n | as above; ended by its condition the row leaves one word earlier (m1.py COMPARES; q11 'cond after k' agree with the rows)
+CMPMC | [DE-],A | count | 1+7n | one word more in front of the loop fails every compare-string capture (q11 0 - 27 ended by the count and by the condition, s4 5 - 8, q24 66 - 73, q25 8 - 31)
+CMPMC | [DE-],A | condition | 0+7n | as above; ended by its condition the row leaves one word earlier (m1.py COMPARES; q11 'cond after k' agree with the rows)
+CMPMNC | [DE+],A | count | 1+7n | one word more in front of the loop fails every compare-string capture (q11 0 - 27 ended by the count and by the condition, s4 5 - 8, q24 66 - 73, q25 8 - 31)
+CMPMNC | [DE+],A | condition | 0+7n | as above; ended by its condition the row leaves one word earlier (m1.py COMPARES; q11 'cond after k' agree with the rows)
+CMPMNC | [DE-],A | count | 1+7n | one word more in front of the loop fails every compare-string capture (q11 0 - 27 ended by the count and by the condition, s4 5 - 8, q24 66 - 73, q25 8 - 31)
+CMPMNC | [DE-],A | condition | 0+7n | as above; ended by its condition the row leaves one word earlier (m1.py COMPARES; q11 'cond after k' agree with the rows)
+CMPBKE | [DE+],[HL+] | count | 1+10n | one word more in front of the loop fails every compare-string capture (q11, s4, q24, q25)
+CMPBKE | [DE+],[HL+] | condition | 0+10n | as above; ended by its condition one word earlier
+CMPBKE | [DE-],[HL-] | count | 1+10n | one word more in front of the loop fails every compare-string capture (q11, s4, q24, q25)
+CMPBKE | [DE-],[HL-] | condition | 0+10n | as above; ended by its condition one word earlier
+CMPBKNE | [DE+],[HL+] | count | 1+10n | one word more in front of the loop fails every compare-string capture (q11, s4, q24, q25)
+CMPBKNE | [DE+],[HL+] | condition | 0+10n | as above; ended by its condition one word earlier
+CMPBKNE | [DE-],[HL-] | count | 1+10n | one word more in front of the loop fails every compare-string capture (q11, s4, q24, q25)
+CMPBKNE | [DE-],[HL-] | condition | 0+10n | as above; ended by its condition one word earlier
+CMPBKC | [DE+],[HL+] | count | 1+10n | one word more in front of the loop fails every compare-string capture (q11, s4, q24, q25)
+CMPBKC | [DE+],[HL+] | condition | 0+10n | as above; ended by its condition one word earlier
+CMPBKC | [DE-],[HL-] | count | 1+10n | one word more in front of the loop fails every compare-string capture (q11, s4, q24, q25)
+CMPBKC | [DE-],[HL-] | condition | 0+10n | as above; ended by its condition one word earlier
+CMPBKNC | [DE+],[HL+] | count | 1+10n | one word more in front of the loop fails every compare-string capture (q11, s4, q24, q25)
+CMPBKNC | [DE+],[HL+] | condition | 0+10n | as above; ended by its condition one word earlier
+CMPBKNC | [DE-],[HL-] | count | 1+10n | one word more in front of the loop fails every compare-string capture (q11, s4, q24, q25)
+CMPBKNC | [DE-],[HL-] | condition | 0+10n | as above; ended by its condition one word earlier
+MOVW | SP,#word | * | 3 | decided by capture: of the 27 captures that run it (all agree at 3), q18 / q18r 304 - 311 (16, code in internal RAM) fail with each of the three 4-state placements (the SP write 3 states; a standing state in front of it; a state at the row's end): the next internal fetch follows the SP cycle's ALE by 2 states (q18 304: IFC@241, I04@243; 4 states give @244). q16 20 - 26 and q21 2, 3, 10, 11 (external code) fail with the first two placements only
+MOVW | SP,AX | * | 3 | decided by capture: the harness's MOVW SP,AX runs in every capture (6 941 instances in 3 500); the 241 captures of q1, q13, q16, q21, q24, q51, s2 (all agree at 3) fail with each of the three 4-state placements, among them q24 46 / 47 (`MOVW AX,SP ; MOVW SP,AX` in the test's own code)
+MOVW | AX,SP | * | 3 | decided by capture: the harness's MOVW AX,SP runs in every capture (8 116 instances in 3 500); q24 46 / 47 (`MOVW AX,SP` from internal RAM) fail with each of the three 4-state placements (SP read IFC@273, the next internal fetch @276; 4 states give @277); the other 239 captures of q1, q13, q16, q21, q24, q51, s2 fail with the first two placements only

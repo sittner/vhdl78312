@@ -1,0 +1,65 @@
+01 0F 08 9A CA CMPW   MEM:FF08 IMM:CA9A                        chip  24.00 model  25.00
+08 2C FE       AND1   BIT:FFFE.0 BIT:FFFE.4                    chip  14.06 model  12.00
+08 2F FE       AND1   BIT:FFFE.0 BIT:FFFE.7                    chip  14.06 model  12.00
+08 3E FE       AND1   BIT:FFFE.0 BIT:/FFFE.6                   chip  14.06 model  15.00
+08 4C FE       OR1    BIT:FFFE.0 BIT:FFFE.4                    chip  14.06 model  12.00
+08 A9 0A 00    BF     BIT:FF0A.1 TGT:1004                      chip  21.00 model  22.00
+08 AB 0A 00    BF     BIT:FF0A.3 TGT:1004                      chip  21.00 model  22.00
+08 AD FE 00    BF     BIT:FFFE.5 TGT:1004                      chip  24.00 model  25.00
+08 AF 0A 00    BF     BIT:FF0A.7 TGT:1004                      chip  21.00 model  22.00
+08 B8 FE 00    BT     BIT:FFFE.0 TGT:1004                      chip  24.00 model  25.00
+08 BA 0A 00    BT     BIT:FF0A.2 TGT:1004                      chip  21.00 model  22.00
+08 BE 0A 00    BT     BIT:FF0A.6 TGT:1004                      chip  21.00 model  22.00
+0B 08 17 72    MOVW   MEM:FF08 IMM:7217                        chip  21.00 model  20.00
+0C 42 5E 8F    MOVW   MEM:FE42 IMM:8F5E                        chip  18.94 model  18.00
+0D 44 79 42    ADDW   MEM:FE44 IMM:4279                        chip  21.00 model  20.00
+0E 36 0C CA    SUBW   MEM:FE36 IMM:CA0C                        chip  21.00 model  20.00
+10 0A          MOV    R8:1r MEM:FF0A                           chip  12.00 model  11.00
+11 08          MOVW   R16:0r MEM:FF08                          chip  12.00 model  11.00
+18 4A          MOV    R8:1r IND:S:N:FE4A:-                     chip  14.06 model  12.00
+19 4C          MOV    IND:S:N:FE4C:- R8:1r                     chip  14.06 model  13.00
+1A 46          MOVW   MEM:FE46 R16:0r                          chip  11.06 model  10.00
+20 08          MOV    R8:1r MEM:FF08                           chip  12.00 model  11.00
+22 3D          MOV    MEM:FE3D R8:1r                           chip  11.06 model  10.00
+23 36          XCH    R8:1r IND:S:N:FE36:-                     chip  18.00 model  16.00
+27 0A          DEC    MEM:FF0A                                 chip  18.00 model  17.00
+2A 0A 44       XCHW   MEM:FE44 MEM:FF0A                        chip  24.00 model  16.00
+2B 08 76       MOV    MEM:FF08 IMM:76                          chip  18.00 model  16.00
+2C 00          BR     TGT:0                                    chip  17.06 model   8.00
+38 41 45       MOV    MEM:FE45 MEM:FE41                        chip  15.94 model  14.00
+39 30 0A       XCH    MEM:FF0A MEM:FE30                        chip  24.00 model  21.00
+3A 3B AE       MOV    MEM:FE3B IMM:AE                          chip  15.00 model  14.00
+3B 35 00       DBNZ   MEM:FE35 TGT:1003                        chip  24.75 model  16.00
+3C 36 40       MOVW   MEM:FE40 MEM:FE36                        chip  15.94 model  14.00
+3D 44 08       ADDW   MEM:FF08 MEM:FE44                        chip  24.00 model  21.00
+3E 3E 46       SUBW   MEM:FE46 MEM:FE3E                        chip  18.00 model  16.00
+3F 48 0A       CMPW   MEM:FF0A MEM:FE48                        chip  18.00 model  16.00
+4A             DI                                              chip   4.88 model   4.00
+4B             EI                                              chip   4.88 model   4.00
+68 34 29       ADD    MEM:FE34 IMM:29                          chip  17.06 model  16.00
+69 45 3B       ADDC   MEM:FE45 IMM:3B                          chip  17.06 model  16.00
+6A 30 EB       SUB    MEM:FE30 IMM:EB                          chip  17.06 model  16.00
+6B 4B 6B       SUBC   MEM:FE4B IMM:6B                          chip  17.06 model  16.00
+6C 0A AE       AND    MEM:FF0A IMM:AE                          chip  21.00 model  23.00
+6D 49 70       XOR    MEM:FE49 IMM:70                          chip  17.06 model  16.00
+6E 49 A3       OR     MEM:FE49 IMM:A3                          chip  17.06 model  16.00
+72 42 00       BT     BIT:FE42.2 TGT:1003                      chip  23.06 model  14.00
+73 45 00       BT     BIT:FE45.3 TGT:1003                      chip  23.06 model  14.00
+74 38 00       BT     BIT:FE38.4 TGT:1003                      chip  23.06 model  14.00
+77 48 00       BT     BIT:FE48.7 TGT:1003                      chip  23.06 model  14.00
+78 42 3F       ADD    MEM:FE3F MEM:FE42                        chip  18.00 model  16.00
+79 0A 3B       ADDC   MEM:FE3B MEM:FF0A                        chip  21.00 model  16.00
+7A 0A 08       SUB    MEM:FF08 MEM:FF0A                        chip  24.00 model  21.00
+7B 44 3E       SUBC   MEM:FE3E MEM:FE44                        chip  18.00 model  16.00
+7C 4A 08       AND    MEM:FF08 MEM:FE4A                        chip  24.00 model  21.00
+7D 41 3E       XOR    MEM:FE3E MEM:FE41                        chip  18.00 model  16.00
+7E 08 37       OR     MEM:FE37 MEM:FF08                        chip  21.00 model  16.00
+7F 08 3B       CMP    MEM:FE3B MEM:FF08                        chip  18.00 model  15.00
+9C 0A          AND    R8:1r MEM:FF0A                           chip  12.00 model  11.00
+9D 08          XOR    R8:1r MEM:FF08                           chip  12.00 model  11.00
+9E 08          OR     R8:1r MEM:FF08                           chip  12.00 model  11.00
+A1 0A          CLR1   BIT:FF0A.1                               chip  18.00 model  17.00
+A4 0A          CLR1   BIT:FF0A.4                               chip  18.00 model  17.00
+A5 0A          CLR1   BIT:FF0A.5                               chip  18.00 model  17.00
+B0 0A          SET1   BIT:FF0A.0                               chip  18.00 model  17.00
+B7 08          SET1   BIT:FF08.7                               chip  18.00 model  17.00

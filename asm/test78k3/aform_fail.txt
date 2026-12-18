@@ -1,0 +1,33 @@
+# The uPD78312A / 78310A-only forms (make check-asl): each line is assembled alone (cpu 78310) and must be refused with
+# the assembler's message "uPD78312A-only", no bytes. "16-bit data transfer instructions between memory and register
+# pair: MOVW rp1,!addr16, MOVW !addr16,rp1: uPD78312A Yes, uPD78312 No" (NEC IEU-1265D Table 1-2, p. 1-21 = PDF 40);
+# codes 0000 1001, 1000 0Q2Q1Q0 / 1001 0Q2Q1Q0 (p. 10-44 = PDF 291). The proper forms: aforms.asm.
+# MOVW rp1,!addr16 = 09 80+Q, every register pair
+movw rp0,!1234h
+movw rp1,!1234h
+movw rp2,!1234h
+movw rp3,!1234h
+movw rp4,!1234h
+movw rp5,!1234h
+movw rp6,!1234h
+movw rp7,!1234h
+# MOVW !addr16,rp1 = 09 90+Q, every register pair
+movw !1234h,rp0
+movw !1234h,rp1
+movw !1234h,rp2
+movw !1234h,rp3
+movw !1234h,rp4
+movw !1234h,rp5
+movw !1234h,rp6
+movw !1234h,rp7
+# the other spellings that reached them: a saddrp into a pair other than AX (the stage-5 case, was 09 87), the names,
+# a plain 16-bit address, AX with the address forced long
+movw hl,0fe80h
+movw de,0fe80h
+movw ax,1234h
+movw bc,1234h
+movw 1234h,de
+movw ax,!0fe80h
+movw !0fe80h,ax
+movw de,!0c000h
+movw !0c000h,bc

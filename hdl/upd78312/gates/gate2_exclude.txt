@@ -1,0 +1,55 @@
+# gate 2's exclusion list (hdl/upd78312/README.md 2.3): class, reason. Reasons allowed: the class belongs to
+# something README 6 lists as not built; or no program can start it (no opcode decodes to it, no entry is built
+# for it). Every other class must be run by gate 2 (tools/coverage.py check).
+1 context switching (README 6: not built): the context-switching entry
+2 the TPF table entry (README 6: not built; the controller offers vectored entries only)
+3 macro service (README 6: not built): the macro-service row MS 16 in inc
+4 macro service (README 6: not built): the macro-service row MS 16 in kept
+5 macro service (README 6: not built): the macro-service row MS 16 out inc
+6 macro service (README 6: not built): the macro-service row MS 16 out kept
+7 macro service (README 6: not built): the macro-service row MS 8 in inc
+8 macro service (README 6: not built): the macro-service row MS 8 in kept
+9 macro service (README 6: not built): the macro-service row MS 8 out inc
+10 macro service (README 6: not built): the macro-service row MS 8 out kept
+11 HALT / STOP (README 6: not built): the standby row
+48 never started: no row and no opcode (ALU R8,sfr: behind the 01 prefix the saddr class runs with `pre`)
+56 never started: no row and no opcode (ALUW R16,sfr: behind the 01 prefix the saddr class runs with `pre`)
+60 never started: no opcode decodes to it (BE TGT is another name of a decoded condition branch)
+61 never started: no opcode decodes to it (BL TGT is another name of a decoded condition branch)
+64 never started: no opcode decodes to it (BNE TGT is another name of a decoded condition branch)
+65 never started: no opcode decodes to it (BNL TGT is another name of a decoded condition branch)
+69 never started: no opcode decodes to it (BPE TGT is another name of a decoded condition branch)
+70 never started: no opcode decodes to it (BPO TGT is another name of a decoded condition branch)
+74 context switching (README 6: not built): BRKCS
+91 never started: no row and no opcode (CMP R8,sfr: behind the 01 prefix the saddr class runs with `pre`)
+115 never started: no row and no opcode (CMPW R16,sfr: behind the 01 prefix the saddr class runs with `pre`)
+118 never started: no row and no opcode (DEC sfr: behind the 01 prefix the saddr class runs with `pre`)
+124 never started: no row and no opcode (INC sfr: behind the 01 prefix the saddr class runs with `pre`)
+186 never started: no row and no opcode (XCH R8,sfr: behind the 01 prefix the saddr class runs with `pre`)
+193 never started: no row and no opcode (XCHW R16,sfr: behind the 01 prefix the saddr class runs with `pre`)
+197 never started: no row and no opcode (ALU R8,sfr: behind the 01 prefix the saddr class runs with `pre`)
+201 never started: no row and no opcode (ALU saddr,sfr: behind the 01 prefix the saddr class runs with `pre`)
+202 never started: no row and no opcode (ALU sfr,IMM: behind the 01 prefix the saddr class runs with `pre`)
+204 never started: no row and no opcode (ALUW R16,sfr: behind the 01 prefix the saddr class runs with `pre`)
+206 never started: no row and no opcode (ALUW saddr,sfr: behind the 01 prefix the saddr class runs with `pre`)
+229 never started: no row and no opcode (CMP R8,sfr: behind the 01 prefix the saddr class runs with `pre`)
+233 never started: no row and no opcode (CMP saddr,sfr: behind the 01 prefix the saddr class runs with `pre`)
+234 never started: no row and no opcode (CMP sfr,IMM: behind the 01 prefix the saddr class runs with `pre`)
+236 never started: no row and no opcode (CMPW R16,sfr: behind the 01 prefix the saddr class runs with `pre`)
+238 never started: no row and no opcode (CMPW saddr,sfr: behind the 01 prefix the saddr class runs with `pre`)
+240 never started: no row and no opcode (DBNZ sfr,TGT: behind the 01 prefix the saddr class runs with `pre`)
+247 never started: no row and no opcode (MOV saddr,sfr: behind the 01 prefix the saddr class runs with `pre`)
+255 never started: no row and no opcode (MOVW saddr,sfr: MOVW rp,!addr16 of the 78312A: cpu.md 8 item 32; 09 9x decode to the 09 8x classes)
+260 context switching (README 6: not built): RETCS
+264 never started: no row and no opcode (XCH R8,sfr: behind the 01 prefix the saddr class runs with `pre`)
+266 never started: no row and no opcode (XCH saddr,sfr: behind the 01 prefix the saddr class runs with `pre`)
+267 never started: no row and no opcode (XCHW R16,sfr: behind the 01 prefix the saddr class runs with `pre`)
+269 never started: no row and no opcode (XCHW saddr,sfr: behind the 01 prefix the saddr class runs with `pre`)
+276 never started: no row and no opcode (ALU sfr,IMM: behind the 01 prefix the saddr class runs with `pre`)
+278 never started: no row and no opcode (ALUW sfr,IMM: behind the 01 prefix the saddr class runs with `pre`)
+291 never started: no row and no opcode (CMP sfr,IMM: behind the 01 prefix the saddr class runs with `pre`)
+293 never started: no row and no opcode (CMPW sfr,IMM: behind the 01 prefix the saddr class runs with `pre`)
+302 never started: no row and no opcode (MOVW R16,addr16: MOVW rp,!addr16 of the 78312A: cpu.md 8 item 32; 09 9x decode to the 09 8x classes)
+304 never started: no row and no opcode (MOVW addr16,R16: MOVW rp,!addr16 of the 78312A: cpu.md 8 item 32; 09 9x decode to the 09 8x classes)
+310 never started: no row and no opcode (ALUW sfr,IMM: behind the 01 prefix the saddr class runs with `pre`)
+311 never started: no row and no opcode (CMPW sfr,IMM: behind the 01 prefix the saddr class runs with `pre`)

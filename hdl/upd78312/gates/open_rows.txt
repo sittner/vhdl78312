@@ -1,0 +1,11 @@
+# open: rows (hdl/upd78312/README.md 2.4, 4.7): the micro-program's rows (and its decode) where the row disagrees with the
+# manual (or with cpu.md 7 where the manual is silent) and no chip capture settles it. Not repaired in the RTL and not
+# changed in the rows while open. tools/gate2.py prints these and its verdict is "FAIL (open rows: n)" while one fails.
+# State counts (README 4.7): "Sn | count | FORM | CONDITION | manual | row | evidence | recommendation": a class /
+# form whose row words + the one rule's SFR-area accesses differ from Table 10.1 and that gates/counts_evidence.txt
+# does not settle. CONDITION as gates/counts.txt ('*' = every).
+# No row is open. The rows that once stood here are settled: 09 80 - 09 83 are the core's override C1
+# (core_rows.txt) and pass gate 2's UNDEF cases; CALLT, XCHM and MOVW SP,#word / SP,AX / AX,SP are pinned by chip
+# captures ("capture overrides", gates/counts_evidence.txt); the others were accepted as built [O] ("accepted against
+# the manual", gates/counts_accepted.txt). A new one makes gate 2 fail (exit 1) with the row's id and what fails on it.
+# id | kind | ...

@@ -1,0 +1,33 @@
+# The licence listing of the files that carry no header of their own (the REUSE specification's REUSE.toml, version 1).
+# A source file of ours carries a two-line header (copyright and SPDX-License-Identifier); model/tools/headers.py
+# writes it and make check-headers checks it. The files below take no header: data whose bytes a check reads, compares
+# or hashes; records written by tools; the third-party files kept with their own notices. When several annotations
+# match a file, the last one holds. Each block's "# reason:" line is the class headers.py reports.
+# headers.py toml SIDE prints the blocks that place a file of one public repository (cpu or clone).
+version = 1
+
+# reason: data
+# Our data: test inputs and expected results, stored chip results, tables the tools and the design read, run scripts
+# of the emulator, JSON. Their readers take them byte for byte or line by line.
+[[annotations]]
+path = ["**/*.txt", "**/*.json", "**/*.csv", "**/*.tsv", "**/*.expect", "**/*.log"]
+precedence = "closest"
+SPDX-FileCopyrightText = "Copyright (C) 2026 Sascha Ittner"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# reason: generated
+# Records written by our tools and checked against them (gate counts and coverage, the coverage runs' entry list and
+# the emulator-measured times, the tone scripts, the synthesis reports and netlist dump).
+[[annotations]]
+path = ["hdl/upd78312/gates/*.txt", "hdl/upd78312/syn/**/*.txt"]
+precedence = "closest"
+SPDX-FileCopyrightText = "Copyright (C) 2026 Sascha Ittner"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# reason: third-party
+# MAME's 78K/3 disassembler (mamedev/mame, src/devices/cpu/upd78k/), vendored with four fixes (NOTICE.md).
+[[annotations]]
+path = ["model/tools/dasm78k3/mame/upd78k3d.cpp", "model/tools/dasm78k3/mame/upd78k3d.h", "model/tools/dasm78k3/mame/upd78kd.cpp", "model/tools/dasm78k3/mame/upd78kd.h"]
+precedence = "override"
+SPDX-FileCopyrightText = "AJR (copyright-holders line of the files)"
+SPDX-License-Identifier = "BSD-3-Clause"

@@ -1,0 +1,2 @@
+4A             DI                                              chip   4.88 model   4.00
+4B             EI                                              chip   4.88 model   4.00

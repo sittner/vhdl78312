@@ -1,0 +1,2 @@
+# Copyright (C) 2026 Sascha Ittner
+# SPDX-License-Identifier: GPL-3.0-or-later

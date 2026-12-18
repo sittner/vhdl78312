@@ -1,0 +1,3 @@
+[submodule "asm/asl-current"]
+	path = asm/asl-current
+	url = ../ASL.git

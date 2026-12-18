@@ -1,0 +1,178 @@
+mnemonic,operands,bytes,states,idle,notes
+ROR,"r1,n",2,4+3n,4+3n,n = bit shift count; p.10-17
+ROL,"r1,n",2,4+3n,4+3n,n = bit shift count; p.10-17
+RORC,"r1,n",2,4+3n,4+3n,n = bit shift count; p.10-17
+ROLC,"r1,n",2,4+3n,4+3n,n = bit shift count; p.10-17
+SHR,"r1,n",2,4+3n,4+3n,n = bit shift count; p.10-17
+SHL,"r1,n",2,4+3n,4+3n,n = bit shift count; p.10-17
+SHRW,"rp1,n",2,4+3n,4+3n,n = bit shift count; p.10-17
+SHLW,"rp1,n",2,4+3n,4+3n,n = bit shift count; p.10-17
+ROR4,[rp1],2,7,3,p.10-17
+ROL4,[rp1],2,7,3,p.10-18
+ADJ4,,1,3,3,p.10-18
+MOV1,"CY,saddr.bit",3,6,4,"saddr in SFR area FF00H-FF1FH: 7; printed state ""6/7"" idle ""4""; p.10-18"
+MOV1,"CY,sfr.bit",3,7,4,p.10-18
+MOV1,"CY,A.bit",2,6,6,p.10-18
+MOV1,"CY,X.bit",2,6,6,p.10-18
+MOV1,"CY,PSWH.bit",2,6,6,p.10-18
+MOV1,"CY,PSWL.bit",2,6,6,p.10-18
+MOV1,"saddr.bit,CY",3,7,3,"saddr in SFR area FF00H-FF1FH: 8; printed state ""7/8"" idle ""3""; p.10-18"
+MOV1,"sfr.bit,CY",3,8,3,p.10-18
+MOV1,"A.bit,CY",2,8,8,p.10-18
+MOV1,"X.bit,CY",2,8,8,p.10-18
+MOV1,"PSWH.bit,CY",2,9,9,p.10-19
+MOV1,"PSWL.bit,CY",2,9,9,p.10-19
+AND1,"CY,saddr.bit",3,6,4,"saddr in SFR area FF00H-FF1FH: 7; printed state ""6/7"" idle ""4""; p.10-19"
+AND1,"CY,/saddr.bit",3,6,4,"saddr in SFR area FF00H-FF1FH: 7; printed state ""6/7"" idle ""4""; p.10-19"
+AND1,"CY,sfr.bit",3,7,4,p.10-19
+AND1,"CY,/sfr.bit",3,7,4,p.10-19
+AND1,"CY,A.bit",2,6,6,p.10-19
+AND1,"CY,/A.bit",2,6,6,p.10-19
+AND1,"CY,X.bit",2,6,6,p.10-19
+AND1,"CY,/X.bit",2,6,6,p.10-19
+AND1,"CY,PSWH.bit",2,6,6,p.10-19
+AND1,"CY,/PSWH.bit",2,6,6,p.10-19
+AND1,"CY,PSWL.bit",2,6,6,p.10-19
+AND1,"CY,/PSWL.bit",2,6,6,p.10-19
+OR1,"CY,saddr.bit",3,6,4,"saddr in SFR area FF00H-FF1FH: 7; printed state ""6/7"" idle ""4""; p.10-19"
+OR1,"CY,/saddr.bit",3,6,4,"saddr in SFR area FF00H-FF1FH: 7; printed state ""6/7"" idle ""4""; p.10-20"
+OR1,"CY,sfr.bit",3,7,4,p.10-20
+OR1,"CY,/sfr.bit",3,7,4,p.10-20
+OR1,"CY,A.bit",2,6,6,p.10-20
+OR1,"CY,/A.bit",2,6,6,p.10-20
+OR1,"CY,X.bit",2,6,6,p.10-20
+OR1,"CY,/X.bit",2,6,6,p.10-20
+OR1,"CY,PSWH.bit",2,6,6,p.10-20
+OR1,"CY,/PSWH.bit",2,6,6,p.10-20
+OR1,"CY,PSWL.bit",2,6,6,p.10-20
+OR1,"CY,/PSWL.bit",2,6,6,p.10-20
+XOR1,"CY,saddr.bit",3,6,4,"saddr in SFR area FF00H-FF1FH: 7; printed state ""6/7"" idle ""4""; p.10-20"
+XOR1,"CY,sfr.bit",3,7,4,p.10-20
+XOR1,"CY,A.bit",2,6,6,p.10-20
+XOR1,"CY,X.bit",2,6,6,p.10-20
+XOR1,"CY,PSWH.bit",2,6,6,p.10-21
+XOR1,"CY,PSWL.bit",2,6,6,p.10-21
+SET1,saddr.bit,2,5,1,"saddr in SFR area FF00H-FF1FH: 7; printed state ""5/7"" idle ""1""; p.10-21"
+SET1,sfr.bit,3,8,2,p.10-21
+SET1,A.bit,2,7,7,p.10-21
+SET1,X.bit,2,7,7,p.10-21
+SET1,PSWH.bit,2,8,8,p.10-21
+SET1,PSWL.bit,2,8,8,p.10-21
+CLR1,saddr.bit,2,5,1,"saddr in SFR area FF00H-FF1FH: 7; printed state ""5/7"" idle ""1""; p.10-21"
+CLR1,sfr.bit,3,8,2,p.10-21
+CLR1,A.bit,2,7,7,p.10-21
+CLR1,X.bit,2,7,7,p.10-21
+CLR1,PSWH.bit,2,8,8,p.10-21
+CLR1,PSWL.bit,2,8,8,p.10-21
+NOT1,saddr.bit,3,6,2,"saddr in SFR area FF00H-FF1FH: 8; printed state ""6/8"" idle ""2""; p.10-21"
+NOT1,sfr.bit,3,8,2,p.10-21
+NOT1,A.bit,2,7,7,p.10-21
+NOT1,X.bit,2,7,7,p.10-21
+NOT1,PSWH.bit,2,8,8,p.10-21
+NOT1,PSWL.bit,2,8,8,p.10-21
+SET1,CY,1,3,3,p.10-22
+CLR1,CY,1,3,3,p.10-22
+NOT1,CY,1,3,3,p.10-22
+CALL,!addr16,3,8,0,p.10-22
+CALLF,!addr11,2,8,0,p.10-22
+CALLT,[addr5],1,13,0,p.10-22
+CALL,rp1,2,9,0,p.10-22
+CALL,[rp1],2,11,0,p.10-23
+BRK,,1,20,0,p.10-23
+RET,,1,8,0,p.10-23
+RETI,,1,14,0,p.10-23
+PUSH,post,2,41+4n,41,n = number of registers in post list; footnote *: n is the number of registers described as post; p.10-23
+PUSH,PSW,1,5,1,p.10-24
+PUSHU,post,2,42+4n,42,n = number of registers in post list; footnote *: n is the number of registers described as post; p.10-24
+POP,post,2,41+5n,41+n,n = number of registers in post list; footnote *: n is the number of registers described as post; p.10-24
+POP,PSW,1,6,2,p.10-24
+POPU,post,2,42+5n,42+n,n = number of registers in post list; footnote *: n is the number of registers described as post; p.10-24
+MOVW,"SP,#word",4,4,0,p.10-24
+MOVW,"SP,AX",2,4,0,p.10-24
+MOVW,"AX,SP",2,4,1,p.10-24
+INCW,SP,2,5,5,p.10-24
+DECW,SP,2,5,5,p.10-24
+BR,!addr16,3,4,0,p.10-24
+BR,rp1,2,5,0,p.10-24
+BR,[rp1],2,8,0,p.10-25
+BR,$addr16,2,7,0,p.10-25
+BC,$addr16,2,7,0,"taken 7 / not taken 3; idle taken 0 / not taken 3; printed state ""7(3)"" idle ""0(3)""; p.10-25"
+BL,$addr16,2,7,0,"taken 7 / not taken 3; idle taken 0 / not taken 3; same table row as BC; printed state ""7(3)"" idle ""0(3)""; p.10-25"
+BNC,$addr16,2,7,0,"taken 7 / not taken 3; idle taken 0 / not taken 3; printed state ""7(3)"" idle ""0(3)""; p.10-25"
+BNL,$addr16,2,7,0,"taken 7 / not taken 3; idle taken 0 / not taken 3; same table row as BNC; printed state ""7(3)"" idle ""0(3)""; p.10-25"
+BZ,$addr16,2,7,0,"taken 7 / not taken 3; idle taken 0 / not taken 3; printed state ""7(3)"" idle ""0(3)""; p.10-25"
+BE,$addr16,2,7,0,"taken 7 / not taken 3; idle taken 0 / not taken 3; same table row as BZ; printed state ""7(3)"" idle ""0(3)""; p.10-25"
+BNZ,$addr16,2,7,0,"taken 7 / not taken 3; idle taken 0 / not taken 3; printed state ""7(3)"" idle ""0(3)""; p.10-25"
+BNE,$addr16,2,7,0,"taken 7 / not taken 3; idle taken 0 / not taken 3; same table row as BNZ; printed state ""7(3)"" idle ""0(3)""; p.10-25"
+BV,$addr16,2,7,0,"taken 7 / not taken 3; idle taken 0 / not taken 3; printed state ""7(3)"" idle ""0(3)""; p.10-25"
+BPE,$addr16,2,7,0,"taken 7 / not taken 3; idle taken 0 / not taken 3; same table row as BV; printed state ""7(3)"" idle ""0(3)""; p.10-25"
+BNV,$addr16,2,7,0,"taken 7 / not taken 3; idle taken 0 / not taken 3; printed state ""7(3)"" idle ""0(3)""; p.10-25"
+BPO,$addr16,2,7,0,"taken 7 / not taken 3; idle taken 0 / not taken 3; same table row as BNV; printed state ""7(3)"" idle ""0(3)""; p.10-25"
+BN,$addr16,2,7,0,"taken 7 / not taken 3; idle taken 0 / not taken 3; printed state ""7(3)"" idle ""0(3)""; p.10-25"
+BP,$addr16,2,7,0,"taken 7 / not taken 3; idle taken 0 / not taken 3; printed state ""7(3)"" idle ""0(3)""; p.10-25"
+BGT,$addr16,3,9,0,"taken 9 / not taken 5; idle taken 0 / not taken 5; printed state ""9(5)"" idle ""0(5)""; p.10-25"
+BGE,$addr16,3,9,0,"taken 9 / not taken 5; idle taken 0 / not taken 5; printed state ""9(5)"" idle ""0(5)""; p.10-25"
+BLT,$addr16,3,9,0,"taken 9 / not taken 5; idle taken 0 / not taken 5; printed state ""9(5)"" idle ""0(5)""; p.10-25"
+BLE,$addr16,3,9,0,"taken 9 / not taken 5; idle taken 0 / not taken 5; printed state ""9(5)"" idle ""0(5)""; p.10-26"
+BH,$addr16,3,9,0,"taken 9 / not taken 5; idle taken 0 / not taken 5; printed state ""9(5)"" idle ""0(5)""; p.10-26"
+BNH,$addr16,3,9,0,"taken 9 / not taken 5; idle taken 0 / not taken 5; printed state ""9(5)"" idle ""0(5)""; p.10-26"
+BT,"saddr.bit,$addr16",3,9,0,"taken 9 / not taken 6; saddr in SFR area FF00H-FF1FH: taken 10 / not taken 7; idle taken 0 / not taken 4; printed state ""9(6)/10(7)"" idle ""0(4)""; p.10-26"
+BT,"sfr.bit,$addr16",4,11,0,"taken 11 / not taken 8; idle taken 0 / not taken 5; printed state ""11(8)"" idle ""0(5)""; p.10-26"
+BT,"A.bit,$addr16",3,10,0,"taken 10 / not taken 7; idle taken 0 / not taken 7; printed state ""10(7)"" idle ""0(7)""; p.10-26"
+BT,"X.bit,$addr16",3,10,0,"taken 10 / not taken 7; idle taken 0 / not taken 7; printed state ""10(7)"" idle ""0(7)""; p.10-26"
+BT,"PSWH.bit,$addr16",3,10,0,"taken 10 / not taken 7; idle taken 0 / not taken 7; printed state ""10(7)"" idle ""0(7)""; p.10-26"
+BT,"PSWL.bit,$addr16",3,10,0,"taken 10 / not taken 7; idle taken 0 / not taken 7; printed state ""10(7)"" idle ""0(7)""; p.10-26"
+BF,"saddr.bit,$addr16",4,10,0,"taken 10 / not taken 7; saddr in SFR area FF00H-FF1FH: taken 11 / not taken 8; idle taken 0 / not taken 5; printed state ""10(7)/11(8)"" idle ""0(5)""; p.10-26"
+BF,"sfr.bit,$addr16",4,11,0,"taken 11 / not taken 8; idle taken 0 / not taken 5; printed state ""11(8)"" idle ""0(5)""; p.10-26"
+BF,"A.bit,$addr16",3,10,0,"taken 10 / not taken 7; idle taken 0 / not taken 7; printed state ""10(7)"" idle ""0(7)""; p.10-26"
+BF,"X.bit,$addr16",3,10,0,"taken 10 / not taken 7; idle taken 0 / not taken 7; printed state ""10(7)"" idle ""0(7)""; p.10-26"
+BF,"PSWH.bit,$addr16",3,10,0,"taken 10 / not taken 7; idle taken 0 / not taken 7; printed state ""10(7)"" idle ""0(7)""; p.10-26"
+BF,"PSWL.bit,$addr16",3,10,0,"taken 10 / not taken 7; idle taken 0 / not taken 7; printed state ""10(7)"" idle ""0(7)""; p.10-27"
+BTCLR,"saddr.bit,$addr16",4,12,0,"taken 12 / not taken 7; saddr in SFR area FF00H-FF1FH: taken 14 / not taken 8; idle taken 0 / not taken 5; printed state ""12(7)/14(8)"" idle ""0(5)""; opening paren of (8) not printed in scan (""/14 8)""); p.10-27"
+BTCLR,"sfr.bit,$addr16",4,14,0,"taken 14 / not taken 8; idle taken 0 / not taken 5; printed state ""14(8)"" idle ""0(5)""; p.10-27"
+BTCLR,"A.bit,$addr16",3,11,0,"taken 11 / not taken 7; idle taken 0 / not taken 7; printed state ""11(7)"" idle ""0(7)""; p.10-27"
+BTCLR,"X.bit,$addr16",3,11,0,"taken 11 / not taken 7; idle taken 0 / not taken 7; printed state ""11(7)"" idle ""0(7)""; p.10-27"
+BTCLR,"PSWH.bit,$addr16",3,12,0,"taken 12 / not taken 7; idle taken 0 / not taken 7; printed state ""12(7)"" idle ""0(7)""; p.10-27"
+BTCLR,"PSWL.bit,$addr16",3,12,0,"taken 12 / not taken 7; idle taken 0 / not taken 7; printed state ""12(7)"" idle ""0(7)""; p.10-27"
+BFSET,"saddr.bit,$addr16",4,12,0,"taken 12 / not taken 7; saddr in SFR area FF00H-FF1FH: taken 14 / not taken 8; idle taken 0 / not taken 5; printed state ""12(7)/14(8)"" idle ""0(5)""; p.10-27"
+BFSET,"sfr.bit,$addr16",4,14,0,"taken 14 / not taken 8; idle taken 0 / not taken 5; printed state ""14(8)"" idle ""0(5)""; p.10-27"
+BFSET,"A.bit,$addr16",3,11,0,"taken 11 / not taken 7; idle taken 0 / not taken 7; printed state ""11(7)"" idle ""0(7)""; p.10-28"
+BFSET,"X.bit,$addr16",3,11,0,"taken 11 / not taken 7; idle taken 0 / not taken 7; printed state ""11(7)"" idle ""0(7)""; opening paren not printed in scan (""11 7)""); p.10-28"
+BFSET,"PSWH.bit,$addr16",3,12,0,"taken 12 / not taken 7; idle taken 0 / not taken 7; printed state ""12(7)"" idle ""0(7)""; p.10-28"
+BFSET,"PSWL.bit,$addr16",3,12,0,"taken 12 / not taken 7; idle taken 0 / not taken 7; printed state ""12(7)"" idle ""0(7)""; p.10-28"
+DBNZ,"r2,$addr16",2,8,0,"taken 8 / not taken 5; idle taken 0 / not taken 5; printed state ""8(5)"" idle ""0(5)""; p.10-28"
+DBNZ,"saddr,$addr16",3,9,0,"taken 9 / not taken 6; saddr in SFR area FF00H-FF1FH: taken 11 / not taken 8; idle taken 0 / not taken 2; printed state ""9(6)/11(8)"" idle ""0(2)""; p.10-28"
+BRKCS,RBn,2,12,0,p.10-28
+RETCS,!addr16,3,6,0,p.10-29
+MOVM,"[DE+],A",2,2+7n,2+5n,"n = executions until exit; interrupted: 4+7n until PC rewrite; idle interrupted: 3+5n; printed state ""2+7n (4+7n)"" idle ""2+5n (3+5n)""; p.10-29"
+MOVM,"[DE-],A",2,2+7n,2+5n,"n = executions until exit; interrupted: 4+7n until PC rewrite; idle interrupted: 3+5n; printed state ""2+7n (4+7n)"" idle ""2+5n (3+5n)""; p.10-29"
+MOVBK,"[DE+],[HL+]",2,2+10n,2+6n,"n = executions until exit; interrupted: 4+10n until PC rewrite; idle interrupted: 3+6n; printed state ""2+10n (4+10n)"" idle ""2+6n (3+6n)""; p.10-29"
+MOVBK,"[DE-],[HL-]",2,2+10n,2+6n,"n = executions until exit; interrupted: 4+10n until PC rewrite; idle interrupted: 3+6n; printed state ""2+10n (4+10n)"" idle ""2+6n (3+6n)""; p.10-29"
+XCHM,"[DE+],A",2,2+12n,2+6n,"n = executions until exit; interrupted: 4+12n until PC rewrite; idle interrupted: 3+6n; printed state ""2+12n (4+12n)"" idle ""2+6n (3+6n)""; p.10-29"
+XCHM,"[DE-],A",2,2+12n,2+6n,"n = executions until exit; interrupted: 4+12n until PC rewrite; idle interrupted: 3+6n; printed state ""2+12n (4+12n)"" idle ""2+6n (3+6n)""; p.10-29"
+XCHBK,"[DE+],[HL+]",2,2+15n,2+7n,"n = executions until exit; interrupted: 4+15n until PC rewrite; idle interrupted: 3+7n; printed state ""2+15n (4+15n)"" idle ""2+7n (3+7n)""; p.10-29"
+XCHBK,"[DE-],[HL-]",2,2+15n,2+7n,"n = executions until exit; interrupted: 4+15n until PC rewrite; idle interrupted: 3+7n; printed state ""2+15n (4+15n)"" idle ""2+7n (3+7n)""; p.10-29"
+CMPME,"[DE+],A",2,2+7n,2+5n,"n = executions until exit; interrupted: 4+7n until PC rewrite; idle interrupted: 3+5n; printed state ""2+7n (4+7n)"" idle ""2+5n (3+5n)""; p.10-30"
+CMPME,"[DE-],A",2,2+7n,2+5n,"n = executions until exit; interrupted: 4+7n until PC rewrite; idle interrupted: 3+5n; printed state ""2+7n (4+7n)"" idle ""2+5n (3+5n)""; p.10-30"
+CMPBKE,"[DE+],[HL+]",2,2+10n,2+6n,"n = executions until exit; interrupted: 4+10n until PC rewrite; idle interrupted: 3+6n; printed state ""2+10n (4+10n)"" idle ""2+6n (3+6n)""; p.10-30"
+CMPBKE,"[DE-],[HL-]",2,2+10n,2+6n,"n = executions until exit; interrupted: 4+10n until PC rewrite; idle interrupted: 3+6n; printed state ""2+10n (4+10n)"" idle ""2+6n (3+6n)""; p.10-30"
+CMPMNE,"[DE+],A",2,2+7n,2+5n,"n = executions until exit; interrupted: 4+7n until PC rewrite; idle interrupted: 3+5n; printed state ""2+7n (4+7n)"" idle ""2+5n (3+5n)""; p.10-30"
+CMPMNE,"[DE-],A",2,2+7n,2+5n,"n = executions until exit; interrupted: 4+7n until PC rewrite; idle interrupted: 3+5n; printed state ""2+7n (4+7n)"" idle ""2+5n (3+5n)""; p.10-30"
+CMPBKNE,"[DE+],[HL+]",2,2+10n,2+6n,"n = executions until exit; interrupted: 4+10n until PC rewrite; idle interrupted: 3+6n; printed state ""2+10n (4+10n)"" idle ""2+6n (3+6n)""; mnemonic printed as ""CMPB BKE"" (End if C=0 or Z=1, i.e. the not-equal variant; presumably CMPBKNE); p.10-30"
+CMPBKNE,"[DE-],[HL-]",2,2+10n,2+6n,"n = executions until exit; interrupted: 4+10n until PC rewrite; idle interrupted: 3+6n; printed state ""2+10n (4+10n)"" idle ""2+6n (3+6n)""; mnemonic printed as ""CMPB BKE"" (see previous row); p.10-30"
+CMPMC,"[DE+],A",2,2+7n,2+5n,"n = executions until exit; interrupted: 4+7n until PC rewrite; idle interrupted: 3+5n; printed state ""2+7n (4+7n)"" idle ""2+5n (3+5n)""; p.10-31"
+CMPMC,"[DE-],A",2,2+7n,2+5n,"n = executions until exit; interrupted: 4+7n until PC rewrite; idle interrupted: 3+5n; printed state ""2+7n (4+7n)"" idle ""2+5n (3+5n)""; p.10-31"
+CMPBKC,"[DE+],[HL+]",2,2+10n,2+6n,"n = executions until exit; interrupted: 4+10n until PC rewrite; idle interrupted: 3+6n; printed state ""2+10n (4+10n)"" idle ""2+6n (3+6n)""; mnemonic printed as ""CMPB BKC"" (split over two lines; presumably CMPBKC); p.10-31"
+CMPBKC,"[DE-],[HL-]",2,2+10n,2+6n,"n = executions until exit; interrupted: 4+10n until PC rewrite; idle interrupted: 3+6n; printed state ""2+10n (4+10n)"" idle ""2+6n (3+6n)""; mnemonic printed as ""CMPB BKC"" (see previous row); p.10-31"
+CMPMNC,"[DE+],A",2,2+7n,2+5n,"n = executions until exit; interrupted: 4+7n until PC rewrite; idle interrupted: 3+5n; printed state ""2+7n (4+7n)"" idle ""2+5n (3+5n)""; p.10-31"
+CMPMNC,"[DE-],A",2,2+7n,2+5n,"n = executions until exit; interrupted: 4+7n until PC rewrite; idle interrupted: 3+5n; printed state ""2+7n (4+7n)"" idle ""2+5n (3+5n)""; p.10-31"
+CMPBKNC,"[DE+],[HL+]",2,2+10n,2+6n,"n = executions until exit; interrupted: 4+10n until PC rewrite; idle interrupted: 3+6n; printed state ""2+10n (4+10n)"" idle ""2+6n (3+6n)""; p.10-31"
+CMPBKNC,"[DE-],[HL-]",2,2+10n,2+6n,"n = executions until exit; interrupted: 4+10n until PC rewrite; idle interrupted: 3+6n; printed state ""2+10n (4+10n)"" idle ""2+6n (3+6n)""; p.10-31"
+MOV,"STBC,#byte",4,6,1,p.10-32
+MOV,"WDM,#byte",4,6,1,p.10-32
+SWRS,,1,3,3,p.10-32
+SEL,RBn,2,4,4,p.10-32
+SEL,"RBn,ALT",2,4,4,p.10-32
+NOP,,1,3,3,p.10-32
+EI,,1,3,3,p.10-32
+DI,,1,3,3,p.10-32

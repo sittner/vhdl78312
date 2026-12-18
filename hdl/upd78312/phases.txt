@@ -1,0 +1,265 @@
+# Every register of the core with the edges it loads at (docs/upd78312/two-phase.md section 2; tools/phasemon.py).
+# Checked by the test bench's phase monitor in every gate run; the static check (phasemon.py gen) fails on a register
+# that is not listed here. Edge names in the counting of cpu.md 2.2: S = a state's start / end (the edge at which a
+# cycle's address changes: system control's ph2_ce), H = its middle (ph1_ce); clk = any edge (the clock
+# generator). Step C removed the 16-step counter. (Steps 0 - 2 named
+# them B and M: B = S, M = H for the words' registers; the bus unit's pin-facing registers changed class in step A2.)
+# At the end every register has S or H (or X: the clock generator's crystal period).
+# /RESET's loads (sys, dp.psw_r / rbl_r, biu, ic) act at any clock while the pin is low; the tests start from
+# power-up, where they change nothing, and they are not listed as edges.
+edges 2ph
+# the joined core: the internal ROM's address register RA (the block RAM's own, its output with it; step A2)
+core ra0 H
+core rom_q H
+# the internal ROM's second port (the core's addition, README 1.7): the block RAM's contents and the port's read word
+# change at H; the pending byte write is taken from the loader at any clock (single-cycle: syn/single_cycle.txt)
+core mrom_e H
+core mrom_o H
+core mb_q H
+core mw_a clk
+core mw_be clk
+core mw_d clk
+core mw_p clk
+# bus unit (step A2: the words' registers at S, the pin-facing ones at their pin edge: CA, the kind, the marker's
+# first rank at S, its fall (`cact`) and the strobe window at H, the strobe's second rank at S, the pin latch at H;
+# BT stays where the datapath loads it until the datapath's step)
+biu ah S
+biu bt S
+biu ca S
+biu cact H
+biu cs S
+biu jf S
+biu k_bhl S
+biu k_cls S
+biu k_hi S
+biu k_ok S
+biu k_fetch S
+biu k_len S
+biu k_u S
+biu k_wide S
+biu k_wr S
+biu mmode_r S
+biu nofetch S
+biu occ S
+biu own S
+biu pl H
+biu plw H
+biu q0 S
+biu q1 S
+biu q2 S
+biu qn S
+biu rf_act S
+biu rf_pend S
+biu rf_s S
+biu sh S
+biu spc S
+biu sw H
+biu w2 S
+biu wait_r S
+biu xf S
+# datapath (step B: the transfer's sinks TA, TB, DO, AS, D and the file at H; everything else at S)
+dp ad_r S
+dp as_r H
+dp bp_r S
+dp co_r S
+dp d_r H
+dp do_r H
+dp l_r S
+dp lane_e H
+dp lane_o H
+dp n_r S
+dp pc_r S
+dp psw_r S
+dp q_r S
+dp rbl_r S
+dp sp_r S
+dp t_r S
+dp ta_r H
+dp tb_r H
+dp zl_r S
+# interrupt controller (step C: every register at S)
+ic ccw S
+ic ic S
+ic alvl S
+ic asrc S
+ic nmi_is S
+ic inmi S
+ic ispr S
+ic lvl_r S
+ic nmi_p S
+ic nmi_c S
+ic nmi_s S
+ic req_r S
+ic sel_r S
+ic nmi_f S
+ic wdt_p S
+ic wdt_is S
+ic inmi_w S
+ic ph0 S
+ic fd S
+ic fl1 S
+ic rdl S
+# sequencer (step 1: two edges; phi1 = H, phi2 = S)
+seq ua H
+seq aq H
+seq dq H
+seq dqv H
+seq uwv S
+seq clw S
+seq frm_r S
+seq upc S
+seq inrow S
+seq firstr S
+seq pre S
+seq il0 S
+seq il1 S
+seq il2 S
+seq il3 S
+seq rm S
+seq tk S
+seq tail_r S
+seq tr0_r S
+# system control (step C): the clock generator counts crystal periods (xtal_ce) and makes the enables:
+# its registers change at any clock with xtal_ce (listed clk); everything else at S
+sys h_ce clk
+sys phs clk
+sys s_ce clk
+sys xc clk
+sys ch S
+sys mm_r S
+sys rdone S
+sys rfm_r S
+sys rsq_r S
+sys rst_r S
+sys stbc_r S
+sys sw S
+sys tbc_r S
+# the peripherals (README 9, 10; their own monitors: phasemon.py gen --tb tb_serial / tb_ports / tb_mcu). Every
+# register at S (the peripheral side's state, cpu.md 2.3: the controller's flags and the units' registers whole
+# states); the serial pins' registers at H: TxD, /SCK and the receive clock change at H, 3.5 states behind the
+# generator's S (README 9.3)
+# serial interface
+ser brg S
+ser cts_d S
+ser en_d S
+ser idv S
+ser prs S
+ser rbit S
+ser rclk_r H
+ser rcnt S
+ser rdv S
+ser rion S
+ser rpar S
+ser rperr S
+ser rpipe S
+ser rpos S
+ser rq S
+ser rsr S
+ser rxb S
+ser rxb_f S
+ser sck_r H
+ser scm S
+ser sef_dl S
+ser spipe S
+ser sq S
+ser srf_dl S
+ser stf_dl S
+ser tcnt S
+ser tdv S
+ser tld S
+ser tpar S
+ser tpipe S
+ser tpos S
+ser tq S
+ser tsr S
+ser txb S
+ser txb_f S
+ser txd_r H
+# ports and the real-time output port
+prt bh S
+prt bl S
+prt l0 S
+prt l1 S
+prt l2 S
+prt l3 S
+prt pm0 S
+prt pm1 S
+prt pm2 S
+prt pm3 S
+prt pmc2 S
+prt pmc3 S
+prt rtpc S
+prt s0 S
+prt s1 S
+prt s2 S
+prt s3 S
+# the timer side (README 12 - 15): every register at S but the external interrupts' pin samplers at H (INTE2 is taken
+# at H, cpu.md 6.9 [C: q54]; README 12.3)
+# external interrupts
+ext intm S
+ext z H
+ext f S
+ext pr S
+# time base request, watchdog
+tbs tbm S
+tbs wdm S
+tbs wcnt S
+tbs tbf_r S
+tbs wdt_r S
+# timer unit
+tmr tmc0 S
+tmr tmc1 S
+tmr tm0 S
+tmr md0 S
+tmr tm1 S
+tmr md1 S
+tmr run0 S
+tmr run1 S
+tmr ms0 S
+tmr srq0 S
+tmr srq1 S
+tmr q0 S
+tmr q1 S
+tmr tmf_r S
+tmr d12 S
+tmr wp S
+tmr wa S
+tmr wd S
+tmr ww S
+tmr wst S
+# count unit and capture unit
+cnt smp S
+cnt flt S
+cnt clc S
+cnt udc S
+cnt cr0 S
+cnt cr1 S
+cnt cpt S
+cnt udcc S
+cnt crc S
+cnt cuim S
+cnt cptm S
+cnt frcc S
+cnt term S
+cnt mp0 S
+cnt mp1 S
+cnt clp S
+cnt crf_r S
+cnt wq S
+tmr tmf_q S
+cnt crf_q S
+tbs tbf_q S
+# A/D converter (README 17): every register at S
+adc adm S
+adc adcr S
+adc sar S
+adc dl S
+adc pend S
+adc run S
+adc hold S
+adc dv S
+adc stp S
+adc sel S
+adc adf_r S
+adc adf_q S
+adc st_q S
