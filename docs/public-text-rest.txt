@@ -1,9 +1,0 @@
-# The public set's text hits that stay (model/tools/pubscan.py, make check-public-text): one line per class, file and
-# ---- decided rest: data that names its input by design (factory-data piece): 68 hits in 23 lines
-# a recorded result keyed by the capture's path as the CPU machine names it (gate1.py --write-base writes it; a new key
-# is a new run); the MIDI scripts' `@FILE` line the emulator's script reader sends (the run's input; fw/cov/bulkload1.txt
-# is stamped by the coverage run set) and the generator that writes it; three programs whose source is not changed for
-# this (the emulator, the sound-chip model, its dump bench: their default places are those of docs/checks.md "Inputs
-# outside the public tree"); the readers of the reverb programs recovered from the captures (private, named in the
-# capture checks' need lines); the power-cut plants' part that reads the board's readbacks (it skips without them)
-private hdl/upd78312/gates/gate1_base.txt private-input 28 decided rest: gate 1's recorded baseline, keyed by the capture's path as the machine names it

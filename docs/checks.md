@@ -20,10 +20,7 @@ missing (next section); it is neither a pass nor a fail.
 
 | Change touches | Run | Cost |
 |---|---|---|
-| the Makefile (`mk/cpu.mk`), a tool's file names, this file | `check-live-paths` (every path a live target or script names exists; every target this file names exists), `check-need-lines` (every input outside the tree that a target this file names reads stands in its need line), `check-public-imports` (no program imports one that is not in this tree) | ~2 min; seconds; seconds |
-| a tracked file added, moved or deleted; `docs/split-map.txt` | `check-split-map` (every tracked path placed by exactly one rule) | seconds |
 | a file added or moved; `REUSE.toml`; a generator of a committed source | `check-headers` (every source file of ours carries its copyright and `SPDX-License-Identifier` lines; every other file is listed in `REUSE.toml`) | seconds |
-| a document's or a tool's text | `check-public-machine`, `check-public-text` (no host, address, user or private place; the hits that stay are listed in `docs/public-text-rest.txt`) | ~25 s |
 | `asm/` | `check-asl` | seconds |
 | `hdl/upd78312` (with `machine/`), `model/emu/cpu78k3*` | `check-upd78312-pkg` (the committed tables `rtl/upd78312_tab_pkg.vhd` are what `tools/gen_core.py` gives from the micro-program, byte for byte; the micro-program's decode comes from the emulator's decoder dump), `check-hdl-cpu-quick` (gate 2, gate 4, gate 5, gate 1's monitor family, gate 3 `--quick`, the peripherals, itest quick) | ~6 min |
 
