@@ -236,6 +236,13 @@ check-upd78312-pkg: build/hdl/ucode_rom.txt
 	python3 $(CPU)/hdl/upd78312/tools/gen_core.py $(C3_W)/pkg > /dev/null
 	python3 model/tools/pkgcmp.py $(C3_PKG) $(C3_W)/pkg/upd78312_tab_pkg.vhd
 .PHONY: check-upd78312-pkg
+# write the committed tables from their sources (after a change of the micro-program, of core_rows.txt or of the
+# generator). write-chip-pkgs has no recipe here: a superproject that commits generated packages of its own gives it one
+write-upd78312-pkg: build/hdl/ucode_rom.txt
+	python3 $(CPU)/hdl/upd78312/tools/gen_core.py $(C3_W)/pkg > /dev/null
+	cp $(C3_W)/pkg/upd78312_tab_pkg.vhd $(C3_PKG)
+write-chip-pkgs: write-upd78312-pkg
+.PHONY: write-upd78312-pkg write-chip-pkgs
 # ---- the core's gates (hdl/upd78312/README.md 2). XP = the test bench's clocks per crystal period: 1 (default,
 # the everyday clocking: xtal_ce = '1', two clocks per state at fXX / 2) or 4 (the confirmation before a merge);
 # GHDL = the simulator (this family's default ghdl, the mcode backend: hdl/upd78312/README.md workaround 11). Gate 1: the reset captures; gate 2: the manual's programs and the coverage; gate 3: interrupts;
