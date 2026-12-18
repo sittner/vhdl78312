@@ -227,6 +227,14 @@ check-emu-extint-plants: build/extint_test-plant
 build/sertx_test: $(CPU)/model/tools/sertx/sertx_test.cpp $(CPU)/model/emu/sertx.h
 	@mkdir -p build
 	$(CXX) $(CXXFLAGS) -o $@ $<
+# the emulator's late-bound reads of the timer unit (model/tools/lateread/lateread_test.cpp): an instruction that runs a
+# second time starts from the state before it; seconds
+LATE_SRC = $(CPU)/model/tools/lateread/lateread_test.cpp $(filter-out %/extint_test.cpp,$(EXTINT_SRC))
+build/lateread_test: $(LATE_SRC) $(CPU)/model/emu/*.h build/emu/sfr_names.inc build/emu/timing_table.inc
+	$(CXX) $(CXXFLAGS) -I$(CPU)/model/emu -I$(CPU)/model/tools/dasm78k3/mame -Ibuild/emu -include emu.h -o $@ $(LATE_SRC)
+check-emu-lateread: build/lateread_test
+	build/lateread_test
+.PHONY: check-emu-lateread
 # ---- uPD78312 core designed from the documents (hdl/upd78312/README.md) ------------------------------------------
 # the tables: the committed package hdl/upd78312/rtl/upd78312_tab_pkg.vhd (written by tools/gen_core.py from
 # build/hdl/ucode_rom.txt, make ucode: write-chip-pkgs, check-upd78312-pkg below)
