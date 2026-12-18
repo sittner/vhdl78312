@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """r1's image for gate 1 (build/itest/rstphase_r1.bin): r1 ran an earlier version of fw/remon/rstphase.asm that was not
 kept, so its image is rebuilt from the bytes r1's captures fetched: the 2100H page as the captures fetched it (every
-byte the program ran is fetched; the bytes of all captures agree), the rest from r2's image. The machine's reset run
-(hdl/upd78312/machine/m2.py, `reset @all`) uses the same function.
+byte the program ran is fetched; the bytes of all captures agree), the rest from r2's image. The Python machine's
+reset run (m2.py, `reset @all`) uses the same function.
 
     r1image.py            writes build/itest/rstphase_r1.bin from r1's stored captures and r2's image (make's rule)"""
 import glob
