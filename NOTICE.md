@@ -48,4 +48,4 @@ licence in `REUSE.toml`. `model/tools/headers.py check` (`make check-headers`) c
   (`docs/upd78312/timing_part*.csv`) and the SFR table (`fw/periph/sfr_manual.tsv`) are our tables of the manual's
   numbers, with the pages cited.
 - **The bench's captures** that are not needed by a check or a statement of the documents (the stored results that are
-  needed are in `fw/itest/results` and `fw/periph/results`).
+  needed are in `fw/itest/results` and `fw/periph/results`, the captures in `fw/captures`).

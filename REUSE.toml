@@ -9,7 +9,7 @@ version = 1
 # Our data: test inputs and expected results, stored chip results, tables the tools and the design read, run scripts
 # of the emulator, JSON. Their readers take them byte for byte or line by line.
 [[annotations]]
-path = ["**/*.txt", "**/*.json", "**/*.csv", "**/*.tsv", "**/*.expect", "**/*.log"]
+path = ["**/*.txt", "**/*.json", "**/*.csv", "**/*.tsv", "**/*.expect", "**/*.log", "fw/captures/captures.tar.xz"]
 precedence = "closest"
 SPDX-FileCopyrightText = "Copyright (C) 2026 Sascha Ittner"
 SPDX-License-Identifier = "GPL-3.0-or-later"

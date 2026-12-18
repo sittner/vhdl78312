@@ -59,9 +59,11 @@ clean:
 # submodule) names it in NEED_<target> and takes need/<target> as its FIRST prerequisite: when one is missing the check
 # ends before anything is built from it, with one line "SKIP <target>: needs <what> (<where it comes from>)" and exit
 # status 77 (make reports "Error 77"; the level-2 aggregate check-level2 counts it as "not run", never as a pass).
+# A capture set that is missing and that fw/captures/captures.tar.xz holds is unpacked first (model/tools/captures.py).
 # Python tools see the recipe's target as $NEED_TARGET (need.need() in a tool prints the same line).
 export NEED_TARGET = $@
 need/%:
+	@python3 $(CPU)/model/tools/captures.py unpack $(NEED_$*)
 	@python3 model/tools/need.py $* $(NEED_$*)
 # the inputs, by kind (every one of class chip: a measurement of a real uPD78312)
 CHIP_ITEST = $(or $(WT_MAIN),$(CURDIR))/build/itest
@@ -160,6 +162,7 @@ check-cpubus:
 # r1's image for gate 1: the 2100H page as r1's captures fetched it over r2's image (chip data in, so only after the
 # gate's need line has passed)
 build/itest/rstphase_r1.bin: $(CPU)/hdl/upd78312/tools/r1image.py
+	@python3 $(CPU)/model/tools/captures.py unpack assets/cpubus_bench_2026-11-17
 	python3 $(CPU)/hdl/upd78312/tools/r1image.py
 
 # the core's register classes: the bus unit, the interrupt controller and the sequencer as
@@ -188,8 +191,8 @@ build/emu/timing_table.inc: $(CPU)/model/emu/gen_timing.py $(CPU)/docs/upd78312/
 # the CPU's external interrupt inputs on their own (model/emu/extint.h; model/tools/extint/extint_test.cpp):
 #   check-emu-extint      the rules (pulse widths and phases on INTE0, INTM's edge selection on all four inputs, NMI's
 #                         entry, nesting and RETI; fast and cycle mode), the q54 captures' pulses on INTE2 through the
-#                         remover (204 / 205 made / not made, the one the CPU machine's rule misses too). Seconds once
-#                         build/extint/q54_pulses.txt is made (about 2.5 minutes: the 205 analog records decoded)
+#                         remover (204 / 205 made / not made, the one the CPU machine's rule misses too). Seconds; with
+#                         the captures themselves about 2.5 minutes more (the 205 analog records decoded again)
 #   check-emu-extint-plants  (once, when the check changes: docs/checks.md rule 3) the plant (one sample decides,
 #                         EXTINT_PLANT_ONE_SAMPLE) must fail the q54 check by its diagnostic
 EXTINT_SRC = $(CPU)/model/tools/extint/extint_test.cpp $(CPU)/model/emu/cpu78k3.cpp $(CPU)/model/emu/cpu78k3_cycle.cpp $(CPU)/model/emu/decode.cpp \
@@ -201,16 +204,22 @@ build/extint_test-plant: $(EXTINT_SRC) $(CPU)/model/emu/*.h build/emu/sfr_names.
 build/extint/q54_pulses.txt: $(CPU)/model/tools/extint/q54pulses.py $(CPU)/hdl/upd78312/machine/inte2.py $(CPU)/model/tools/cpubus.py
 	@mkdir -p build/extint
 	python3 $(CPU)/model/tools/extint/q54pulses.py $@
-# the q54 part reads the chip's 205 INTE2 captures (model/tools/extint/q54pulses.py): without them it says SKIP and the
-# rules part still runs
+# the q54 part reads the table made from the chip's 205 INTE2 captures (model/tools/extint/q54pulses.py), which is
+# committed; where the captures are, the table is made again and must be the same
+Q54 = $(CPU)/model/tools/extint/q54_pulses.txt
 N_Q54 = $(addprefix assets/cpubus_bench_2026-11-28d/,inte2_h inte2_hb inte2_l)
 check-emu-extint: build/extint_test
 	build/extint_test rules
-	@if python3 model/tools/need.py check-emu-extint $(N_Q54); then $(MAKE) -s build/extint/q54_pulses.txt && \
-	  build/extint_test q54 build/extint/q54_pulses.txt; else test $$? -eq 77; fi
-NEED_check-emu-extint-plants = $(N_Q54)
-check-emu-extint-plants: need/check-emu-extint-plants build/extint_test-plant build/extint/q54_pulses.txt
-	@build/extint_test-plant q54 build/extint/q54_pulses.txt > build/extint/plant.txt; rc=$$?; \
+	build/extint_test q54 $(Q54)
+ifneq ($(words $(wildcard $(N_Q54))),3)
+	@echo "check-emu-extint: the INTE2 captures are not here: $(Q54) not made again"
+else
+	$(MAKE) -s build/extint/q54_pulses.txt
+	cmp $(Q54) build/extint/q54_pulses.txt
+endif
+check-emu-extint-plants: build/extint_test-plant
+	@mkdir -p build/extint
+	@build/extint_test-plant q54 $(Q54) > build/extint/plant.txt; rc=$$?; \
 	  if [ $$rc -ne 0 ] && grep -q "FAIL q54: 204 of 205" build/extint/plant.txt; \
 	  then echo "plant one-sample: caught by its expected diagnostic (the q54 check)"; \
 	  else cat build/extint/plant.txt; echo "plant one-sample: NOT CAUGHT by its expected diagnostic (exit $$rc)"; exit 1; fi
@@ -367,8 +376,7 @@ check-hdl-cpu-remon: $(C3_PKG) $(TROM) build/remon/remon.bin
 # ---- the two-phase rebuild (docs/upd78312/two-phase.md) ---------------------------------------------------------------
 # check-hdl-cpu-phases: the static check (every register listed in hdl/upd78312/phases.txt) and the phase monitor's
 #   table from the last gate runs (gate 2's program and the monitor family of gate 1; both gates fail on a violation).
-#   Gate 2 runs first when it has left no log; gate 1 needs the stored bench captures, so without its log that part
-#   says SKIP and the rest still counts
+#   Gate 2 runs first when it has left no log; without gate 1's log that part says SKIP and the rest still counts
 $(C3_W)/gate2.log.phases:
 	$(MAKE) check-hdl-cpu-gate2
 check-hdl-cpu-phases: $(C3_W)/gate2.log.phases
@@ -376,7 +384,7 @@ check-hdl-cpu-phases: $(C3_W)/gate2.log.phases
 	python3 $(CPU)/hdl/upd78312/tools/phasemon.py report $(C3_W)/gate2.log.phases
 	@if [ -e $(C3_W)/monitor.log.phases ]; then \
 	  python3 $(CPU)/hdl/upd78312/tools/phasemon.py report $(C3_W)/monitor.log.phases --quiet; \
-	else echo "SKIP $@, gate 1's part: no $(C3_W)/monitor.log.phases (make check-hdl-cpu-gate1 writes it; it needs the stored bench captures)"; fi
+	else echo "SKIP $@, gate 1's part: no $(C3_W)/monitor.log.phases (make check-hdl-cpu-gate1 writes it)"; fi
 .PHONY: check-hdl-cpu-phases
 
 # ---- uPD78312: the decoder dump and the instruction tests (hdl/upd78312/README.md) ----------------------------------------------------------------------

@@ -26,12 +26,12 @@ missing (next section); it is neither a pass nor a fail.
 
 ## Inputs outside the tree
 
-The tree holds no chip's ROM image and no raw bench capture. A check that needs a capture or the chip's
-function-test data has `NEED_<target>` in the Makefile and
-the prerequisite `need/<target>` first; when an input is missing it ends before any build with one line and exit
-status 77 (`model/tools/need.py`), for example:
+The tree holds no chip's ROM image. The bench captures its checks read are in `fw/captures/captures.tar.xz`. A check that
+needs captures has `NEED_<target>` in the Makefile and the prerequisite `need/<target>` first: a missing set is unpacked
+to `assets/` (`model/tools/captures.py`). When an input is missing after that (a superproject's checks may need others),
+the check ends before any build with one line and exit status 77 (`model/tools/need.py`), for example:
 
-    SKIP check-hdl-cpu-quick: needs the stored bench captures of a real uPD78312's pins assets/cpubus_bench_2026-11-26b, ... (not in git; README.md "What to bring" names how they are taken)
+    SKIP check-hdl-cpu-quick: needs the stored bench captures of a real uPD78312's pins assets/cpubus_bench_2026-11-26b, ... (fw/captures/README.md says which are in the tree)
 
 Where the inputs are expected: the table `INPUTS` in `model/tools/need.py`. Every input of this repository's checks
 is of the class `chip` (need.py's classes: `own`, made here from the sources; `chip`, a measurement of a real
@@ -50,15 +50,15 @@ written): `check-emu-extint-plants`.
 
 ## Continuous integration
 
-`.github/workflows/checks.yml` runs the checks that need nothing from outside the tree, in a Debian 13 container (its
+`.github/workflows/checks.yml` runs the checks in a Debian 13 container (its
 GHDL is 5.0.1, the version the gates were run with; the workflow's first step lists the packages):
 
 | When | What |
 |---|---|
-| every pull request, every push to `main` | `check-headers`, `check-asl`, `check-upd78312-pkg`, `check-machine-structure`, `check-cpubus`, `check-hdl-cpu-writers`, `check-hdl-cpu-lint`, `check-emu-extint` (its part with captures says SKIP), gates 2, 4 and 5 |
-| every push to `main`, or started by hand | also gate 3 and `check-hdl-cpu-remon` |
+| every pull request, every push to `main` | `check-headers`, `check-asl`, `check-upd78312-pkg`, `check-machine-structure`, `check-cpubus`, `check-hdl-cpu-writers`, `check-hdl-cpu-lint`, `check-emu-extint`, gates 1, 2, 4 and 5, `check-hdl-cpu-phases` |
+| every push to `main`, or started by hand | also gate 3, `check-hdl-cpu-remon`, `check-hdl-cpu-periph`, `check-periph-parts` |
 
-Not run there: the checks that need the stored bench captures, and the full function tests (level 1).
+Not run there: the full function tests (level 1).
 
 ## Rules
 

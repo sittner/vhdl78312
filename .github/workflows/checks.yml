@@ -1,8 +1,6 @@
 # Copyright (C) 2026 Sascha Ittner
 # SPDX-License-Identifier: GPL-3.0-or-later
-# The checks that need nothing from outside the tree (docs/checks.md "Continuous integration"). Debian 13 has the GHDL
-# the gates were run with (5.0.1). The checks that read the stored bench captures are not called here: they could
-# only say SKIP.
+# The checks (docs/checks.md "Continuous integration"). Debian 13 has the GHDL the gates were run with (5.0.1).
 name: checks
 
 on:
@@ -24,7 +22,7 @@ defaults:
 
 jobs:
   checks:
-    name: static checks, gates 2, 4 and 5
+    name: static checks, gates 1, 2, 4 and 5
     runs-on: ubuntu-24.04
     container: debian:trixie
     timeout-minutes: 30
@@ -53,11 +51,12 @@ jobs:
       - run: make check-cpubus
       - run: make check-hdl-cpu-writers
       - run: make check-hdl-cpu-lint
-      - name: make check-emu-extint (the rules; the part with captures says SKIP)
-        run: make check-emu-extint
+      - run: make check-emu-extint
+      - run: make check-hdl-cpu-gate1
       - run: make check-hdl-cpu-gate2
       - run: make check-hdl-cpu-gate4
       - run: make check-hdl-cpu-gate5
+      - run: make check-hdl-cpu-phases
 
   # the longer simulations: after a merge, or started by hand
   long:
@@ -69,7 +68,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [check-hdl-cpu-gate3, check-hdl-cpu-remon]
+        target: [check-hdl-cpu-gate3, check-hdl-cpu-remon, check-hdl-cpu-periph, check-periph-parts]
     steps:
       - *packages
       - *checkout

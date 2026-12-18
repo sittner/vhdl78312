@@ -25,8 +25,8 @@ This core was started for an FPGA clone of the Roland D-550. That project lives 
 
 No mask ROM image of a chip: a µPD78312's mask ROM holds its user's program, and that program is not ours. The
 benches, gates and emulator runs from reset load the test ROM (`fw/irom-test/README.md`), which `make` assembles from
-our own source. NEC's manuals are not here either; our documents and tables cite them by title and page. The raw bench
-captures are not in git. No system around the CPU: the tools that can run the monitor in an emulator
+our own source. NEC's manuals are not here either; our documents and tables cite them by title and page. Of the raw
+bench captures only those the checks read are here (`fw/captures/README.md`). No system around the CPU: the tools that can run the monitor in an emulator
 (`fw/remon/remon.py --emu`, parts of `fw/itest` and `fw/periph`) run it in a superproject's system emulator, which
 this repository does not hold (`model/tools/cpuroot.py`); no check of this repository needs one.
 
@@ -37,10 +37,9 @@ GNU make, Python 3 (3.11 or later) with numpy, a C++17 compiler (g++), GHDL with
 
 The chip's function-test data is in the tree (`fw/itest/results/chip_2026-11-14/`: the packed instruction tests as
 they ran on a real µPD78312 through the monitor, and the chip's results), so the function-test gate runs as it is. The
-checks that compare with the chip's bus read the stored bench captures, which are not in git, at the places
-`model/tools/need.py`'s table `INPUTS` names (`docs/checks.md`, "Inputs outside the tree"); `fw/itest/README.md` and
-`docs/upd78312/test-board.md` describe how they are taken. Without them those checks end with
-`SKIP <target>: needs ...`.
+checks that compare with the chip's bus read the stored bench captures of `fw/captures/`, which `make` unpacks to
+`assets/` when a check needs them (`fw/captures/README.md`); `fw/itest/README.md` and `docs/upd78312/test-board.md`
+describe how they are taken.
 
 ## First commands
 
